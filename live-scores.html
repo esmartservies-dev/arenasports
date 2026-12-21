@@ -8,53 +8,61 @@
 body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4;color:#111}
 header{background:#0a1a2f;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
 header a{color:#fff;text-decoration:none;font-weight:bold}
-.logo{font-size:22px;font-weight:900}
-.logo span{color:#00d26a}
-nav a{margin-left:15px;font-size:14px}
-.hero{background:#0a1a2f;color:#fff;text-align:center;padding:40px 20px}
-.hero h1{font-size:32px;margin:0}
-.hero p{color:#ccc}
-.container{max-width:900px;margin:20px auto;padding:0 15px}
-.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:center}
-.btn{display:inline-block;background:#00d26a;color:#fff;padding:14px 24px;border-radius:25px;text-decoration:none;font-weight:bold;margin:8px;font-size:16px}
-.btn-blue{background:#0088cc}
-.btn-dark{background:#0a1a2f}
-.note{color:#666;font-size:14px;margin-top:15px}
+.logo{font-size:22px;font-weight:900}.logo span{color:#00d26a}
+nav a{margin-left:12px;font-size:14px}
+.hero{background:#0a1a2f;color:#fff;text-align:center;padding:30px 20px}
+.hero h1{margin:0}.hero p{color:#ccc}
+.container{max-width:900px;margin:20px auto;padding:0 12px}
+.league{background:#34495e;color:#fff;padding:10px 12px;font-weight:bold;margin-top:15px}
+.match{background:#fff;padding:12px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
+.match b{color:#c0392b}
+.time{font-size:13px;color:#555;width:45px}
+.loading{text-align:center;padding:30px;background:#fff;border-radius:10px}
 footer{background:#0a1a2f;color:#fff;text-align:center;padding:20px;margin-top:30px;font-size:14px}
 </style>
 </head>
 <body>
-
-<header>
-<a href="index.html" class="logo">ARENA<span>SPORTS</span></a>
-<nav>
-<a href="index.html">Home</a>
-<a href="live-scores.html">Live Scores</a>
-<a href="transfers.html">Transfers</a>
-<a href="predictions.html">Predictions</a>
-</nav>
-</header>
-
-<div class="hero">
-<h1>Live Football Scores Today</h1>
-<p>Real-time scores, fixtures & results from around the world</p>
+<header><a href="index.html" class="logo">ARENA<span>SPORTS</span></a>
+<nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="transfers.html">Transfers</a></nav></header>
+<div class="hero"><h1>Live Football Scores Today</h1><p>Auto-updates every 60 seconds • Powered by Arena Sports</p></div>
+<div class="container"><div id="scores"><div class="loading">Loading live scores... ⚽ Please wait...</div></div>
+<p style="text-align:center"><a href="https://www.flashscore.com/" target="_blank" style="color:#0088cc;font-weight:bold;">See ALL Leagues on FlashScore →</a></p>
 </div>
-
-<div class="container">
-<div class="card">
-<h2>⚽ Choose Your Live Scores</h2>
-<p>Tap any button below — live scores go open for new tab:</p>
-<br>
-<a class="btn" href="https://www.livescore.com/en/" target="_blank">LiveScore.com ⚽</a><br>
-<a class="btn btn-blue" href="https://www.flashscore.com/" target="_blank">FlashScore ⚽</a><br>
-<a class="btn btn-dark" href="https://www.sofascore.com/football" target="_blank">SofaScore ⚽</a>
-<p class="note">Scores update live on those sites. Arena Sports go bring you full match reports after full-time.</p>
-<br>
-<a href="index.html" style="color:#0088cc;text-decoration:none;font-weight:bold;">← Back to Home</a>
-</div>
-</div>
-
 <footer>© 2026 Arena Sports NG. All Rights Reserved.</footer>
 
+<script>
+const leagues = [
+ {id:'eng.1', name:'ENGLAND: Premier League'},
+ {id:'esp.1', name:'SPAIN: La Liga'},
+ {id:'ita.1', name:'ITALY: Serie A'},
+ {id:'ger.1', name:'GERMANY: Bundesliga'},
+ {id:'fra.1', name:'FRANCE: Ligue 1'},
+ {id:'ned.1', name:'NETHERLANDS: Eredivisie'},
+ {id:'por.1', name:'PORTUGAL: Primeira Liga'},
+ {id:'tur.1', name:'TURKEY: Super Lig'}
+];
+async function load(){
+ let html='';
+ for(let L of leagues){
+  try{
+   let r = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+L.id+'/scoreboard');
+   let d = await r.json();
+   if(!d.events || d.events.length==0) continue;
+   html += `<div class="league">${L.name}</div>`;
+   d.events.forEach(e=>{
+     let home=e.competitions[0].competitors.find(c=>c.homeAway==='home');
+     let away=e.competitions[0].competitors.find(c=>c.homeAway==='away');
+     let status=e.status.type.shortDetail || e.status.type.description;
+     let hs=home.score ?? '-', as=away.score ?? '-';
+     html += `<div class="match"><span class="time">${status}</span><span style="flex:1">${home.team.displayName} - ${away.team.displayName}</span><b>${hs} - ${as}</b></div>`;
+   });
+  }catch(e){}
+ }
+ if(html=='') html='<div class="loading">No live matches right now. Check back soon — or tap FlashScore above for all leagues.</div>';
+ document.getElementById('scores').innerHTML=html;
+}
+load();
+setInterval(load,60000);
+</script>
 </body>
 </html>
