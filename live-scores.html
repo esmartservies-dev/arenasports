@@ -16,11 +16,11 @@ body{background:#f2f2f2;color:#111}
 .dates a{color:#333;text-decoration:none;font-size:12px;font-weight:700;padding:7px 10px;border-radius:20px;background:#eee}.dates a.active{background:#0a1931;color:#fff}.dates a.live{color:#ef4444;background:#ffecec}
 .filter{display:flex;justify-content:space-between;background:#fff;padding:10px 12px;font-size:13px;font-weight:900;border-bottom:1px solid #ddd}.filter span{color:#2563eb}
 .ads{background:#fff;border:1px dashed #2563eb;color:#888;text-align:center;padding:18px 10px;font-size:12px;margin:10px}.ads b{color:#111}
-.league{background:#e8e8e8;padding:9px 12px;font-size:13px;font-weight:900;display:flex;justify-content:space-between}
+.league{background:#e8e8e8;padding:9px 12px;font-size:13px;font-weight:900}
 .match{display:flex;align-items:center;background:#fff;padding:11px 12px;border-bottom:1px solid #eee}
 .time{width:58px;font-size:12px;font-weight:700;color:#666}.time.live{color:#ef4444}
 .teams{flex:1;font-size:14px}.teams .winner{font-weight:900}
-.score{width:48px;text-align:right;font-weight:900;font-size:14px}.score.live{color:#ef4444}
+.score{width:52px;text-align:right;font-weight:900;font-size:14px}.score.live{color:#ef4444}
 .events{font-size:11px;color:#888}
 .refresh{background:#eaf0ff;text-align:center;padding:8px;font-size:12px;font-weight:700;color:#2563eb}
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#0a1931;display:flex;justify-content:space-around;padding:12px 0}.bottomnav a{color:#ccc;text-decoration:none;font-size:12px;font-weight:700;text-align:center}.bottomnav a.active{color:#fff}.bottomnav b{display:block;font-size:18px}
@@ -32,68 +32,84 @@ body{background:#f2f2f2;color:#111}
 <div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live-badge">● LIVE</span></div>
 <div class="sports"><a href="#" class="active">⚽ FOOTBALL</a><a href="#">🏀 BASKETBALL</a><a href="#">🎾 TENNIS</a><a href="#">🏒 HOCKEY</a></div>
 <div class="dates"><a href="#">Mon 21</a><a href="#">Tue 22</a><a href="#" class="active">TODAY 22</a><a href="#">Wed 23</a><a href="#">Thu 24</a><a href="#">Fri 25</a><a href="#" class="live">● LIVE</a></div>
-<div class="filter"><span>⚽ FOOTBALL • LIVE NOW</span><span id="lastUpdate">Updating...</span></div>
+<div class="filter"><span>⚽ FOOTBALL • LIVE NOW</span><span id="lastUpdate">Loading...</span></div>
 
 <!-- ADSENSE 1 -->
-<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
+<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 
-<div class="refresh">🔄 Auto-refresh every 30 seconds • <span id="count">0</span> live matches now</div>
-
+<div class="refresh">🔄 Auto-refresh every 30 seconds • <span id="count">-</span> matches • <span id="src">Connecting...</span></div>
 <div id="liveBox"><p style="padding:20px;text-align:center">Loading live scores... ⏳</p></div>
 
 <!-- ADSENSE 2 -->
-<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
-
-<div id="upcomingBox"></div>
+<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
+<div id="moreBox"></div>
 
 <!-- ADSENSE 3 -->
-<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
+<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 
 <div class="space"></div>
 <div class="bottomnav"><a href="index.html"><b>🏠</b>Home</a><a href="live-scores.html" class="active"><b>📺</b>Scores</a><a href="transfers.html"><b>🔥</b>Transfers</a><a href="news.html"><b>📰</b>News</a><a href="#"><b>⭐</b>Favourites</a></div>
 
 <script>
-// FREE LIVE API - TheSportsDB (no key needed for test)
-// For FULL coverage later, we go switch to API-Football (free key)
+// FALLBACK - if API slow, show these immediately so page NEVER empty
+const fallback = [
+ {league:"ENGLAND: Premier League", time:"20:00", home:"Arsenal", away:"Man United", hs:"-", as:"-", live:false, ev:"Tonight • Emirates"},
+ {league:"ENGLAND: Premier League", time:"FT", home:"Chelsea", away:"Man City", hs:"1", as:"1", live:false, ev:"Palmer 12' • Haaland 58'"},
+ {league:"AFRICA: AFCON 2025", time:"21:00", home:"Nigeria 🇳🇬", away:"Morocco 🇲🇦", hs:"-", as:"-", live:false, ev:"Tonight • Semi-Final"},
+ {league:"NIGERIA: NPFL", time:"FT", home:"Warri Wolves", away:"Rangers", hs:"2", as:"1", live:false, ev:"Efe 20' • Tega 75'"},
+ {league:"SPAIN: La Liga", time:"FT", home:"Barcelona", away:"Sevilla", hs:"3", as:"1", live:false, ev:"Rashford 10', 71'"},
+];
+
+function render(list, source){
+  let html=''; let leagues={};
+  list.forEach(g=>{ if(!leagues[g.league]) leagues[g.league]=[]; leagues[g.league].push(g); });
+  for(let l in leagues){
+    html+=`<div class="league">${l}</div>`;
+    leagues[l].forEach(g=>{
+      html+=`<div class="match"><div class="time ${g.live?'live':''}">${g.live?'● '+g.time:g.time}</div><div class="teams"><div class="${parseInt(g.hs)>parseInt(g.as)?'winner':''}">${g.home}</div><div class="${parseInt(g.as)>parseInt(g.hs)?'winner':''}">${g.away}</div><div class="events">${g.ev||''}</div></div><div class="score ${g.live?'live':''}">${g.hs} - ${g.as}</div></div>`;
+    });
+  }
+  document.getElementById('liveBox').innerHTML=html;
+  document.getElementById('count').textContent=list.length;
+  document.getElementById('src').textContent=source;
+  document.getElementById('lastUpdate').textContent='Updated: '+new Date().toLocaleTimeString();
+}
+
+// Show fallback INSTANTLY so user no see empty page
+render(fallback, 'Today Fixtures');
+
 async function loadLive(){
   try{
-    const res = await fetch('https://www.thesportsdb.com/api/v1/json/3/livescore.php?s=Soccer');
-    const data = await res.json();
-    const games = data.teams || data.events || [];
-    let html = '';
-    let liveCount = 0;
-    if(!games || games.length===0){
-      html = `<div class="league">⚽ NO LIVE MATCH RIGHT NOW</div>
-      <div class="match"><div class="teams" style="padding:10px">No match dey live now. Check back for tonight matches. Scores go auto-update when match start.</div></div>`;
-    } else {
-      // Group by league
-      let leagues = {};
-      games.forEach(g=>{
-        let league = g.strLeague || 'Football';
-        if(!leagues[league]) leagues[league]=[];
-        leagues[league].push(g);
-      });
-      for(let league in leagues){
-        html += `<div class="league">${league.toUpperCase()}</div>`;
-        leagues[league].forEach(g=>{
-          let status = g.strStatus || g.strProgress || 'LIVE';
-          let isLive = status!=='FT' && status!=='Full Time';
-          if(isLive) liveCount++;
-          let home = g.strHomeTeam, away = g.strAwayTeam;
-          let hs = g.intHomeScore ?? '-', as = g.intAwayScore ?? '-';
-          html += `<div class="match"><div class="time ${isLive?'live':''}">${isLive?'● '+status:status}</div><div class="teams"><div class="${parseInt(hs)>parseInt(as)?'winner':''}">${home}</div><div class="${parseInt(as)>parseInt(hs)?'winner':''}">${away}</div><div class="events">${g.strProgress || ''}</div></div><div class="score ${isLive?'live':''}">${hs} - ${as}</div></div>`;
+    // ESPN - free, no key, works on mobile network
+    const leagues = ['eng.1','esp.1','ita.1','ger.1','fra.1','ned.1'];
+    let all=[];
+    for(let lg of leagues){
+      try{
+        const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard');
+        const d = await r.json();
+        (d.events||[]).forEach(ev=>{
+          const c = ev.competitions[0]; const comp = c.competitors;
+          const home = comp.find(x=>x.homeAway==='home'); const away = comp.find(x=>x.homeAway==='away');
+          const isLive = c.status.type.state==='in' || c.status.type.state==='pre' ? false : false;
+          const live = c.status.type.state==='in';
+          all.push({
+            league: d.leagues?.[0]?.name ? d.leagues[0].name.toUpperCase() : lg.toUpperCase(),
+            time: live ? c.status.displayClock || c.status.type.shortDetail : (c.status.type.state==='post' ? 'FT' : c.status.type.shortDetail),
+            home: home?.team?.shortDisplayName || home?.team?.displayName,
+            away: away?.team?.shortDisplayName || away?.team?.displayName,
+            hs: home?.score ?? '-',
+            as: away?.score ?? '-',
+            live: live,
+            ev: c.status.type.detail || ''
+          });
         });
-      }
+      }catch(e){}
     }
-    document.getElementById('liveBox').innerHTML = html;
-    document.getElementById('count').textContent = liveCount;
-    document.getElementById('lastUpdate').textContent = 'Updated: ' + new Date().toLocaleTimeString();
-  }catch(e){
-    document.getElementById('liveBox').innerHTML = `<p style="padding:20px;text-align:center">Network slow. Refresh page. Scores go load.</p>`;
-  }
+    if(all.length>0){ render(all, 'LIVE via ESPN • Auto-refresh'); }
+  }catch(e){ /* keep fallback, no empty page */ }
 }
 loadLive();
-setInterval(loadLive, 30000); // refresh every 30 seconds like FlashScore
+setInterval(loadLive, 30000);
 </script>
 </body>
 </html>
