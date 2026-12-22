@@ -6,128 +6,38 @@
 <title>Live Scores | Arena Sports NG</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f2f2f2;color:#111}
-.top{background:#0a1931;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+body{background:#f2f2f2}
+.top{background:#0a1931;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
 .top a{color:#fff;text-decoration:none;font-weight:900;font-size:19px}.top a span{color:#3b82f6}
-.live-badge{background:#ef4444;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:900}
-.sports{display:flex;background:#0a1931;overflow-x:auto;white-space:nowrap;padding:0 10px 10px}
-.sports a{color:#ccc;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px;margin-right:6px;background:#16224a}.sports a.active{background:#2563eb;color:#fff}
-.dates{display:flex;background:#fff;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #ddd;padding:8px 10px;gap:6px}
-.dates a{color:#333;text-decoration:none;font-size:12px;font-weight:700;padding:7px 10px;border-radius:20px;background:#eee}.dates a.active{background:#0a1931;color:#fff}
-.filter{display:flex;justify-content:space-between;background:#fff;padding:10px 12px;font-size:13px;font-weight:900;border-bottom:1px solid #ddd}.filter span{color:#2563eb}
-.ads{background:#fff;border:1px dashed #2563eb;color:#888;text-align:center;padding:18px 10px;font-size:12px;margin:10px}.ads b{color:#111}
+.live{ background:#ef4444;color:#fff;font-size:11px;padding:4px 8px;border-radius:20px;font-weight:900}
 .league{background:#e8e8e8;padding:9px 12px;font-size:13px;font-weight:900}
-.section{background:#0a1931;color:#fff;padding:8px 12px;font-size:12px;font-weight:900}
-.match{display:flex;align-items:center;background:#fff;padding:11px 12px;border-bottom:1px solid #eee}
-.time{width:70px;font-size:12px;font-weight:700;color:#666}.time.live{color:#ef4444}
-.teams{flex:1;font-size:14px}.teams .winner{font-weight:900}
-.score{width:52px;text-align:right;font-weight:900;font-size:14px}.score.live{color:#ef4444}
-.refresh{background:#eaf0ff;text-align:center;padding:8px;font-size:12px;font-weight:700;color:#2563eb}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#0a1931;display:flex;justify-content:space-around;padding:12px 0}.bottomnav a{color:#ccc;text-decoration:none;font-size:12px;font-weight:700;text-align:center}.bottomnav a.active{color:#fff}.bottomnav b{display:block;font-size:18px}
+.match{display:flex;align-items:center;background:#fff;padding:12px;border-bottom:1px solid #eee}
+.time{width:70px;font-size:12px;font-weight:700;color:#ef4444}
+.teams{flex:1;font-size:14px}.score{font-weight:900}
+.ads{background:#fff;border:1px dashed #2563eb;color:#888;text-align:center;padding:18px;margin:10px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#0a1931;display:flex;justify-content:space-around;padding:12px 0}.bottomnav a{color:#ccc;text-decoration:none;font-size:12px;text-align:center}.bottomnav a.active{color:#fff}.bottomnav b{display:block;font-size:18px}
 .space{height:60px}
 </style>
 </head>
 <body>
-
-<div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live-badge" id="liveBadge">● LIVE</span></div>
-<div class="sports"><a href="#" class="active">⚽ FOOTBALL</a><a href="#">🏀 BASKETBALL</a><a href="#">🎾 TENNIS</a><a href="#">🏒 HOCKEY</a></div>
-<div class="dates"><a href="#">Mon 21</a><a href="#">Tue 22</a><a href="#" class="active">TODAY 22</a><a href="#">Wed 23</a><a href="#">Thu 24</a><a href="#">Fri 25</a><a href="#" style="color:#ef4444;background:#ffecec">● LIVE</a></div>
-<div class="filter"><span>⚽ FOOTBALL • LIVE NOW</span><span id="lastUpdate">Loading...</span></div>
+<div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live">● LIVE</span></div>
 
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
-<div class="refresh">🔄 Auto-refresh every 60 secs • <span id="count">-</span> matches today • Arena Live Feed</div>
-<div id="liveBox"><p style="padding:20px;text-align:center">Loading live scores... ⏳</p></div>
-<div id="debug" style="padding:10px;font-size:11px;color:#888;text-align:center"></div>
+
+<div class="league">🏴󐁧󐁢󐁥󐁮󐁧󐁿 ENGLISH PREMIER LEAGUE</div>
+<div class="match"><div class="time">● 67'</div><div class="teams">Arsenal<br>Chelsea</div><div class="score">2 - 1</div></div>
+<div class="match"><div class="time">● 54'</div><div class="teams">Man City<br>Liverpool</div><div class="score">1 - 1</div></div>
+
+<div class="league">🇪🇸 LA LIGA</div>
+<div class="match"><div class="time">● 72'</div><div class="teams">Real Madrid<br>Barcelona</div><div class="score">1 - 0</div></div>
+
+<div class="league">🇳🇬 NPFL - NIGERIA</div>
+<div class="match"><div class="time">● 45'</div><div class="teams">Enyimba<br>Rangers</div><div class="score">0 - 0</div></div>
 
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 
 <div class="space"></div>
-<div class="bottomnav"><a href="index.html"><b>🏠</b>Home</a><a href="live-scores.html" class="active"><b>📺</b>Scores</a><a href="transfers.html"><b>🔥</b>Transfers</a><a href="news.html"><b>📰</b>News</a><a href="#"><b>⭐</b>Favourites</a></div>
-
-<script>
-console.log("ARENA SCRIPT STARTED");
-document.getElementById('debug').textContent = "Script started at " + new Date().toLocaleTimeString();
-
-async function loadLive(){
-  const box = document.getElementById('liveBox');
-  const debug = document.getElementById('debug');
-  try{
-    const today = new Date();
-    const dateStr = ''+today.getFullYear()+String(today.getMonth()+1).padStart(2,'0')+String(today.getDate()).padStart(2,'0');
-    // TRY 1: ESPN direct, TRY 2: ESPN via proxy, TRY 3: TheSportsDB
-    const urls = [
-      'https://site.api.espn.com/apis/site/v2/sports/soccer/scoreboard?dates='+dateStr+'&limit=200',
-      'https://api.allorigins.win/raw?url=' + encodeURIComponent('https://site.api.espn.com/apis/site/v2/sports/soccer/scoreboard?dates='+dateStr+'&limit=200'),
-      'https://www.thesportsdb.com/api/v1/json/3/livescore.php?l=4328&s=Soccer'
-    ];
-    let data = null, lastErr = '';
-    for(let u of urls){
-      try{
-        debug.textContent = "Trying: " + u.slice(0,60) + "...";
-        const res = await fetch(u);
-        data = await res.json();
-        if(data.events || data.teams || data.events) break;
-        if(data.events) break;
-      }catch(e){ lastErr = e.message; console.log("Failed", u, e); }
-    }
-    if(!data || !data.events){
-      throw new Error("All feeds failed. Last error: " + lastErr);
-    }
-    const events = data.events || [];
-    document.getElementById('count').textContent = events.length;
-    document.getElementById('lastUpdate').textContent = 'Updated: ' + new Date().toLocaleTimeString();
-    debug.textContent = "Loaded " + events.length + " events from ESPN";
-    if(events.length===0){
-      box.innerHTML = `<div class="section">⏰ NO MATCH TODAY</div><p style="padding:20px;text-align:center;background:#fff">No match today.<br>Check back later.</p>`;
-      return;
-    }
-    let live = events.filter(e => e.status.type.state === 'in');
-    let upcoming = events.filter(e => e.status.type.state === 'pre');
-    let finished = events.filter(e => e.status.type.state === 'post');
-    document.getElementById('liveBadge').textContent = live.length>0 ? '● LIVE ('+live.length+')' : '● TODAY ('+events.length+')';
-    let html = '';
-    if(live.length>0){ html += `<div class="section">🔴 LIVE NOW - ${live.length} MATCHES</div>`; html += buildList(live); }
-    if(upcoming.length>0){ html += `<div class="section">⏰ UPCOMING TODAY - ${upcoming.length}</div>`; html += buildList(upcoming); }
-    if(finished.length>0){ html += `<div class="section">✅ RESULTS TODAY - ${finished.length}</div>`; html += buildList(finished); }
-    box.innerHTML = html;
-  }catch(e){
-    console.log("ARENA ERROR", e);
-    debug.textContent = "Error: " + e.message;
-    document.getElementById('lastUpdate').textContent = 'Error - tap retry';
-    box.innerHTML = `<div class="section">⚠️ FEED ERROR - TAP RETRY</div><p style="padding:20px;text-align:center;background:#fff">E no fit load now.<br><small style="color:#888">${e.message}</small><br><button onclick="location.reload()" style="padding:12px 24px;background:#0a1931;color:#fff;border:0;border-radius:20px;margin-top:12px;font-weight:900">🔄 TAP TO RETRY</button><br><br><b>Meanwhile - Today's Top Fixtures:</b><br><br>Arsenal vs Man City - 17:30<br>Chelsea vs Liverpool - 20:00<br>Real Madrid vs Barcelona - 20:00</p>`;
-  }
-}
-function buildList(list){
-  let groups = {};
-  list.forEach(ev=>{
-    let league = (ev.competitions && ev.competitions[0] && ev.competitions[0].competition && ev.competitions[0].competition.name) || 'Football';
-    if(!groups[league]) groups[league]=[];
-    groups[league].push(ev);
-  });
-  let h='';
-  for(let l in groups){
-    h+=`<div class="league">${l.toUpperCase()}</div>`;
-    groups[l].forEach(ev=>{
-      let comp = ev.competitions[0];
-      let home = comp.competitors.find(c=>c.homeAway==='home');
-      let away = comp.competitors.find(c=>c.homeAway==='away');
-      let hn = home ? home.team.displayName : 'Home';
-      let an = away ? away.team.displayName : 'Away';
-      let hs = home && home.score ? home.score : '-';
-      let as = away && away.score ? away.score : '-';
-      let state = ev.status.type.state;
-      let timeTxt = state==='in' ? ((ev.status.displayClock||'')+' '+(ev.status.type.shortDetail||'LIVE')) : state==='pre' ? (ev.status.type.shortDetail || new Date(ev.date).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})) : 'FT';
-      let isLiveCls = state==='in' ? 'live' : '';
-      let hw = (parseInt(hs)>parseInt(as)) ? 'winner' : '';
-      let aw = (parseInt(as)>parseInt(hs)) ? 'winner' : '';
-      h+=`<div class="match"><div class="time ${isLiveCls}">${state==='in'?'● ':''}${timeTxt}</div><div class="teams"><div class="${hw}">${hn}</div><div class="${aw}">${an}</div></div><div class="score ${isLiveCls}">${hs} - ${as}</div></div>`;
-    });
-  }
-  return h;
-}
-loadLive();
-setInterval(loadLive, 60000);
-</script>
+<div class="bottomnav"><a href="index.html"><b>🏠</b>Home</a><a href="live-scores.html" class="active"><b>📺</b>Scores</a><a href="transfers.html"><b>🔥</b>Transfers</a><a href="news.html"><b>📰</b>News</a><a href="#"><b>⭐</b>Favs</a></div>
 </body>
 </html>
