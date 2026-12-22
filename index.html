@@ -15,6 +15,7 @@ nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:7
 .hero p{font-size:14px;margin:6px 0 18px;font-weight:700;color:#dbeafe}
 .btn-dark{display:inline-block;background:#0a1128;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px;border:1px solid #3b82f6}
 .btn-white{display:inline-block;background:#fff;color:#0a1931;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px}
+.btn-yellow{display:inline-block;background:#facc15;color:#111;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px}
 .ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 10px;font-size:13px}
 .ads b{color:#ccc}
 .widget{background:#eaf0ff;margin:20px 10px 0;border-radius:12px;overflow:hidden;color:#111}
@@ -25,6 +26,12 @@ nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:7
 .top-btns a{background:#16224a;color:#fff;text-decoration:none;text-align:center;padding:18px 10px;border-radius:12px;display:block;border:1px solid #1e3a8a}
 .top-btns a b{display:block;font-size:16px}
 .top-btns a span{font-size:12px;color:#9fb0cc}
+.fix-box{background:#fff;margin:18px 10px;border-radius:12px;overflow:hidden;color:#111}
+.fix-top{background:#facc15;color:#111;padding:11px 15px;font-weight:900;font-size:14px;display:flex;justify-content:space-between}
+.fix-row{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #eee;font-size:14px;font-weight:700}
+.fix-row small{color:#888;font-weight:400;display:block}
+.fix-row b{color:#ef4444;white-space:nowrap;margin-left:10px}
+.fix-btn{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;text-decoration:none;font-weight:900;font-size:14px}
 .container{max-width:1100px;margin:0 auto;padding:20px 15px}
 h2{font-size:22px;margin:25px 0 15px;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
@@ -42,16 +49,28 @@ footer{background:#070d1f;color:#888;text-align:center;padding:30px;font-size:13
 </style>
 </head>
 <body>
-<header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="transfers.html">Transfers</a><a href="news.html">News</a></nav></header>
+<header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Match Fixtures</a><a href="transfers.html">Transfers</a><a href="news.html">News</a></nav></header>
 
-<div class="hero"><h1>⚽ ARENA SPORTS</h1><p>Live Scores • Transfers • Football News — Updated Daily</p><a class="btn-dark" href="live-scores.html">📺 LIVE SCORES</a><a class="btn-white" href="transfers.html">🔥 TRANSFERS</a></div>
+<div class="hero"><h1>⚽ ARENA SPORTS</h1><p>Live Scores • Match Fixtures • Transfers • Football News — Updated Daily</p><a class="btn-dark" href="live-scores.html">📺 LIVE SCORES</a><a class="btn-yellow" href="match-fixtures.html">📅 MATCH FIXTURES</a><a class="btn-white" href="transfers.html">🔥 TRANSFERS</a></div>
 
 <!-- ADSENSE 1 - TOP -->
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
 
 <div class="widget"><div class="widget-top"><span>⚽ ARENA TRANSFER WIDGET</span><span style="background:#0a1931;color:#60a5fa;padding:3px 10px;border-radius:20px;font-size:11px">● LIVE</span></div><div class="widget-body"><b>🔥 LATEST:</b> Osimhen to Man Utd — 70% • Rashford to Barca — DONE • Marmoush to Spurs — 85% • <a href="transfers.html" style="color:#2563eb;font-weight:900">See All Transfers →</a></div></div>
 
-<div class="top-btns"><a href="live-scores.html"><b>📺 LIVE SCORES</b><span>Today's Matches</span></a><a href="transfers.html"><b>🔥 TRANSFERS</b><span>Done Deals & Rumours</span></a></div>
+<div class="top-btns"><a href="live-scores.html"><b>📺 LIVE SCORES</b><span>Today's Matches</span></a><a href="match-fixtures.html"><b>📅 MATCH FIXTURES</b><span>This Week • All WAT</span></a><a href="transfers.html"><b>🔥 TRANSFERS</b><span>Done Deals & Rumours</span></a><a href="news.html"><b>📰 NEWS</b><span>Latest Stories</span></a></div>
+
+<!-- MATCH FIXTURES PREVIEW - NEW -->
+<div class="fix-box">
+<div class="fix-top"><span>📅 MATCH FIXTURES THIS WEEK</span><span>Dec 22 - 28 • WAT</span></div>
+<div class="fix-row"><span>Arsenal vs Man United<small>FRI 26 • Emirates • Boxing Day</small></span><b>13:30</b></div>
+<div class="fix-row"><span>Man City vs Liverpool<small>FRI 26 • Etihad</small></span><b>18:30</b></div>
+<div class="fix-row"><span>Chelsea vs Tottenham<small>FRI 26 • Stamford Bridge</small></span><b>21:00</b></div>
+<div class="fix-row"><span>Real Madrid vs Atletico Madrid<small>SAT 27 • Bernabeu</small></span><b>21:00</b></div>
+<div class="fix-row"><span>Inter vs AC Milan<small>SAT 27 • San Siro</small></span><b>20:45</b></div>
+<div class="fix-row"><span>PSG vs Marseille<small>SAT 27 • Parc des Princes</small></span><b>21:05</b></div>
+<a class="fix-btn" href="match-fixtures.html">SEE ALL MATCH FIXTURES →</a>
+</div>
 
 <div class="container">
 <h2>🔥 Latest Articles</h2>
