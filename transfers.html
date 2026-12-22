@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transfers | Arena Sports</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f1115;color:#fff}
+header{background:#1a1d24;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:22px;font-weight:900;color:#00ff88}.logo span{color:#fff}
+nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}
+nav a.active,nav a:hover{color:#00ff88}
+.container{max-width:800px;margin:0 auto;padding:20px 15px}
+/* --- WIDGET TICKER --- */
+.widget-box{background:#1a1d24;border:1px solid #00ff8833;border-radius:12px;overflow:hidden;margin-bottom:20px}
+.widget-head{background:#00ff88;color:#000;padding:10px 15px;font-weight:900;font-size:14px;display:flex;justify-content:space-between}
+.widget-head span:last-child{background:#000;color:#00ff88;padding:2px 8px;border-radius:10px;font-size:11px}
+.ticker{overflow:hidden;white-space:nowrap;padding:12px 0;background:#111}
+.ticker-inner{display:inline-block;animation:scroll 30s linear infinite;font-weight:700;font-size:14px}
+.ticker-inner b{color:#00ff88}.ticker-inner i{color:#ffaa00;font-style:normal}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.widget-stats{display:flex;gap:10px;padding:12px}
+.stat{flex:1;background:#0f1115;border-radius:10px;padding:10px;text-align:center}
+.stat b{font-size:20px;display:block;color:#00ff88}.stat small{color:#999;font-size:11px}
+h1{font-size:26px;margin:10px 0 5px}.sub{color:#999;font-size:13px;margin-bottom:20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:20px}
+.tabs button{white-space:nowrap;background:#1e222b;color:#fff;border:1px solid #333;padding:8px 16px;border-radius:20px;cursor:pointer;font-weight:700}
+.tabs button.active{background:#00ff88;color:#000;border-color:#00ff88}
+.card{background:#1a1d24;border-radius:12px;padding:15px;margin-bottom:12px;border-left:4px solid #333}
+.card.done{border-left-color:#00ff88}.card.rumour{border-left-color:#ffaa00}.card.loan{border-left-color:#00aaff}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.badge{font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px}
+.done .badge{background:#00ff8822;color:#00ff88}.rumour .badge{background:#ffaa0022;color:#ffaa00}.loan .badge{background:#00aaff22;color:#00aaff}
+.player{font-size:18px;font-weight:900}.pos{color:#999;font-size:12px}
+.move{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:15px;font-weight:700}
+.from{color:#ff6b6b}.to{color:#00ff88}
+.fee{background:#0f1115;padding:8px 12px;border-radius:8px;display:inline-block;font-weight:900;color:#ffcc00;font-size:14px}
+.source{color:#777;font-size:12px;margin-top:10px}
+.embed-box{background:#1a1d24;border:1px dashed #00ff88;border-radius:12px;padding:15px;margin-top:25px}
+.embed-box h3{color:#00ff88;margin-bottom:8px}.embed-box p{color:#999;font-size:13px;line-height:1.6}
+footer{text-align:center;color:#777;padding:30px;font-size:13px}
+@media(max-width:600px){nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ARENA<span>SPORTS</span></div>
+<nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="transfers.html" class="active">Transfers</a><a href="news.html">News</a></nav>
+</header>
+
+<div class="container">
+
+<!-- ===== ARENA TRANSFERS WIDGET ===== -->
+<div class="widget-box">
+<div class="widget-head"><span>⚽ ARENA TRANSFER WIDGET</span><span>● LIVE</span></div>
+<div class="ticker"><div class="ticker-inner">
+<b>✅ DONE:</b> Richarlison → Trabzonspor £10m &nbsp;&nbsp;|&nbsp;&nbsp; <i>🔥 RUMOUR:</i> De Bruyne → PSV 75% &nbsp;&nbsp;|&nbsp;&nbsp; <i>🔥 RUMOUR:</i> Osimhen → Man Utd 70% &nbsp;&nbsp;|&nbsp;&nbsp; <b>✅ DONE:</b> Rashford → Barcelona &nbsp;&nbsp;|&nbsp;&nbsp; <i>🔥 RUMOUR:</i> Ngumoha → Bayern 65% &nbsp;&nbsp;|&nbsp;&nbsp; 🔄 Chiesa → Serie A Loan
+</div></div>
+<div class="widget-stats">
+<div class="stat"><b>3</b><small>Done Deals</small></div>
+<div class="stat"><b>6</b><small>Rumours</small></div>
+<div class="stat"><b>1</b><small>Loans</small></div>
+<div class="stat"><b>22 Dec</b><small>Updated</small></div>
+</div>
+</div>
+
+<h1>Transfers Centre</h1>
+<p class="sub">Latest Done Deals, Loans & Rumours — Updated Daily</p>
+
+<div class="tabs">
+<button class="active" onclick="filterT('all',this)">All</button>
+<button onclick="filterT('done',this)">✅ Done Deals</button>
+<button onclick="filterT('rumour',this)">🔥 Rumours</button>
+<button onclick="filterT('loan',this)">🔄 Loans</button>
+</div>
+
+<div id="list">
+<div class="card done" data-type="done"><div class="top"><div><div class="player">Richarlison</div><div class="pos">Forward • Brazil • 29</div></div><span class="badge">DONE DEAL</span></div><div class="move"><span class="from">Tottenham</span> ➡ <span class="to">Trabzonspor</span></div><div class="fee">Fee: £10m - £12m</div><div class="source">Source: Fabrizio Romano / L'Equipe • 21 Dec 2026</div></div>
+
+<div class="card done" data-type="done"><div class="top"><div><div class="player">Marcus Rashford</div><div class="pos">Forward • England</div></div><span class="badge">DONE DEAL</span></div><div class="move"><span class="from">Man United</span> ➡ <span class="to">Barcelona</span></div><div class="fee">Fee: Undisclosed</div><div class="source">Source: Transfer Centre • 21 Dec 2026</div></div>
+
+<div class="card done" data-type="done"><div class="top"><div><div class="player">Dario Osorio</div><div class="pos">Winger • Chile • 22</div></div><span class="badge">DONE DEAL</span></div><div class="move"><span class="from">FC Midtjylland</span> ➡ <span class="to">Crystal Palace</span></div><div class="fee">Fee: £25m</div><div class="source">Source: Palace Confirm</div></div>
+
+<div class="card rumour" data-type="rumour"><div class="top"><div><div class="player">Kevin De Bruyne</div><div class="pos">Midfielder • Belgium</div></div><span class="badge">RUMOUR - 75%</span></div><div class="move"><span class="from">Napoli</span> ➡ <span class="to">PSV Eindhoven</span></div><div class="fee">Fee: Free / Loan?</div><div class="source">Source: RMC Sport / De Telegraaf</div></div>
+
+<div class="card rumour" data-type="rumour"><div class="top"><div><div class="player">Victor Osimhen 🇳🇬</div><div class="pos">Striker • Nigeria</div></div><span class="badge">RUMOUR - 70%</span></div><div class="move"><span class="from">Galatasaray</span> ➡ <span class="to">Man United</span></div><div class="fee">Fee: Big Money</div><div class="source">Source: Man Utd No.1 January Target</div></div>
+
+<div class="card rumour" data-type="rumour"><div class="top"><div><div class="player">Rio Ngumoha</div><div class="pos">Winger • England • 18</div></div><span class="badge">RUMOUR - 65%</span></div><div class="move"><span class="from">Liverpool</span> ➡ <span class="to">Bayern Munich</span></div><div class="fee">Fee: To Be Decided</div><div class="source">Source: Florian Plettenberg</div></div>
+
+<div class="card rumour" data-type="rumour"><div class="top"><div><div class="player">Omar Marmoush</div><div class="pos">Winger • Egypt • 27</div></div><span class="badge">RUMOUR - 85%</span></div><div class="move"><span class="from">Man City</span> ➡ <span class="to">Tottenham</span></div><div class="fee">Fee: £50m + £10m add-ons</div><div class="source">Source: After successful loan</div></div>
+
+<div class="card rumour" data-type="rumour"><div class="top"><div><div class="player">John Stones</div><div class="pos">Defender • England • 33</div></div><span class="badge">RUMOUR - 60%</span></div><div class="move"><span class="from">Inter Milan</span> ➡ <span class="to">Man United / Everton</span></div><div class="fee">Fee: Return to PL?</div><div class="source">Source: Football Insider</div></div>
+
+<div class="card loan" data-type="loan"><div class="top"><div><div class="player">Federico Chiesa</div><div class="pos">Winger • Italy</div></div><span class="badge">LOAN TALK</span></div><div class="move"><span class="from">Liverpool</span> ➡ <span class="to">Lazio / Serie A</span></div><div class="fee">Fee: Loan in January</div><div class="source">Source: Gazzetta dello Sport</div></div>
+
+<div class="card rumour" data-type="rumour"><div class="top"><div><div class="player">Erling Haaland</div><div class="pos">Striker • Norway</div></div><span class="badge">RUMOUR - 40%</span></div><div class="move"><span class="from">Man City</span> ➡ <span class="to">Barcelona / Real Madrid</span></div><div class="fee">Fee: Huge</div><div class="source">Source: Barcelona don contact agent</div></div>
+</div>
+
+<div class="embed-box">
+<h3>📌 How to put this widget for Homepage</h3>
+<p>Copy this small code, paste am for your <b>index.html</b> where you want transfers to show:<br><br>
+<code>&lt;iframe src="transfers.html" style="width:100%;height:320px;border:none;border-radius:12px;"&gt;&lt;/iframe&gt;</code><br><br>
+Or if you want only the small ticker, I go give you the small version next.</p>
+</div>
+
+</div>
+<footer>© 2026 Arena Sports • Transfers updated daily</footer>
+<script>
+function filterT(type,btn){
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+document.querySelectorAll('.card').forEach(c=>{
+if(type==='all' || c.dataset.type===type) c.style.display='block';
+else c.style.display='none';
+});
+}
+</script>
+</body>
+</html>
