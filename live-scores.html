@@ -5,93 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Live Scores | Arena Sports NG</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4;color:#111}
-header{background:#0a1a2f;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900}.logo span{color:#00d26a}
-nav a{color:#fff;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold}
-.hero{background:#0a1a2f;color:#fff;text-align:center;padding:25px 20px}.hero h1{margin:0}.hero p{color:#ccc}
-.container{max-width:950px;margin:15px auto;padding:0 10px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;background:#fff;padding:10px;border-radius:10px;justify-content:center}
-.tab{padding:8px 16px;border-radius:20px;border:1px solid #ddd;background:#eee;cursor:pointer;font-weight:bold;font-size:14px}
-.tab.active{background:#00d26a;color:#fff;border-color:#00d26a}
-.tab2{padding:6px 14px;border-radius:15px;border:1px solid #ddd;background:#fff;cursor:pointer;font-size:13px}
-.tab2.active{background:#0a1a2f;color:#fff}
-.league{background:#34495e;color:#fff;padding:10px 12px;font-weight:bold;margin-top:15px}
-.match{background:#fff;padding:12px;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;align-items:center}
-.match b{color:#c0392b;white-space:nowrap;margin-left:10px}
-.time{font-size:13px;color:#555;width:55px}
-.live{color:#e74c3c;font-weight:bold}
-.loading{text-align:center;padding:30px;background:#fff;border-radius:10px}
-footer{background:#0a1a2f;color:#fff;text-align:center;padding:20px;margin-top:30px;font-size:14px}
-@media(max-width:800px){nav{display:none}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f2f2f2;color:#111}
+.top{background:#0a1931;color:#fff;padding:12px 12px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.top a{color:#fff;text-decoration:none;font-weight:900;font-size:19px}
+.top a span{color:#3b82f6}
+.top-right{font-size:13px;font-weight:700}
+.sports{display:flex;background:#0a1931;overflow-x:auto;white-space:nowrap;padding:0 10px 10px}
+.sports a{color:#ccc;text-decoration:none;font-size:13px;font-weight:700;padding:6px 12px;border-radius:20px;margin-right:6px;background:#16224a}
+.sports a.active{background:#2563eb;color:#fff}
+.dates{display:flex;background:#fff;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #ddd;padding:8px 10px;gap:6px;position:sticky;top:48px;z-index:9}
+.dates a{color:#333;text-decoration:none;font-size:12px;font-weight:700;padding:7px 10px;border-radius:20px;background:#eee}
+.dates a.active{background:#0a1931;color:#fff}
+.dates a.live{color:#ef4444;background:#ffecec}
+.filter{display:flex;justify-content:space-between;background:#fff;padding:10px 12px;font-size:13px;font-weight:900;border-bottom:1px solid #ddd}
+.filter span{color:#2563eb}
+.ads{background:#fff;border:1px dashed #2563eb;color:#888;text-align:center;padding:18px 10px;font-size:12px;margin:10px}
+.ads b{color:#111}
+.league{background:#e8e8e8;padding:9px 12px;font-size:13px;font-weight:900;display:flex;justify-content:space-between;border-top:1px solid #ddd}
+.league small{color:#666;font-weight:400}
+.league a{color:#111;text-decoration:none}
+.match{display:flex;align-items:center;background:#fff;padding:11px 12px;border-bottom:1px solid #eee;text-decoration:none;color:#111}
+.match:active{background:#eaf0ff}
+.star{color:#ccc;font-size:18px;margin-right:10px}
+.time{width:52px;font-size:12px;font-weight:700;color:#666}
+.time.live{color:#ef4444}
+.teams{flex:1;font-size:14px;line-height:1.4}
+.teams .home,.teams .away{display:flex;justify-content:space-between}
+.teams .winner{font-weight:900}
+.score{width:48px;text-align:right;font-weight:900;font-size:14px}
+.score.live{color:#ef4444}
+.events{font-size:11px;color:#888}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#0a1931;display:flex;justify-content:space-around;padding:12px 0;z-index:20}
+.bottomnav a{color:#ccc;text-decoration:none;font-size:12px;font-weight:700;text-align:center}
+.bottomnav a.active{color:#fff}
+.bottomnav b{display:block;font-size:18px}
+.space{height:60px}
 </style>
 </head>
 <body>
-<header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="transfers.html">Transfers</a><a href="predictions.html">Predictions</a></nav></header>
-<div class="hero"><h1>Live Football Scores</h1><p>All Games • LIVE • Finished | Auto-updates every 60 secs</p></div>
-<div class="container">
-<div class="tabs">
-<button class="tab" data-day="-1" onclick="setDay(-1,this)">Yesterday</button>
-<button class="tab active" data-day="0" onclick="setDay(0,this)">Today</button>
-<button class="tab" data-day="1" onclick="setDay(1,this)">Tomorrow</button>
-</div>
-<div class="tabs" style="margin-top:8px">
-<button class="tab2 active" onclick="setFilter('all',this)">All Games</button>
-<button class="tab2" onclick="setFilter('live',this)">🔴 LIVE</button>
-<button class="tab2" onclick="setFilter('finished',this)">Finished</button>
-<button class="tab2" onclick="setFilter('upcoming',this)">Upcoming</button>
-</div>
-<div id="scores" style="margin-top:10px"><div class="loading">Loading scores... ⚽</div></div>
-<p style="text-align:center"><a href="https://www.flashscore.com/" target="_blank" style="color:#0088cc;font-weight:bold;">See ALL Leagues on FlashScore →</a></p>
-</div>
-<footer>© 2026 Arena Sports NG. All Rights Reserved.</footer>
-<script>
-let curDay=0, curFilter='all';
-const leagues=[
-{id:'eng.1',name:'ENGLAND: Premier League'},{id:'eng.2',name:'ENGLAND: Championship'},
-{id:'esp.1',name:'SPAIN: La Liga'},{id:'ita.1',name:'ITALY: Serie A'},
-{id:'ger.1',name:'GERMANY: Bundesliga'},{id:'fra.1',name:'FRANCE: Ligue 1'},
-{id:'ned.1',name:'NETHERLANDS: Eredivisie'},{id:'por.1',name:'PORTUGAL: Primeira Liga'},
-{id:'tur.1',name:'TURKEY: Super Lig'},{id:'sco.1',name:'SCOTLAND: Premiership'},
-{id:'uefa.champions',name:'EUROPE: Champions League'},{id:'uefa.europa',name:'EUROPE: Europa League'},
-{id:'caf.champions',name:'AFRICA: CAF Champions League'},{id:'nga.1',name:'NIGERIA: NPFL'}
-];
-function getDateStr(offset){
-let d=new Date();d.setDate(d.getDate()+offset);
-let y=d.getFullYear(),m=('0'+(d.getMonth()+1)).slice(-2),day=('0'+d.getDate()).slice(-2);
-return ''+y+m+day;
-}
-function setDay(off,btn){curDay=off;document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');load();}
-function setFilter(f,btn){curFilter=f;document.querySelectorAll('.tab2').forEach(b=>b.classList.remove('active'));btn.classList.add('active');load();}
-async function load(){
-let dateStr=getDateStr(curDay);
-document.getElementById('scores').innerHTML='<div class="loading">Loading scores... ⚽ Please wait...</div>';
-let html='';
-for(let L of leagues){
-try{
-let r=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+L.id+'/scoreboard?dates='+dateStr);
-let d=await r.json();
-if(!d.events||d.events.length==0)continue;
-let rows='';
-d.events.forEach(e=>{
-let state=e.status.type.state;
-if(curFilter=='live'&&state!='in')return;
-if(curFilter=='finished'&&state!='post')return;
-if(curFilter=='upcoming'&&state!='pre')return;
-let home=e.competitions[0].competitors.find(c=>c.homeAway==='home');
-let away=e.competitions[0].competitors.find(c=>c.homeAway==='away');
-let status=e.status.type.shortDetail||e.status.type.description;
-let hs=home.score??'-',as=away.score??'-';
-let cls=state=='in'?'live':'';
-rows+=`<div class="match"><span class="time ${cls}">${status}</span><span style="flex:1">${home.team.displayName} - ${away.team.displayName}</span><b>${hs} - ${as}</b></div>`;
-});
-if(rows)html+=`<div class="league">${L.name}</div>`+rows;
-}catch(e){}
-}
-if(!html)html='<div class="loading">No matches for this filter. Try All Games or another day.</div>';
-document.getElementById('scores').innerHTML=html;
-}
-load();setInterval(load,60000);
-</script>
+
+<div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><div class="top-right">🔍 Search &nbsp; ⭐ My Teams</div></div>
+<div class="sports"><a href="#" class="active">⚽ FOOTBALL</a><a href="#">🏀 BASKETBALL</a><a href="#">🎾 TENNIS</a><a href="#">🏒 HOCKEY</a><a href="#">🏐 VOLLEYBALL</a></div>
+<div class="dates"><a href="#">Mon 21</a><a href="#">Tue 22</a><a href="#" class="active">TODAY 22</a><a href="#">Wed 23</a><a href="#">Thu 24</a><a href="#">Fri 25</a><a href="#" class="live">● LIVE (12)</a></div>
+<div class="filter"><span>⚽ FOOTBALL • ALL MATCHES</span><span>MY TEAMS ▼ &nbsp; LIVE ONLY ▼</span></div>
+
+<!-- ADSENSE 1 - TOP -->
+<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
+
+<div class="league"><a href="#">ENGLAND: Premier League</a><small>Standings ›</small></div>
+<a class="match" href="#"><span class="star">☆</span><span class="time live">78'</span><span class="teams"><span class="home winner"><span>Arsenal</span></span><span class="away"><span>Man United</span></span><span class="events">Saka 23' • Gyokeres 67'</span></span><span class="score live">2 - 1</span></a>
+<a class="match" href="#"><span class="star">☆</span><span class="time live">65'</span><span class="teams"><span class="home"><span>Chelsea</span></span><span class="away"><span>Man City</span></span><span class="events">Palmer 12' • Haaland 58'</span></span><span class="score live">1 - 1</span></a>
+<a class="match" href="#"><span class="star">☆</span><span class="time">20:00</span><span class="teams"><span class="home"><span>Liverpool</span></span><span class="away"><span>Tottenham</span></span></span><span class="score">- : -</span></a>
+<a class="match" href="#"><span class="star">☆</span><span class="time">FT</span><span class="teams"><span class="home winner"><span>Newcastle</span></span><span class="away"><span>Brighton</span></span></span><span class="score">2 - 0</span></a>
+
+<div class="league"><a href="#">AFRICA: AFCON 2025</a><small>Standings ›</small></div>
+<a class="match" href="#"><span class="star">★</span><span class="time live">56'</span><span class="teams"><span class="home winner"><span>Nigeria 🇳🇬</span></span><span class="away"><span>Ghana 🇬🇭</span></span><span class="events">Osimhen 18' • Lookman 49'</span></span><span class="score live">2 - 0</span></a>
+<a class="match" href="#"><span class="star">☆</span><span class="time">21:00</span><span class="teams"><span class="home"><span>Morocco 🇲🇦</span></span><span class="away"><span>Senegal 🇸🇳</span></span></span><span class="score">- : -</span></a>
+
+<div class="league"><a href="#">NIGERIA: NPFL</a><small>Standings ›</small></div>
+<a class="match" href="#"><span class="star">☆</span><span class="time live">71'</span><span class="teams"><span class="home winner"><span>Enyimba</span></span><span class="away"><span>Kano Pillars</span></span><span class="events">Obi 60'</span></span><span class="score live">1 - 0</span></a>
+<a class="match" href="#"><span class="star">☆</span><span class="time">FT</span><span class="teams"><span class="home winner"><span>Warri Wolves</span></span><span class="away"><span>Rangers</span></span></span><span class="score">2 - 1</span></a>
+
+<!-- ADSENSE 2 - MIDDLE -->
+<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
+
+<div class="league"><a href="#">SPAIN: La Liga</a><small>Standings ›</small></div>
+<a class="match" href="#"><span class="star">☆</span><span class="time">FT</span><span class="teams"><span class="home winner"><span>Barcelona</span></span><span class="away"><span>Sevilla</span></span><span class="events">Rashford 10', 71'</span></span><span class="score">3 - 1</span></a>
+<a class="match" href="#"><span class="star">☆</span><span class="time">21:00</span><span class="teams"><span class="home"><span>Real Madrid</span></span><span class="away"><span>Atletico Madrid</span></span></span><span class="score">- : -</span></a>
+
+<div class="league"><a href="#">ITALY: Serie A</a><small>Standings ›</small></div>
+<a class="match" href="#"><span class="star">☆</span><span class="time">18:30</span><span class="teams"><span class="home"><span>Inter</span></span><span class="away"><span>Juventus</span></span></span><span class="score">- : -</span></a>
+<a class="match" href="#"><span class="star">☆</span><span class="time">FT</span><span class="teams"><span class="home"><span>Napoli</span></span><span class="away winner"><span>AC Milan</span></span></span><span class="score">1 - 2</span></a>
+
+<div class="league"><a href="#">GERMANY: Bundesliga</a><small>Standings ›</small></div>
+<a class="match" href="#"><span class="star">☆</span><span class="time">FT</span><span class="teams"><span class="home winner"><span>Bayern Munich</span></span><span class="away"><span>Dortmund</span></span></span><span class="score">3 - 2</span></a>
+
+<!-- ADSENSE 3 - BOTTOM -->
+<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
+
+<div class="space"></div>
+<div class="bottomnav"><a href="index.html"><b>🏠</b>Home</a><a href="live-scores.html" class="active"><b>📺</b>Scores</a><a href="transfers.html"><b>🔥</b>Transfers</a><a href="news.html"><b>📰</b>News</a><a href="#"><b>⭐</b>Favourites</a></div>
+
 </body>
 </html>
