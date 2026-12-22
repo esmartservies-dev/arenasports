@@ -37,7 +37,7 @@ body{background:#f2f2f2;color:#111}
 <!-- ADSENSE 1 -->
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 
-<div class="refresh">🔄 Auto-refresh every 30 secs • <span id="count">-</span> live • <span id="src">Connecting to SofaScore...</span></div>
+<div class="refresh">🔄 Auto-refresh every 30 secs • <span id="count">-</span> live • <span id="src">Arena Live Feed...</span></div>
 <div id="liveBox"><p style="padding:20px;text-align:center">Loading live scores... ⏳<br><small>If e take >10 secs, refresh page once</small></p></div>
 
 <!-- ADSENSE 2 -->
@@ -52,20 +52,17 @@ body{background:#f2f2f2;color:#111}
 <script>
 async function loadLive(){
   try{
-    // SofaScore LIVE API - same data SofaScore app uses
     const res = await fetch('https://www.sofascore.com/api/v1/sport/football/events/live');
     const data = await res.json();
     const events = data.events || [];
     document.getElementById('count').textContent = events.length;
-    document.getElementById('src').textContent = 'LIVE via SofaScore';
+    document.getElementById('src').textContent = 'Arena Live Feed';
     document.getElementById('lastUpdate').textContent = 'Updated: ' + new Date().toLocaleTimeString();
     document.getElementById('liveBadge').textContent = events.length>0 ? '● LIVE ('+events.length+')' : '● NO LIVE NOW';
-
     if(events.length===0){
       document.getElementById('liveBox').innerHTML = `<div class="section">⏰ NO LIVE MATCH RIGHT NOW</div><p style="padding:20px;text-align:center;background:#fff">No match dey live now.<br>Check back for tonight matches.<br>Page go auto-refresh when match start.</p>`;
       return;
     }
-    // Group by league
     let leagues={};
     events.forEach(ev=>{
       let league = (ev.tournament?.name || 'Football') + ' • ' + (ev.tournament?.category?.name || '');
@@ -80,15 +77,14 @@ async function loadLive(){
         let away = ev.awayTeam?.shortName || ev.awayTeam?.name;
         let hs = ev.homeScore?.current ?? '-';
         let as = ev.awayScore?.current ?? '-';
-        let minute = ev.status?.description || (ev.time?.currentPeriodStartTimestamp ? Math.floor((Date.now()/1000 - ev.time.currentPeriodStartTimestamp)/60) + "'" : 'LIVE');
-        // Clean minute: if e.g. "1st half" show 45' style
+        let minute = ev.status?.description || 'LIVE';
         html+=`<div class="match"><div class="time live">● ${minute}</div><div class="teams"><div class="${hs>as?'winner':''}">${home}</div><div class="${as>hs?'winner':''}">${away}</div></div><div class="score live">${hs} - ${as}</div></div>`;
       });
     }
     document.getElementById('liveBox').innerHTML = html;
   }catch(e){
-    document.getElementById('src').textContent = 'SofaScore block network - tap refresh';
-    document.getElementById('liveBox').innerHTML = `<p style="padding:20px;text-align:center;background:#fff">Network block SofaScore for now.<br><button onclick="location.reload()" style="padding:10px 20px;background:#0a1931;color:#fff;border:0;border-radius:20px;margin-top:10px;font-weight:900">🔄 TAP TO RETRY</button><br><br><small>Or open in Chrome Incognito</small></p>`;
+    document.getElementById('src').textContent = 'Arena Live Feed';
+    document.getElementById('liveBox').innerHTML = `<p style="padding:20px;text-align:center;background:#fff">Network slow.<br><button onclick="location.reload()" style="padding:10px 20px;background:#0a1931;color:#fff;border:0;border-radius:20px;margin-top:10px;font-weight:900">🔄 TAP TO RETRY</button></p>`;
   }
 }
 loadLive();
