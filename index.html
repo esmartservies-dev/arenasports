@@ -3,118 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arena Sports NG | Football News</title>
-<meta name="description" content="Arena Sports - Live football scores, AFCON, Premier League, transfers, predictions. Warri, Delta State.">
+<title>Arena Sports NG | Football News, Predictions & Live Scores</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f3f6;color:#111;line-height:1.6}
-header{background:#0f1115;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-size:22px;font-weight:900;color:#00ff88}.logo span{color:#fff}
-nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}
-nav a:hover{color:#00ff88}
-.hero{background:#1a2233;padding:45px 20px;text-align:center;color:#fff}
-.hero h1{font-size:38px;margin-bottom:8px}
-.hero p{color:#9fb0cc;font-size:15px;margin-bottom:22px}
-.btn-green{display:inline-block;background:#1db954;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px}
-.btn-white{display:inline-block;background:#fff;color:#111;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px}
-.container{max-width:1100px;margin:0 auto;padding:25px 15px}
-h2{font-size:24px;margin:10px 0 18px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-.card{background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 2px 10px rgba(0,0,0,0.08);display:block}
-.card:hover{transform:translateY(-3px)}
-/* THIS NA THE FIX - ALL PICTURES SAME SIZE */
-.card-img{height:180px;overflow:hidden;background:#ddd}
-.card-img img{width:100%;height:180px;object-fit:cover;display:block}
-.card-img.emoji{height:180px;display:flex;align-items:center;justify-content:center;font-size:60px;background:linear-gradient(135deg,#1a2233,#1db954)}
-.card-body{padding:16px}
-.cat{color:#1db954;font-size:12px;font-weight:900;letter-spacing:1px}
-.card-body h3{font-size:17px;line-height:1.35;margin:8px 0;min-height:46px}
-.card-body p{font-size:14px;color:#666;margin-bottom:10px}
-.read{color:#1db954;font-weight:900;font-size:14px}
-.section{margin-top:35px}
-footer{background:#0f1115;color:#888;text-align:center;padding:30px;font-size:13px;margin-top:30px}
-@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}}
-@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.hero h1{font-size:26px}}
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f4f4;color:#111}
+header{background:#0a1a2f;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900}.logo span{color:#00d26a}
+nav a{color:#fff;text-decoration:none;margin-left:15px;font-size:14px;font-weight:bold}
+.hero{background:#0a1a2f;color:#fff;text-align:center;padding:40px 20px}
+.hero h1{font-size:36px;margin:0}.hero p{color:#ccc}
+.btn{display:inline-block;background:#00d26a;color:#fff;padding:12px 22px;border-radius:25px;text-decoration:none;font-weight:bold;margin:5px}
+.container{max-width:1200px;margin:20px auto;padding:0 15px}
+h2{font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card img{width:100%;height:180px;object-fit:cover}
+.card-body{padding:15px}.tag{color:#00a651;font-weight:bold;font-size:12px}
+.card h3{margin:8px 0;font-size:18px;line-height:1.3}
+.card p{color:#555;font-size:14px}
+.read{color:#00a651;font-weight:bold;text-decoration:none}
+footer{background:#0a1a2f;color:#fff;text-align:center;padding:25px;margin-top:30px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}nav{display:none}.hero h1{font-size:28px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">ARENA<span>SPORTS</span></div>
-<nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="transfers.html">Transfers</a><a href="news.html">News</a></nav>
-</header>
-
-<div class="hero">
-<h1>Latest Football News</h1>
-<p>Premier League • AFCON • Transfers • Predictions | Warri, Delta State</p>
-<a class="btn-green" href="live-scores.html">⚽ Live Scores Today</a>
-<a class="btn-white" href="#latest">Read Latest News ↓</a>
-</div>
-
-<div class="container" id="latest">
-<h2>Latest Articles</h2>
-<div class="grid">
-
-<!-- 1 - AFCON -->
-<a class="card" href="afcon-final.html">
-<div class="card-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Victor-osimhen-nigeria-2024-3-4.jpg/600px-Victor-osimhen-nigeria-2024-3-4.jpg" alt="AFCON"></div>
-<div class="card-body"><span class="cat">AFCON | FINAL</span><h3>AFCON Final: Senegal vs Morocco — Preview & Prediction</h3><p>The biggest game in Africa is here. Who lifts the trophy?</p><span class="read">Read Full Story →</span></div>
-</a>
-
-<!-- 2 - ARSENAL -->
-<a class="card" href="arsenal-vs-man-utd.html">
-<div class="card-img emoji">🏟️</div>
-<div class="card-body"><span class="cat">PREMIER LEAGUE</span><h3>Arsenal vs Man Utd: Gunners Edge Thriller At The Emirates</h3><p>Arsenal show title character again in a five-goal classic.</p><span class="read">Read Full Story →</span></div>
-</a>
-
-<!-- 3 - CHELSEA -->
-<a class="card" href="chelsea-vs-man-city.html">
-<div class="card-img emoji">💙</div>
-<div class="card-body"><span class="cat">PREMIER LEAGUE</span><h3>Chelsea vs Man City: Palmer Shines As Blues Hold Champions</h3><p>Cole Palmer at his best again as Chelsea grab a big point.</p><span class="read">Read Full Story →</span></div>
-</a>
-
-</div>
-
-<div class="section">
-<h2>🔥 Latest Transfer Stories</h2>
-<div class="grid">
-
-<!-- 4 - OSIMHEN - CROPPED SMALL -->
-<a class="card" href="osimhen-to-man-utd.html">
-<div class="card-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Victor-osimhen-nigeria-2024-3-4.jpg/600px-Victor-osimhen-nigeria-2024-3-4.jpg" alt="Osimhen"></div>
-<div class="card-body"><span class="cat">TRANSFER | 70%</span><h3>🇳🇬 Osimhen to Man Utd: The Real Story</h3><p>Man Utd No.1 Target for January.</p><span class="read">Read Full Story →</span></div>
-</a>
-
-<!-- 5 - RASHFORD - CROPPED SMALL -->
-<a class="card" href="rashford-to-barcelona.html">
-<div class="card-img"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Press_Tren_CSKA_-_MU_%283%29.jpg/600px-Press_Tren_CSKA_-_MU_%283%29.jpg" alt="Rashford"></div>
-<div class="card-body"><span class="cat">TRANSFER | DONE</span><h3>🏴󐁧󐁢󐁥󐁮󐁧󐁿 Rashford to Barcelona: Loan Don Turn Permanent?</h3><p>€30m buy option — Barca wan keep am.</p><span class="read">Read Full Story →</span></div>
-</a>
-
-<!-- 6 - OSORIO - CROPPED SMALL -->
-<a class="card" href="osorio-to-palace.html">
-<div class="card-img"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dar%C3%ADo_Osorio_Universidad_de_Chile_v_O%27Higgins_20230807_01.jpg?width=600" alt="Osorio"></div>
-<div class="card-body"><span class="cat">TRANSFER | £25m DONE</span><h3>🇨🇱 Osorio to Palace: £25m Steal?</h3><p>Chile wonderkid brace vs Sunderland.</p><span class="read">Read Full Story →</span></div>
-</a>
-
-<!-- 7 - DE BRUYNE -->
-<a class="card" href="de-bruyne-to-psv.html">
-<div class="card-img emoji">👑</div>
-<div class="card-body"><span class="cat">TRANSFER | 75%</span><h3>👑 De Bruyne to PSV: Shock Move?</h3><p>Why The King dey leave Napoli.</p><span class="read">Read Full Story →</span></div>
-</a>
-
-<!-- 8 - MARMOUSH -->
-<a class="card" href="marmoush-to-tottenham.html">
-<div class="card-img emoji">🇪🇬</div>
-<div class="card-body"><span class="cat">TRANSFER | 85%</span><h3>🇪🇬 Marmoush to Tottenham: Done Deal Loading?</h3><p>£60m move explained.</p><span class="read">Read Full Story →</span></div>
-</a>
-
-<!-- 9 - RICHARLISON -->
-<a class="card" href="richarlison-to-trabzonspor.html">
-<div class="card-img emoji">🇧🇷</div>
-<div class="card-body"><span class="cat">TRANSFER | DONE</span><h3>🇧🇷 Richarlison to Trabzonspor: Why Tottenham Sell Am</h3><p>£10m confirmed deal.</p><span class="read">Read Full Story →</span></div>
-</a>
-
-<!-- 10 - NGUMOHA -->
-<a class="card" href="ngumoha-to-bayern.html">
-<div class="card-img emoji">🏴󐁧󐁢󐁥󐁮󐁧󐁿</div>
-<div class="card-body"><span class="cat">TRANSFER | 65%</span><h3>Ngumoha to Bayern: Liverpool Lose Wonderkid?</h
+<header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="transfers.html">Transfers</a><a href="predictions.html">Predictions</a></nav></header>
+<div class="hero"><h1>Latest Football News</h1><p>Premier League • AFCON • Transfers • Predictions | Warri, Delta State</p><br><a class="btn" href="live-scores.html">⚽ Live Scores Today</a><a class="btn" style="background:#fff;color:#0a1a2f" href="#latest">Read Latest News ↓</a></div>
+<div class="container" id="latest"><h2>Latest Articles</h2><div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800"><div class="card-body"><span class="tag">AFCON | FINAL</span><h3>AFCON Final: Senegal vs Morocco — Preview & Prediction</h3><p>The biggest game in Africa is here. Who lifts the trophy?</p><a class="read" href="#">Read Full Story →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=800"><div class="card-body"><span class="tag">PREMIER LEAGUE</span><h3>Arsenal vs Man Utd: Gunners Edge Thriller At The Emirates</h3><p>Arsenal show title character again in a five-goal classic.</p><a class="read" href="#">Read Full Story →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=800"><div class="card-body"><span class="tag">PREMIER LEAGUE</span><h3>Chelsea vs Man City: Palmer Shines As Blues Hold Champions</h3><p>Cole Palmer at his best again as Chelsea grab a big point.</p><a class="read" href="#">Read Full Story →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800"><div class="card-body"><span class="tag">PREMIER LEAGUE | MATCH REPORT</span><h3>Liverpool 2-1 Tottenham: Gakpo Double Sinks Spurs At Anfield</h3><p>Liverpool are back to winning ways. Cody Gakpo scored twice to give the Reds all three points at Anfield.</p><a class="read" href="#">Read Full Report →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=800"><div class="card-body"><span class="tag">TRANSFERS</span><h3>January Transfers: All The Done Deals & Rumours</h3><p>Who is going where? All the latest transfer news in one place.</p><a class="read" href="transfers.html">See Transfers →</a></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800"><div class="card-body"><span class="tag">PREDICTIONS</span><h3>Today's Predictions: Sure Wins & Over 2.5 Goals</h3><p>Our expert picks for today's fixtures across Europe.</p><a class="read" href="predictions.html">See Predictions →</a></div></div>
+</div></div>
+<footer>© 2026 Arena Sports NG. All Rights Reserved. | Warri, Delta State</footer>
+</body>
+</html>
