@@ -16,79 +16,45 @@ body{background:#f2f2f2;color:#111}
 .dates a{color:#333;text-decoration:none;font-size:12px;font-weight:700;padding:7px 10px;border-radius:20px;background:#eee}.dates a.active{background:#0a1931;color:#fff}
 .filter{display:flex;justify-content:space-between;background:#fff;padding:10px 12px;font-size:13px;font-weight:900;border-bottom:1px solid #ddd}.filter span{color:#2563eb}
 .ads{background:#fff;border:1px dashed #2563eb;color:#888;text-align:center;padding:18px 10px;font-size:12px;margin:10px}.ads b{color:#111}
-.league{background:#e8e8e8;padding:9px 12px;font-size:13px;font-weight:900}
-.section{background:#0a1931;color:#fff;padding:8px 12px;font-size:12px;font-weight:900;margin-top:10px}
-.match{display:flex;align-items:center;background:#fff;padding:11px 12px;border-bottom:1px solid #eee}
-.time{width:58px;font-size:12px;font-weight:700;color:#666}.time.live{color:#ef4444}
-.teams{flex:1;font-size:14px}.teams .winner{font-weight:900}
-.score{width:52px;text-align:right;font-weight:900;font-size:14px}.score.live{color:#ef4444}
-.refresh{background:#eaf0ff;text-align:center;padding:8px;font-size:12px;font-weight:700;color:#2563eb}
+.widget{background:#fff;margin:10px 0;border:1px solid #ddd}
+.widget iframe{width:100%;height:900px;border:0;display:block}
+.note{background:#eaf0ff;text-align:center;padding:8px;font-size:12px;font-weight:700;color:#2563eb}
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#0a1931;display:flex;justify-content:space-around;padding:12px 0}.bottomnav a{color:#ccc;text-decoration:none;font-size:12px;font-weight:700;text-align:center}.bottomnav a.active{color:#fff}.bottomnav b{display:block;font-size:18px}
 .space{height:60px}
 </style>
 </head>
 <body>
 
-<div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live-badge" id="liveBadge">● LIVE</span></div>
+<div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live-badge">● LIVE</span></div>
 <div class="sports"><a href="#" class="active">⚽ FOOTBALL</a><a href="#">🏀 BASKETBALL</a><a href="#">🎾 TENNIS</a><a href="#">🏒 HOCKEY</a></div>
 <div class="dates"><a href="#">Mon 21</a><a href="#">Tue 22</a><a href="#" class="active">TODAY 22</a><a href="#">Wed 23</a><a href="#">Thu 24</a><a href="#">Fri 25</a><a href="#" style="color:#ef4444;background:#ffecec">● LIVE</a></div>
-<div class="filter"><span>⚽ FOOTBALL • TODAY</span><span id="lastUpdate">Loading...</span></div>
+<div class="filter"><span>⚽ FOOTBALL • LIVE NOW</span><span>Auto-Update ⚡</span></div>
 
-<!-- ADSENSE 1 -->
+<!-- ADSENSE 1 - TOP -->
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 
-<div class="refresh">🔄 Auto-refresh every 30 secs • <span id="count">-</span> matches today • <span id="src">Connecting...</span></div>
-<div id="liveBox"><p style="padding:20px;text-align:center">Loading TODAY matches... ⏳</p></div>
+<div class="note">🔴 LIVE SCORES - Updates Every Second • Powered by SofaScore</div>
 
-<!-- ADSENSE 2 -->
+<!-- LIVE WIDGET - THIS IS THE REAL LIVE SCORE -->
+<div class="widget">
+<iframe src="https://widgets.sofascore.com/embed/livescore/football" loading="lazy"></iframe>
+</div>
+
+<!-- ADSENSE 2 - MIDDLE -->
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 
-<!-- ADSENSE 3 -->
+<div class="note">🏆 TOP LEAGUES - Premier League, La Liga, Serie A, NPFL</div>
+
+<!-- SECOND WIDGET - TOP LEAGUES STANDINGS / FIXTURES -->
+<div class="widget">
+<iframe src="https://widgets.sofascore.com/embed/tournament/17/season/61627" loading="lazy" style="height:600px"></iframe>
+</div>
+
+<!-- ADSENSE 3 - BOTTOM -->
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 
 <div class="space"></div>
 <div class="bottomnav"><a href="index.html"><b>🏠</b>Home</a><a href="live-scores.html" class="active"><b>📺</b>Scores</a><a href="transfers.html"><b>🔥</b>Transfers</a><a href="news.html"><b>📰</b>News</a><a href="#"><b>⭐</b>Favourites</a></div>
 
-<script>
-function getToday(){ const d=new Date(); const y=d.getFullYear(); const m=String(d.getMonth()+1).padStart(2,'0'); const day=String(d.getDate()).padStart(2,'0'); return y+m+day; }
-
-function render(list, source){
-  // Sort: LIVE first, then Upcoming, then FT
-  list.sort((a,b)=>{ const rank=x=>x.live?0:(x.state==='pre'?1:2); return rank(a)-rank(b); });
-  let live = list.filter(g=>g.live);
-  let upcoming = list.filter(g=>g.state==='pre');
-  let finished = list.filter(g=>g.state==='post');
-  let html='';
-  document.getElementById('liveBadge').textContent = live.length>0 ? '● LIVE ('+live.length+')' : '● NO LIVE NOW';
-  if(live.length>0){ html+=`<div class="section">🔴 LIVE NOW - ${live.length} MATCHES</div>`; html+=build(live); }
-  if(upcoming.length>0){ html+=`<div class="section">⏰ UPCOMING TODAY</div>`; html+=build(upcoming); }
-  if(finished.length>0){ html+=`<div class="section">✅ FINISHED TODAY</div>`; html+=build(finished); }
-  if(list.length===0){ html=`<div class="league">NO MATCH TODAY</div><p style="padding:20px;text-align:center">No match today. Check tomorrow.</p>`; }
-  document.getElementById('liveBox').innerHTML=html;
-  document.getElementById('count').textContent=list.length;
-  document.getElementById('src').textContent=source;
-  document.getElementById('lastUpdate').textContent='Updated: '+new Date().toLocaleTimeString();
-}
-function build(arr){
-  let html=''; let leagues={};
-  arr.forEach(g=>{ if(!leagues[g.league]) leagues[g.league]=[]; leagues[g.league].push(g); });
-  for(let l in leagues){
-    html+=`<div class="league">${l}</div>`;
-    leagues[l].forEach(g=>{
-      html+=`<div class="match"><div class="time ${g.live?'live':''}">${g.live?'● '+g.time:g.time}</div><div class="teams"><div class="${parseInt(g.hs)>parseInt(g.as)?'winner':''}">${g.home}</div><div class="${parseInt(g.as)>parseInt(g.hs)?'winner':''}">${g.away}</div></div><div class="score ${g.live?'live':''}">${g.hs} - ${g.as}</div></div>`;
-    });
-  }
-  return html;
-}
-
-async function loadLive(){
-  const today = getToday(); // FIX: force TODAY date
-  const leagues = ['eng.1','esp.1','ita.1','ger.1','fra.1','ned.1','por.1','eng.2','mex.1','bra.1'];
-  let all=[];
-  for(let lg of leagues){
-    try{
-      const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+lg+'/scoreboard?dates='+today);
-      const d = await r.json();
-      (d.events||[]).forEach(ev=>{
-        const c = ev.competitions[0]; const comp = c.competitors;
-        const home = comp.find(x=>x.homeAway==='home'); const away = comp.find(x=>x.homeAway
+</body>
+</html>
