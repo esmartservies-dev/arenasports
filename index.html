@@ -23,6 +23,7 @@ nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:7
 .btn-dark{display:inline-block;background:#0a1128;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px;border:1px solid #3b82f6}
 .btn-white{display:inline-block;background:#fff;color:#0a1931;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px}
 .btn-yellow{display:inline-block;background:#facc15;color:#111;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px}
+.btn-green{display:inline-block;background:#16a34a;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:900;margin:5px;border:1px solid #22c55e}
 .ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 10px;font-size:13px}
 .ads b{color:#ccc}
 .widget{background:#eaf0ff;margin:20px 10px 0;border-radius:12px;overflow:hidden;color:#111}
@@ -33,12 +34,20 @@ nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:7
 .top-btns a{background:#16224a;color:#fff;text-decoration:none;text-align:center;padding:18px 10px;border-radius:12px;display:block;border:1px solid #1e3a8a}
 .top-btns a b{display:block;font-size:16px}
 .top-btns a span{font-size:12px;color:#9fb0cc}
+.top-btns a.pool-btn{background:#14532d;border:1px solid #22c55e}
+.top-btns a.pool-btn span{color:#bbf7d0}
 .fix-box{background:#fff;margin:18px 10px;border-radius:12px;overflow:hidden;color:#111}
 .fix-top{background:#facc15;color:#111;padding:11px 15px;font-weight:900;font-size:14px;display:flex;justify-content:space-between}
 .fix-row{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #eee;font-size:14px;font-weight:700}
 .fix-row small{color:#888;font-weight:400;display:block}
 .fix-row b{color:#ef4444;white-space:nowrap;margin-left:10px}
 .fix-btn{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;text-decoration:none;font-weight:900;font-size:14px}
+.pool-box{background:#fff;margin:18px 10px;border-radius:12px;overflow:hidden;color:#111}
+.pool-top{background:#16a34a;color:#fff;padding:11px 15px;font-weight:900;font-size:14px;display:flex;justify-content:space-between}
+.pool-row{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;border-bottom:1px solid #eee;font-size:14px;font-weight:700}
+.pool-row small{color:#888;font-weight:400;display:block}
+.pool-row b{color:#16a34a;white-space:nowrap;margin-left:10px}
+.pool-btn2{display:block;text-align:center;background:#16a34a;color:#fff;padding:13px;text-decoration:none;font-weight:900;font-size:14px}
 .container{max-width:1100px;margin:0 auto;padding:20px 15px}
 h2{font-size:22px;margin:25px 0 15px;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
@@ -57,15 +66,23 @@ footer img{width:60px;height:60px;object-fit:cover;border-radius:50%;border:2px 
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html"><img src="logo.png" alt="Arena Sports NG Logo">ARENA<span>SPORTS</span></a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Match Fixtures</a><a href="transfers.html">Transfers</a><a href="news.html">News</a></nav></header>
+<header><a class="logo" href="index.html"><img src="logo.png" alt="Arena Sports NG Logo">ARENA<span>SPORTS</span></a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Match Fixtures</a><a href="transfers.html">Transfers</a><a href="pools.html">🔥 Pool Codes</a><a href="news.html">News</a></nav></header>
 
-<div class="hero"><img class="hero-logo" src="logo.png" alt="Arena Sports NG"><h1>⚽ ARENA SPORTS</h1><p>Live Scores • Match Fixtures • Transfers • Football News — Updated Daily</p><a class="btn-dark" href="live-scores.html">📺 LIVE SCORES</a><a class="btn-yellow" href="match-fixtures.html">📅 MATCH FIXTURES</a><a class="btn-white" href="transfers.html">🔥 TRANSFERS</a></div>
+<div class="hero"><img class="hero-logo" src="logo.png" alt="Arena Sports NG"><h1>⚽ ARENA SPORTS</h1><p>Live Scores • Match Fixtures • Transfers • Pool Codes • Football News — Updated Daily</p><a class="btn-dark" href="live-scores.html">📺 LIVE SCORES</a><a class="btn-yellow" href="match-fixtures.html">📅 MATCH FIXTURES</a><a class="btn-white" href="transfers.html">🔥 TRANSFERS</a><br><a class="btn-green" href="pools.html">🎯 POOL CODES + PREDICTIONS</a></div>
 
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
 
 <div class="widget"><div class="widget-top"><span>⚽ ARENA TRANSFER WIDGET</span><span style="background:#0a1931;color:#60a5fa;padding:3px 10px;border-radius:20px;font-size:11px">● LIVE</span></div><div class="widget-body"><b>🔥 LATEST:</b> Osimhen to Man Utd — 70% • Rashford to Barca — DONE • Marmoush to Spurs — 85% • <a href="transfers.html" style="color:#2563eb;font-weight:900">See All Transfers →</a></div></div>
 
-<div class="top-btns"><a href="live-scores.html"><b>📺 LIVE SCORES</b><span>Today's Matches</span></a><a href="match-fixtures.html"><b>📅 MATCH FIXTURES</b><span>This Week • All WAT</span></a><a href="transfers.html"><b>🔥 TRANSFERS</b><span>Done Deals & Rumours</span></a><a href="news.html"><b>📰 NEWS</b><span>Latest Stories</span></a></div>
+<div class="top-btns"><a href="live-scores.html"><b>📺 LIVE SCORES</b><span>Today's Matches</span></a><a href="match-fixtures.html"><b>📅 MATCH FIXTURES</b><span>This Week • All WAT</span></a><a href="transfers.html"><b>🔥 TRANSFERS</b><span>Done Deals & Rumours</span></a><a href="news.html"><b>📰 NEWS</b><span>Latest Stories</span></a><a href="pools.html" class="pool-btn"><b>🎯 POOL CODES</b><span>Week 26 • BetKing Codes + Ada Picks</span></a><a href="pools.html" class="pool-btn"><b>🏆 POOL PREDICTIONS</b><span>49 Games • 1X2 Picks</span></a></div>
+
+<div class="pool-box">
+<div class="pool-top"><span>🎯 BETKING POOL - WEEK 26 • 26 DEC</span><span>49 Games</span></div>
+<div class="pool-row"><span>Aston Villa vs Leeds United<small>Code: 189686 • Ada Pick: 1</small></span><b>1</b></div>
+<div class="pool-row"><span>Everton vs Sunderland<small>Code: 189688 • Ada Pick: X</small></span><b>X</b></div>
+<div class="pool-row"><span>Newcastle vs Man City<small>Code: 189707 • Ada Pick: 2</small></span><b>2</b></div>
+<a class="pool-btn2" href="pools.html">SEE ALL 49 POOL CODES + PREDICTIONS →</a>
+</div>
 
 <div class="fix-box">
 <div class="fix-top"><span>📅 MATCH FIXTURES - 26 DEC • BOXING DAY</span><span>WAT • Nigerian Time</span></div>
