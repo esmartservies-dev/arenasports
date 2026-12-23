@@ -15,7 +15,7 @@ h1{text-align:center;font-size:24px;margin:10px 0 5px}
 .sub{text-align:center;color:#9fb0cc;font-size:13px;margin-bottom:15px}
 .ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:18px 10px;border-radius:12px;margin:15px 0;font-size:13px}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}
-.tabs button{background:#16224a;color:#fff;border:1px solid #1e3a8a;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer}
+.tabs button{background:#16224a;color:#fff;border:1px solid #1e3a8a;padding:10px 14px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px}
 .tabs button.active{background:#facc15;color:#111;border-color:#facc15}
 .day{background:#facc15;color:#111;padding:11px 15px;font-weight:900;border-radius:12px 12px 0 0;margin-top:20px;font-size:14px}
 .box{background:#fff;color:#111;border-radius:0 0 12px 12px;overflow:hidden}
@@ -37,6 +37,13 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 <button onclick="show('seriea',this)">Serie A</button>
 <button onclick="show('bundesliga',this)">Bundesliga</button>
 <button onclick="show('ligue1',this)">Ligue 1</button>
+<button onclick="show('netherlands',this)">Netherlands</button>
+<button onclick="show('scotland',this)">Scotland</button>
+<button onclick="show('portugal',this)">Portugal</button>
+<button onclick="show('belgium',this)">Belgium</button>
+<button onclick="show('ucl',this)">Champions League</button>
+<button onclick="show('uel',this)">Europa League</button>
+<button onclick="show('uecl',this)">Conference League</button>
 </div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <div id="fixtures"></div>
@@ -62,25 +69,4 @@ seriea:[
 ],
 bundesliga:[
 ["FRI 8 JAN 2027 • BUNDESLIGA RETURN",[["Borussia Dortmund vs Mainz","8:30 PM"]]],
-["SAT 9 JAN 2027",[["Cologne vs Freiburg","3:30 PM"],["Eintracht Frankfurt vs Schalke","3:30 PM"],["Paderborn vs RB Leipzig","3:30 PM"],["Stuttgart vs Augsburg","3:30 PM"],["Gladbach vs Bayern Munich","6:30 PM"]]],
-["SUN 10 JAN 2027",[["Werder Bremen vs Union Berlin","3:30 PM"],["Hamburger SV vs Bayer Leverkusen","5:30 PM"]]]
-],
-ligue1:[
-["SAT 2 JAN 2027 • LIGUE 1 RETURN",[["Brest vs Marseille","5:00 PM"],["Monaco vs Nice","9:00 PM"],["Troyes vs Rennes","9:00 PM"],["Lorient vs Auxerre","9:00 PM"],["Toulouse vs Angers","9:00 PM"]]],
-["SUN 3 JAN 2027",[["Le Mans vs Lyon","3:00 PM"],["Lille vs Strasbourg","5:15 PM"],["Paris FC vs Le Havre","5:15 PM"],["Lens vs PSG","8:45 PM"]]]
-]
-};
-function show(key,btn){
-if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-let html='';
-DATA[key].forEach(day=>{
-html+=`<div class="day">${day[0]}</div><div class="box">`;
-day[1].forEach(m=>{html+=`<div class="row"><span>${m[0]}</span><b>${m[1]}</b></div>`});
-html+='</div>';
-});
-document.getElementById('fixtures').innerHTML=html;
-}
-show('pl');
-</script>
-</body>
-</html>
+["SAT
