@@ -19,7 +19,6 @@ th{background:#0a7a2f;color:#fff}
 <h1>BetKing Pool</h1>
 <p id="pool-week">Loading...</p>
 <div class="note">⚠️ 1 = Home Win, X = Draw, 2 = Away Win. 18+ Play responsibly.</div>
-
 <table>
 <thead>
 <tr><th>No</th><th>Match</th><th>BetKing Code</th><th>Ada Pick</th></tr>
@@ -28,9 +27,7 @@ th{background:#0a7a2f;color:#fff}
 <tr><td colspan="4" style="text-align:center">Loading pool...</td></tr>
 </tbody>
 </table>
-
 <p><a href="index.html">← Back to Arena Sports</a></p>
-
 <script>
 fetch('pools.json')
 .then(r=>r.json())
@@ -41,12 +38,7 @@ fetch('pools.json')
     html += `<tr><td>${g.no}</td><td>${g.match}</td><td class="code">${g.code}</td><td class="pick">${g.pick}</td></tr>`;
   });
   document.getElementById('pool-body').innerHTML = html;
-})
-.catch(e=>{
-  document.getElementById('pool-body').innerHTML = '<tr><td colspan="4">Pool never load. Check say pools.json dey for same folder.</td></tr>';
 });
 </script>
-
-<script data-goatcounter="https://arenasports.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
