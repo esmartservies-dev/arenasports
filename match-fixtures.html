@@ -29,58 +29,58 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header><a href="index.html">⚽ ARENA SPORTS</a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="pools.html">Pool Codes</a></nav></header>
+<header><a href="index.html">ARENA SPORTS</a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="pools.html">Pool Codes</a></nav></header>
 <div class="container">
-<h1>📅 Match Fixtures</h1>
+<h1>Match Fixtures</h1>
 <p class="sub">Auto-Updated • All times na WAT • Nigerian Time<br><span id="updated">Loading...</span></p>
 <div class="tabs">
-<button class="active" onclick="loadLeague(4328,'Premier League',this)">Premier League</button>
-<button onclick="loadLeague(4335,'La Liga',this)">La Liga</button>
-<button onclick="loadLeague(4332,'Serie A',this)">Serie A</button>
-<button onclick="loadLeague(4331,'Bundesliga',this)">Bundesliga</button>
-<button onclick="loadLeague(4334,'Ligue 1',this)">Ligue 1</button>
+<button class="active" onclick="loadLeague('eng.1','Premier League',this)">Premier League</button>
+<button onclick="loadLeague('esp.1','La Liga',this)">La Liga</button>
+<button onclick="loadLeague('ita.1','Serie A',this)">Serie A</button>
+<button onclick="loadLeague('ger.1','Bundesliga',this)">Bundesliga</button>
+<button onclick="loadLeague('fra.1','Ligue 1',this)">Ligue 1</button>
 </div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
-<div id="fixtures"><div class="loading">⏳ Loading fixtures...</div></div>
-<a class="back" href="index.html">← Back to Home</a>
+<div id="fixtures"><div class="loading">Loading fixtures...</div></div>
+<a class="back" href="index.html">Back to Home</a>
 <p style="text-align:center;font-size:12px;color:#888">Fixtures fit change. Auto-updated daily.</p>
 </div>
 <footer>© 2026 Arena Sports NG • Warri, Delta State</footer>
 <script>
-function fDate(d){return new Date(d).toLocaleDateString('en-NG',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Lagos'})}
-function fTime(d){return new Date(d).toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Africa/Lagos'})}
-async function loadLeague(id,name,btn){
+function fmt(d,opt){return new Date(d).toLocaleString('en-NG',Object.assign({timeZone:'Africa/Lagos'},opt))}
+function ymd(d){return d.toISOString().slice(0,10).replaceAll('-','')}
+async function loadLeague(code,name,btn){
 if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 const box=document.getElementById('fixtures');
-box.innerHTML='<div class="loading">⏳ Loading '+name+' fixtures...</div>';
+box.innerHTML='<div class="loading">Loading '+name+' fixtures...</div>';
+const start=new Date(),end=new Date();end.setDate(start.getDate()+21);
+const url=`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${ymd(start)}-${ymd(end)}&limit=100`;
 try{
-const res=await fetch('https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id='+id);
+const res=await fetch(url);
 const data=await res.json();
-const events=data.events||[];
-document.getElementById('updated').textContent='Last Updated: '+new Date().toLocaleString('en-NG',{timeZone:'Africa/Lagos'});
-if(!events.length){box.innerHTML='<div class="loading">No upcoming '+name+' fixtures now. Dem fit dey on winter break.</div>';return}
+const events=(data.events||[]).filter(e=>new Date(e.date)>=new Date(Date.now()-86400000));
+document.getElementById('updated').textContent='Last Updated: '+fmt(new Date(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+if(!events.length){box.innerHTML='<div class="loading">No '+name+' fixtures for next 21 days. Dem fit dey on winter break.</div>';return}
 let grouped={};
-events.forEach(e=>{
-let dt=e.strTimestamp?e.strTimestamp+'Z':e.dateEvent+'T'+(e.strTime||'15:00:00')+'Z';
-e._dt=dt;
-let d=fDate(dt);
-if(!grouped[d])grouped[d]=[];
-grouped[d].push(e);
-});
+events.forEach(e=>{let d=fmt(e.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'});if(!grouped[d])grouped[d]=[];grouped[d].push(e)});
 let html='';
 for(let date in grouped){
 html+=`<div class="day">${date.toUpperCase()} • ${name.toUpperCase()}</div><div class="box">`;
 grouped[date].forEach(e=>{
-html+=`<div class="row"><span>${e.strHomeTeam} vs ${e.strAwayTeam}<small>${e.strVenue||name}</small></span><b>${fTime(e._dt)}</b></div>`;
+const c=e.competitions[0];
+const home=c.competitors.find(t=>t.homeAway==='home');
+const away=c.competitors.find(t=>t.homeAway==='away');
+const venue=c.venue?c.venue.fullName:name;
+html+=`<div class="row"><span>${home.team.displayName} vs ${away.team.displayName}<small>${venue}</small></span><b>${fmt(e.date,{hour:'2-digit',minute:'2-digit',hour12:true})}</b></div>`;
 });
 html+='</div>';
 }
 box.innerHTML=html;
 }catch(err){
-box.innerHTML='<div class="loading">Network slow. Refresh page try again.</div>';
+box.innerHTML='<div class="loading">Network slow. Refresh try again.</div>';
 }
 }
-loadLeague(4328,'Premier League');
+loadLeague('eng.1','Premier League');
 </script>
 </body>
 </html>
