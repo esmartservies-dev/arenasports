@@ -17,12 +17,11 @@ h1{text-align:center;font-size:24px;margin:10px 0 5px}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}
 .tabs button{background:#16224a;color:#fff;border:1px solid #1e3a8a;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer}
 .tabs button.active{background:#facc15;color:#111;border-color:#facc15}
-.day{background:#facc15;color:#111;padding:11px 15px;font-weight:900;border-radius:12px 12px 0 0;margin-top:20px;font-size:15px}
+.day{background:#facc15;color:#111;padding:11px 15px;font-weight:900;border-radius:12px 12px 0 0;margin-top:20px;font-size:14px}
 .box{background:#fff;color:#111;border-radius:0 0 12px 12px;overflow:hidden}
 .row{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid #eee;font-size:14px;font-weight:700}
 .row small{color:#888;font-weight:400;display:block}
 .row b{color:#ef4444;white-space:nowrap;margin-left:10px}
-.row .vs{color:#999;font-size:12px}
 .loading{text-align:center;padding:30px;color:#9fb0cc}
 .back{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;text-decoration:none;font-weight:900;border-radius:10px;margin:20px 0}
 footer{text-align:center;color:#888;font-size:12px;padding:20px}
@@ -34,88 +33,79 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 <div class="container">
 <h1>📅 Match Fixtures</h1>
 <p class="sub">Auto-Updated • All times na WAT • Nigerian Time<br><span id="updated">Loading...</span></p>
-
 <div class="tabs">
-<button class="active" onclick="loadLeague('PL',this)">🏴󐁧󐁢󐁥󐁮󐁧󐁿 Premier League</button>
-<button onclick="loadLeague('PD',this)">🇪🇸 La Liga</button>
-<button onclick="loadLeague('SA',this)">🇮🇹 Serie A</button>
-<button onclick="loadLeague('BL1',this)">🇩🇪 Bundesliga</button>
-<button onclick="loadLeague('FL1',this)">🇫🇷 Ligue 1</button>
+<button class="active" onclick="loadLeague('PL',this)">Premier League</button>
+<button onclick="loadLeague('PD',this)">La Liga</button>
+<button onclick="loadLeague('SA',this)">Serie A</button>
+<button onclick="loadLeague('BL1',this)">Bundesliga</button>
+<button onclick="loadLeague('FL1',this)">Ligue 1</button>
 </div>
-
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
-
-<div id="fixtures"><div class="loading">⏳ Loading fixtures... e dey pull from API now...</div></div>
-
+<div id="fixtures"><div class="loading">⏳ Loading fixtures...</div></div>
 <a class="back" href="index.html">← Back to Home</a>
-<p style="text-align:center;font-size:12px;color:#888">Fixtures fit change. Auto-updated from Football-Data.org</p>
+<p style="text-align:center;font-size:12px;color:#888">Fixtures fit change. Auto-updated daily.</p>
 </div>
 <footer>© 2026 Arena Sports NG • Warri, Delta State</footer>
-
 <script>
-const API_KEY = "fdeb3e36c16a4e54bd51b314125e0efe";
-let currentLeague = 'PL';
-
-function formatDate(d){
-  const date = new Date(d);
-  return date.toLocaleDateString('en-NG',{weekday:'short', day:'numeric', month:'short', year:'numeric', timeZone:'Africa/Lagos'});
+const API_KEY="fdeb3e36c16a4e54bd51b314125e0efe";
+function fDate(d){return new Date(d).toLocaleDateString('en-NG',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Lagos'})}
+function fTime(d){return new Date(d).toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Africa/Lagos'})}
+function backup(){
+document.getElementById('updated').textContent='Showing Boxing Day fixtures';
+return `<div class="day">SAT 26 DEC 2026 • PREMIER LEAGUE</div><div class="box">
+<div class="row"><span>Aston Villa vs Leeds United</span><b>1:30 PM</b></div>
+<div class="row"><span>Everton vs Sunderland</span><b>4:00 PM</b></div>
+<div class="row"><span>Fulham vs Brighton</span><b>4:00 PM</b></div>
+<div class="row"><span>Ipswich Town vs Brentford</span><b>4:00 PM</b></div>
+<div class="row"><span>Tottenham vs Bournemouth</span><b>4:00 PM</b></div>
+<div class="row"><span>Hull City vs Liverpool</span><b>6:30 PM</b></div>
+<div class="row"><span>Newcastle vs Man City</span><b>9:00 PM</b></div></div>
+<div class="day">SUN 27 DEC 2026 • PREMIER LEAGUE</div><div class="box">
+<div class="row"><span>Coventry City vs Chelsea</span><b>3:00 PM</b></div>
+<div class="row"><span>Man Utd vs Nottingham Forest</span><b>5:30 PM</b></div>
+<div class="row"><span>Crystal Palace vs Arsenal</span><b>8:00 PM</b></div></div>`;
 }
-function formatTime(d){
-  const date = new Date(d);
-  return date.toLocaleTimeString('en-NG',{hour:'2-digit', minute:'2-digit', hour12:true, timeZone:'Africa/Lagos'});
+async function loadLeague(code,btn){
+if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+const box=document.getElementById('fixtures');
+box.innerHTML='<div class="loading">⏳ Loading fixtures...</div>';
+const cacheKey='fix_'+code;
+try{
+const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');
+if(cached && Date.now()-cached.time<600000){render(cached.data);return}
+}catch(e){}
+const today=new Date(),next=new Date();next.setDate(today.getDate()+14);
+const from=today.toISOString().split('T')[0],to=next.toISOString().split('T')[0];
+const apiUrl=`https://api.football-data.org/v4/competitions/${code}/matches?status=SCHEDULED&dateFrom=${from}&dateTo=${to}`;
+const urls=[apiUrl,'https://corsproxy.io/?url='+encodeURIComponent(apiUrl)];
+let data=null;
+for(const url of urls){
+try{
+const res=await fetch(url,{headers:{'X-Auth-Token':API_KEY}});
+if(!res.ok) continue;
+data=await res.json();
+if(data.matches) break;
+}catch(e){}
 }
-
-async function loadLeague(code, btn){
-  if(btn){
-    document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-  currentLeague = code;
-  const box = document.getElementById('fixtures');
-  box.innerHTML = '<div class="loading">⏳ Loading fixtures...</div>';
-  
-  // Next 14 days
-  const today = new Date();
-  const next = new Date(); next.setDate(today.getDate()+14);
-  const from = today.toISOString().split('T')[0];
-  const to = next.toISOString().split('T')[0];
-
-  try{
-    const res = await fetch(`https://api.football-data.org/v4/competitions/${code}/matches?status=SCHEDULED&dateFrom=${from}&dateTo=${to}`, {
-      headers:{ 'X-Auth-Token': API_KEY }
-    });
-    if(!res.ok) throw new Error('API error '+res.status);
-    const data = await res.json();
-    document.getElementById('updated').textContent = 'Last Updated: ' + new Date().toLocaleString('en-NG',{timeZone:'Africa/Lagos'});
-    
-    if(!data.matches || data.matches.length===0){
-      box.innerHTML = '<div class="loading">No fixtures for next 14 days.</div>';
-      return;
-    }
-    // Group by date
-    let grouped = {};
-    data.matches.forEach(m=>{
-      let d = formatDate(m.utcDate);
-      if(!grouped[d]) grouped[d]=[];
-      grouped[d].push(m);
-    });
-    let html = '';
-    for(let date in grouped){
-      html += `<div class="day">${date.toUpperCase()} • ${grouped[date][0].competition.name.toUpperCase()}</div><div class="box">`;
-      grouped[date].forEach(m=>{
-        html += `<div class="row"><span>${m.homeTeam.shortName || m.homeTeam.name} <span class="vs">vs</span> ${m.awayTeam.shortName || m.awayTeam.name}<small>${m.competition.name} • Matchday ${m.matchday || ''}</small></span><b>${formatTime(m.utcDate)}</b></div>`;
-      });
-      html += `</div>`;
-    }
-    box.innerHTML = html;
-  }catch(e){
-    console.log(e);
-    box.innerHTML = `<div class="loading">⚠️ API no gree load now (Free plan get limit: 10 calls per minute).<br><br>Wait 1 minute, refresh page.<br><br><b>Backup Fixtures - Boxing Day:</b><br><br>
-    <div style="background:#fff;color:#111;border-radius:12px;padding:15px;text-align:left">
-    <b>SAT 26 DEC</b><br>13:30 Villa vs Leeds<br>16:00 Everton vs Sunderland<br>16:00 Fulham vs Brighton<br>16:00 Ipswich vs Brentford<br>16:00 Tottenham vs Bournemouth<br>18:30 Hull vs Liverpool<br>21:00 Newcastle vs Man City<br><br>
-    <b>SUN 27 DEC</b><br>15:00 Coventry vs Chelsea<br>17:30 Man Utd vs Forest<br>20:00 Palace vs Arsenal
-    </div></div>`;
-  }
+if(!data||!data.matches){box.innerHTML=backup();return}
+try{localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),data:data}))}catch(e){}
+render(data);
+}
+function render(data){
+const box=document.getElementById('fixtures');
+document.getElementById('updated').textContent='Last Updated: '+new Date().toLocaleString('en-NG',{timeZone:'Africa/Lagos'});
+if(!data.matches.length){box.innerHTML='<div class="loading">No fixtures for next 14 days.</div>';return}
+let grouped={};
+data.matches.forEach(m=>{let d=fDate(m.utcDate);if(!grouped[d])grouped[d]=[];grouped[d].push(m)});
+let html='';
+for(let date in grouped){
+html+=`<div class="day">${date.toUpperCase()} • ${grouped[date][0].competition.name.toUpperCase()}</div><div class="box">`;
+grouped[date].forEach(m=>{
+html+=`<div class="row"><span>${m.homeTeam.shortName||m.homeTeam.name} vs ${m.awayTeam.shortName||m.awayTeam.name}<small>Matchday ${m.matchday||''}</small></span><b>${fTime(m.utcDate)}</b></div>`;
+});
+html+='</div>';
+}
+box.innerHTML=html;
 }
 loadLeague('PL');
 </script>
