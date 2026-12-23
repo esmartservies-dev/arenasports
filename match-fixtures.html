@@ -15,7 +15,7 @@ h1{text-align:center;font-size:24px;margin:10px 0 5px}
 .sub{text-align:center;color:#9fb0cc;font-size:13px;margin-bottom:15px}
 .ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:18px 10px;border-radius:12px;margin:15px 0;font-size:13px}
 .tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:15px 0}
-.tabs button{background:#16224a;color:#fff;border:1px solid #1e3a8a;padding:10px 14px;border-radius:20px;font-weight:800;cursor:pointer;font-size:13px}
+.tabs button{background:#16224a;color:#fff;border:1px solid #1e3a8a;padding:10px 16px;border-radius:20px;font-weight:800;cursor:pointer}
 .tabs button.active{background:#facc15;color:#111;border-color:#facc15}
 .day{background:#facc15;color:#111;padding:11px 15px;font-weight:900;border-radius:12px 12px 0 0;margin-top:20px;font-size:14px}
 .box{background:#fff;color:#111;border-radius:0 0 12px 12px;overflow:hidden}
@@ -30,28 +30,57 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 <header><a href="index.html">ARENA SPORTS</a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="pools.html">Pool Codes</a></nav></header>
 <div class="container">
 <h1>Match Fixtures</h1>
-<p class="sub">All times na WAT - Nigerian Time<br>Updated 24 Dec 2026</p>
+<p class="sub">All times na WAT • Nigerian Time<br>Updated 24 Dec 2026</p>
 <div class="tabs">
-<button class="active" onclick="showLeague('pl',this)">Premier League</button>
-<button onclick="showLeague('laliga',this)">La Liga</button>
-<button onclick="showLeague('seriea',this)">Serie A</button>
-<button onclick="showLeague('bundesliga',this)">Bundesliga</button>
-<button onclick="showLeague('ligue1',this)">Ligue 1</button>
-<button onclick="showLeague('netherlands',this)">Netherlands</button>
-<button onclick="showLeague('scotland',this)">Scotland</button>
-<button onclick="showLeague('portugal',this)">Portugal</button>
-<button onclick="showLeague('belgium',this)">Belgium</button>
-<button onclick="showLeague('ucl',this)">Champions League</button>
-<button onclick="showLeague('uel',this)">Europa League</button>
-<button onclick="showLeague('uecl',this)">Conference League</button>
+<button class="active" onclick="show('pl',this)">Premier League</button>
+<button onclick="show('laliga',this)">La Liga</button>
+<button onclick="show('seriea',this)">Serie A</button>
+<button onclick="show('bundesliga',this)">Bundesliga</button>
+<button onclick="show('ligue1',this)">Ligue 1</button>
 </div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <div id="fixtures"></div>
 <a class="back" href="index.html">Back to Home</a>
 </div>
-<footer>2026 Arena Sports NG - Warri, Delta State</footer>
+<footer>© 2026 Arena Sports NG • Warri, Delta State</footer>
 <script>
-var DATA={
-pl:[["SAT 26 DEC 2026 - BOXING DAY",[["Aston Villa vs Leeds United","1:30 PM"],["Everton vs Sunderland","4:00 PM"],["Fulham vs Brighton","4:00 PM"],["Ipswich Town vs Brentford","4:00 PM"],["Tottenham vs Bournemouth","4:00 PM"],["Hull City vs Liverpool","6:30 PM"],["Newcastle vs Man City","9:00 PM"]]],["SUN 27 DEC 2026",[["Coventry City vs Chelsea","3:00 PM"],["Man Utd vs Nottingham Forest","5:30 PM"],["Crystal Palace vs Arsenal","8:00 PM"]]],["TUE 29 DEC 2026",[["Hull City vs Leeds United","8:30 PM"],["Tottenham vs Brighton","8:30 PM"],["Everton vs Man City","9:15 PM"]]],["WED 30 DEC 2026",[["Coventry City vs Brentford","8:30 PM"],["Crystal Palace vs Bournemouth","8:30 PM"],["Fulham vs Arsenal","8:30 PM"],["Man Utd vs Sunderland","8:30 PM"],["Newcastle vs Nottingham Forest","8:30 PM"],["Aston Villa vs Liverpool","9:15 PM"],["Ipswich Town vs Chelsea","9:15 PM"]]]],
-laliga:[["SAT 2 JAN 2027 - LA LIGA RETURN",[["Rayo Vallecano vs Atletico Madrid","2:00 PM"],["Levante vs Valencia","4:15 PM"],["Real Sociedad vs Osasuna","6:30 PM"],["Espanyol vs Barcelona","9:00 PM"]]],["SUN 3 JAN 2027",[["Villarreal vs Sevilla","2:00 PM"],["Real Madrid vs Getafe","4:15 PM"],["Racing Santander vs Athletic Club","6:30 PM"],["Malaga vs Elche","6:30 PM"],["Celta Vigo vs Deportivo La Coruna","9:00 PM"]]],["MON 4 JAN 2027",[["Real Betis vs Alaves","9:00 PM"]]]],
-seriea:[["SAT 2 JAN 2027 - SERIE A RETURN",[["Cagliari vs Genoa","12:30 PM"],["Fiorentina vs Lazio","3:00 PM"],["Torino vs Venezia","3:00 PM"],["Roma vs Frosinone","6:00 PM"],["Monza vs AC Milan","8:45 PM"]]],["SUN 3 JAN 2027",[["Inter vs Sassuolo","TBC"],["Bologna vs Juventus","TBC"],["Napoli vs Lecce","TBC"],["Atalanta vs Como","TBC"],["Udinese vs Parma","T
+const DATA={
+pl:[
+["SAT 26 DEC 2026 • BOXING DAY",[["Aston Villa vs Leeds United","1:30 PM"],["Everton vs Sunderland","4:00 PM"],["Fulham vs Brighton","4:00 PM"],["Ipswich Town vs Brentford","4:00 PM"],["Tottenham vs Bournemouth","4:00 PM"],["Hull City vs Liverpool","6:30 PM"],["Newcastle vs Man City","9:00 PM"]]],
+["SUN 27 DEC 2026",[["Coventry City vs Chelsea","3:00 PM"],["Man Utd vs Nottingham Forest","5:30 PM"],["Crystal Palace vs Arsenal","8:00 PM"]]],
+["TUE 29 DEC 2026",[["Hull City vs Leeds United","8:30 PM"],["Tottenham vs Brighton","8:30 PM"],["Everton vs Man City","9:15 PM"]]],
+["WED 30 DEC 2026",[["Coventry City vs Brentford","8:30 PM"],["Crystal Palace vs Bournemouth","8:30 PM"],["Fulham vs Arsenal","8:30 PM"],["Man Utd vs Sunderland","8:30 PM"],["Newcastle vs Nottingham Forest","8:30 PM"],["Aston Villa vs Liverpool","9:15 PM"],["Ipswich Town vs Chelsea","9:15 PM"]]]
+],
+laliga:[
+["SAT 2 JAN 2027 • LA LIGA RETURN",[["Rayo Vallecano vs Atletico Madrid","2:00 PM"],["Levante vs Valencia","4:15 PM"],["Real Sociedad vs Osasuna","6:30 PM"],["Espanyol vs Barcelona","9:00 PM"]]],
+["SUN 3 JAN 2027",[["Villarreal vs Sevilla","2:00 PM"],["Real Madrid vs Getafe","4:15 PM"],["Racing Santander vs Athletic Club","6:30 PM"],["Malaga vs Elche","6:30 PM"],["Celta Vigo vs Deportivo La Coruna","9:00 PM"]]],
+["MON 4 JAN 2027",[["Real Betis vs Alaves","9:00 PM"]]]
+],
+seriea:[
+["SAT 2 JAN 2027 • SERIE A RETURN",[["Cagliari vs Genoa","12:30 PM"],["Fiorentina vs Lazio","3:00 PM"],["Torino vs Venezia","3:00 PM"],["Roma vs Frosinone","6:00 PM"],["Monza vs AC Milan","8:45 PM"]]],
+["SUN 3 JAN 2027",[["Inter vs Sassuolo","TBC"],["Bologna vs Juventus","TBC"],["Napoli vs Lecce","TBC"],["Atalanta vs Como","TBC"],["Udinese vs Parma","TBC"]]]
+],
+bundesliga:[
+["FRI 8 JAN 2027 • BUNDESLIGA RETURN",[["Borussia Dortmund vs Mainz","8:30 PM"]]],
+["SAT 9 JAN 2027",[["Cologne vs Freiburg","3:30 PM"],["Eintracht Frankfurt vs Schalke","3:30 PM"],["Paderborn vs RB Leipzig","3:30 PM"],["Stuttgart vs Augsburg","3:30 PM"],["Gladbach vs Bayern Munich","6:30 PM"]]],
+["SUN 10 JAN 2027",[["Werder Bremen vs Union Berlin","3:30 PM"],["Hamburger SV vs Bayer Leverkusen","5:30 PM"]]]
+],
+ligue1:[
+["SAT 2 JAN 2027 • LIGUE 1 RETURN",[["Brest vs Marseille","5:00 PM"],["Monaco vs Nice","9:00 PM"],["Troyes vs Rennes","9:00 PM"],["Lorient vs Auxerre","9:00 PM"],["Toulouse vs Angers","9:00 PM"]]],
+["SUN 3 JAN 2027",[["Le Mans vs Lyon","3:00 PM"],["Lille vs Strasbourg","5:15 PM"],["Paris FC vs Le Havre","5:15 PM"],["Lens vs PSG","8:45 PM"]]]
+]
+};
+function show(key,btn){
+if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+let html='';
+DATA[key].forEach(day=>{
+html+=`<div class="day">${day[0]}</div><div class="box">`;
+day[1].forEach(m=>{html+=`<div class="row"><span>${m[0]}</span><b>${m[1]}</b></div>`});
+html+='</div>';
+});
+document.getElementById('fixtures').innerHTML=html;
+}
+show('pl');
+</script>
+</body>
+</html>
