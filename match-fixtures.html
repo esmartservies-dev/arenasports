@@ -34,11 +34,11 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 <h1>📅 Match Fixtures</h1>
 <p class="sub">Auto-Updated • All times na WAT • Nigerian Time<br><span id="updated">Loading...</span></p>
 <div class="tabs">
-<button class="active" onclick="loadLeague('PL',this)">Premier League</button>
-<button onclick="loadLeague('PD',this)">La Liga</button>
-<button onclick="loadLeague('SA',this)">Serie A</button>
-<button onclick="loadLeague('BL1',this)">Bundesliga</button>
-<button onclick="loadLeague('FL1',this)">Ligue 1</button>
+<button class="active" onclick="loadLeague(4328,'Premier League',this)">Premier League</button>
+<button onclick="loadLeague(4335,'La Liga',this)">La Liga</button>
+<button onclick="loadLeague(4332,'Serie A',this)">Serie A</button>
+<button onclick="loadLeague(4331,'Bundesliga',this)">Bundesliga</button>
+<button onclick="loadLeague(4334,'Ligue 1',this)">Ligue 1</button>
 </div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <div id="fixtures"><div class="loading">⏳ Loading fixtures...</div></div>
@@ -47,67 +47,40 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 </div>
 <footer>© 2026 Arena Sports NG • Warri, Delta State</footer>
 <script>
-const API_KEY="fdeb3e36c16a4e54bd51b314125e0efe";
 function fDate(d){return new Date(d).toLocaleDateString('en-NG',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Africa/Lagos'})}
 function fTime(d){return new Date(d).toLocaleTimeString('en-NG',{hour:'2-digit',minute:'2-digit',hour12:true,timeZone:'Africa/Lagos'})}
-function backup(){
-document.getElementById('updated').textContent='Showing Boxing Day fixtures';
-return `<div class="day">SAT 26 DEC 2026 • PREMIER LEAGUE</div><div class="box">
-<div class="row"><span>Aston Villa vs Leeds United</span><b>1:30 PM</b></div>
-<div class="row"><span>Everton vs Sunderland</span><b>4:00 PM</b></div>
-<div class="row"><span>Fulham vs Brighton</span><b>4:00 PM</b></div>
-<div class="row"><span>Ipswich Town vs Brentford</span><b>4:00 PM</b></div>
-<div class="row"><span>Tottenham vs Bournemouth</span><b>4:00 PM</b></div>
-<div class="row"><span>Hull City vs Liverpool</span><b>6:30 PM</b></div>
-<div class="row"><span>Newcastle vs Man City</span><b>9:00 PM</b></div></div>
-<div class="day">SUN 27 DEC 2026 • PREMIER LEAGUE</div><div class="box">
-<div class="row"><span>Coventry City vs Chelsea</span><b>3:00 PM</b></div>
-<div class="row"><span>Man Utd vs Nottingham Forest</span><b>5:30 PM</b></div>
-<div class="row"><span>Crystal Palace vs Arsenal</span><b>8:00 PM</b></div></div>`;
-}
-async function loadLeague(code,btn){
+async function loadLeague(id,name,btn){
 if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 const box=document.getElementById('fixtures');
-box.innerHTML='<div class="loading">⏳ Loading fixtures...</div>';
-const cacheKey='fix_'+code;
+box.innerHTML='<div class="loading">⏳ Loading '+name+' fixtures...</div>';
 try{
-const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');
-if(cached && Date.now()-cached.time<600000){render(cached.data);return}
-}catch(e){}
-const today=new Date(),next=new Date();next.setDate(today.getDate()+14);
-const from=today.toISOString().split('T')[0],to=next.toISOString().split('T')[0];
-const apiUrl=`https://api.football-data.org/v4/competitions/${code}/matches?status=SCHEDULED&dateFrom=${from}&dateTo=${to}`;
-const urls=[apiUrl,'https://corsproxy.io/?url='+encodeURIComponent(apiUrl)];
-let data=null;
-for(const url of urls){
-try{
-const res=await fetch(url,{headers:{'X-Auth-Token':API_KEY}});
-if(!res.ok) continue;
-data=await res.json();
-if(data.matches) break;
-}catch(e){}
-}
-if(!data||!data.matches){box.innerHTML=backup();return}
-try{localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),data:data}))}catch(e){}
-render(data);
-}
-function render(data){
-const box=document.getElementById('fixtures');
+const res=await fetch('https://www.thesportsdb.com/api/v1/json/3/eventsnextleague.php?id='+id);
+const data=await res.json();
+const events=data.events||[];
 document.getElementById('updated').textContent='Last Updated: '+new Date().toLocaleString('en-NG',{timeZone:'Africa/Lagos'});
-if(!data.matches.length){box.innerHTML='<div class="loading">No fixtures for next 14 days.</div>';return}
+if(!events.length){box.innerHTML='<div class="loading">No upcoming '+name+' fixtures now. Dem fit dey on winter break.</div>';return}
 let grouped={};
-data.matches.forEach(m=>{let d=fDate(m.utcDate);if(!grouped[d])grouped[d]=[];grouped[d].push(m)});
+events.forEach(e=>{
+let dt=e.strTimestamp?e.strTimestamp+'Z':e.dateEvent+'T'+(e.strTime||'15:00:00')+'Z';
+e._dt=dt;
+let d=fDate(dt);
+if(!grouped[d])grouped[d]=[];
+grouped[d].push(e);
+});
 let html='';
 for(let date in grouped){
-html+=`<div class="day">${date.toUpperCase()} • ${grouped[date][0].competition.name.toUpperCase()}</div><div class="box">`;
-grouped[date].forEach(m=>{
-html+=`<div class="row"><span>${m.homeTeam.shortName||m.homeTeam.name} vs ${m.awayTeam.shortName||m.awayTeam.name}<small>Matchday ${m.matchday||''}</small></span><b>${fTime(m.utcDate)}</b></div>`;
+html+=`<div class="day">${date.toUpperCase()} • ${name.toUpperCase()}</div><div class="box">`;
+grouped[date].forEach(e=>{
+html+=`<div class="row"><span>${e.strHomeTeam} vs ${e.strAwayTeam}<small>${e.strVenue||name}</small></span><b>${fTime(e._dt)}</b></div>`;
 });
 html+='</div>';
 }
 box.innerHTML=html;
+}catch(err){
+box.innerHTML='<div class="loading">Network slow. Refresh page try again.</div>';
 }
-loadLeague('PL');
+}
+loadLeague(4328,'Premier League');
 </script>
 </body>
 </html>
