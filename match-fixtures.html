@@ -20,9 +20,7 @@ h1{text-align:center;font-size:24px;margin:10px 0 5px}
 .day{background:#facc15;color:#111;padding:11px 15px;font-weight:900;border-radius:12px 12px 0 0;margin-top:20px;font-size:14px}
 .box{background:#fff;color:#111;border-radius:0 0 12px 12px;overflow:hidden}
 .row{display:flex;justify-content:space-between;align-items:center;padding:13px 15px;border-bottom:1px solid #eee;font-size:14px;font-weight:700}
-.row small{color:#888;font-weight:400;display:block}
 .row b{color:#ef4444;white-space:nowrap;margin-left:10px}
-.loading{text-align:center;padding:30px;color:#9fb0cc}
 .back{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;text-decoration:none;font-weight:900;border-radius:10px;margin:20px 0}
 footer{text-align:center;color:#888;font-size:12px;padding:20px}
 @media(max-width:550px){nav{display:none}}
@@ -32,55 +30,57 @@ footer{text-align:center;color:#888;font-size:12px;padding:20px}
 <header><a href="index.html">ARENA SPORTS</a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="pools.html">Pool Codes</a></nav></header>
 <div class="container">
 <h1>Match Fixtures</h1>
-<p class="sub">Auto-Updated • All times na WAT • Nigerian Time<br><span id="updated">Loading...</span></p>
+<p class="sub">All times na WAT • Nigerian Time<br>Updated 24 Dec 2026</p>
 <div class="tabs">
-<button class="active" onclick="loadLeague('eng.1','Premier League',this)">Premier League</button>
-<button onclick="loadLeague('esp.1','La Liga',this)">La Liga</button>
-<button onclick="loadLeague('ita.1','Serie A',this)">Serie A</button>
-<button onclick="loadLeague('ger.1','Bundesliga',this)">Bundesliga</button>
-<button onclick="loadLeague('fra.1','Ligue 1',this)">Ligue 1</button>
+<button class="active" onclick="show('pl',this)">Premier League</button>
+<button onclick="show('laliga',this)">La Liga</button>
+<button onclick="show('seriea',this)">Serie A</button>
+<button onclick="show('bundesliga',this)">Bundesliga</button>
+<button onclick="show('ligue1',this)">Ligue 1</button>
 </div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
-<div id="fixtures"><div class="loading">Loading fixtures...</div></div>
+<div id="fixtures"></div>
 <a class="back" href="index.html">Back to Home</a>
-<p style="text-align:center;font-size:12px;color:#888">Fixtures fit change. Auto-updated daily.</p>
 </div>
 <footer>© 2026 Arena Sports NG • Warri, Delta State</footer>
 <script>
-function fmt(d,opt){return new Date(d).toLocaleString('en-NG',Object.assign({timeZone:'Africa/Lagos'},opt))}
-function ymd(d){return d.toISOString().slice(0,10).replaceAll('-','')}
-async function loadLeague(code,name,btn){
+const DATA={
+pl:[
+["SAT 26 DEC 2026 • BOXING DAY",[["Aston Villa vs Leeds United","1:30 PM"],["Everton vs Sunderland","4:00 PM"],["Fulham vs Brighton","4:00 PM"],["Ipswich Town vs Brentford","4:00 PM"],["Tottenham vs Bournemouth","4:00 PM"],["Hull City vs Liverpool","6:30 PM"],["Newcastle vs Man City","9:00 PM"]]],
+["SUN 27 DEC 2026",[["Coventry City vs Chelsea","3:00 PM"],["Man Utd vs Nottingham Forest","5:30 PM"],["Crystal Palace vs Arsenal","8:00 PM"]]],
+["TUE 29 DEC 2026",[["Hull City vs Leeds United","8:30 PM"],["Tottenham vs Brighton","8:30 PM"],["Everton vs Man City","9:15 PM"]]],
+["WED 30 DEC 2026",[["Coventry City vs Brentford","8:30 PM"],["Crystal Palace vs Bournemouth","8:30 PM"],["Fulham vs Arsenal","8:30 PM"],["Man Utd vs Sunderland","8:30 PM"],["Newcastle vs Nottingham Forest","8:30 PM"],["Aston Villa vs Liverpool","9:15 PM"],["Ipswich Town vs Chelsea","9:15 PM"]]]
+],
+laliga:[
+["SAT 2 JAN 2027 • LA LIGA RETURN",[["Rayo Vallecano vs Atletico Madrid","2:00 PM"],["Levante vs Valencia","4:15 PM"],["Real Sociedad vs Osasuna","6:30 PM"],["Espanyol vs Barcelona","9:00 PM"]]],
+["SUN 3 JAN 2027",[["Villarreal vs Sevilla","2:00 PM"],["Real Madrid vs Getafe","4:15 PM"],["Racing Santander vs Athletic Club","6:30 PM"],["Malaga vs Elche","6:30 PM"],["Celta Vigo vs Deportivo La Coruna","9:00 PM"]]],
+["MON 4 JAN 2027",[["Real Betis vs Alaves","9:00 PM"]]]
+],
+seriea:[
+["SAT 2 JAN 2027 • SERIE A RETURN",[["Cagliari vs Genoa","12:30 PM"],["Fiorentina vs Lazio","3:00 PM"],["Torino vs Venezia","3:00 PM"],["Roma vs Frosinone","6:00 PM"],["Monza vs AC Milan","8:45 PM"]]],
+["SUN 3 JAN 2027",[["Inter vs Sassuolo","TBC"],["Bologna vs Juventus","TBC"],["Napoli vs Lecce","TBC"],["Atalanta vs Como","TBC"],["Udinese vs Parma","TBC"]]]
+],
+bundesliga:[
+["FRI 8 JAN 2027 • BUNDESLIGA RETURN",[["Borussia Dortmund vs Mainz","8:30 PM"]]],
+["SAT 9 JAN 2027",[["Cologne vs Freiburg","3:30 PM"],["Eintracht Frankfurt vs Schalke","3:30 PM"],["Paderborn vs RB Leipzig","3:30 PM"],["Stuttgart vs Augsburg","3:30 PM"],["Gladbach vs Bayern Munich","6:30 PM"]]],
+["SUN 10 JAN 2027",[["Werder Bremen vs Union Berlin","3:30 PM"],["Hamburger SV vs Bayer Leverkusen","5:30 PM"]]]
+],
+ligue1:[
+["SAT 2 JAN 2027 • LIGUE 1 RETURN",[["Brest vs Marseille","5:00 PM"],["Monaco vs Nice","9:00 PM"],["Troyes vs Rennes","9:00 PM"],["Lorient vs Auxerre","9:00 PM"],["Toulouse vs Angers","9:00 PM"]]],
+["SUN 3 JAN 2027",[["Le Mans vs Lyon","3:00 PM"],["Lille vs Strasbourg","5:15 PM"],["Paris FC vs Le Havre","5:15 PM"],["Lens vs PSG","8:45 PM"]]]
+]
+};
+function show(key,btn){
 if(btn){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
-const box=document.getElementById('fixtures');
-box.innerHTML='<div class="loading">Loading '+name+' fixtures...</div>';
-const start=new Date(),end=new Date();end.setDate(start.getDate()+21);
-const url=`https://site.api.espn.com/apis/site/v2/sports/soccer/${code}/scoreboard?dates=${ymd(start)}-${ymd(end)}&limit=100`;
-try{
-const res=await fetch(url);
-const data=await res.json();
-const events=(data.events||[]).filter(e=>new Date(e.date)>=new Date(Date.now()-86400000));
-document.getElementById('updated').textContent='Last Updated: '+fmt(new Date(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-if(!events.length){box.innerHTML='<div class="loading">No '+name+' fixtures for next 21 days. Dem fit dey on winter break.</div>';return}
-let grouped={};
-events.forEach(e=>{let d=fmt(e.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'});if(!grouped[d])grouped[d]=[];grouped[d].push(e)});
 let html='';
-for(let date in grouped){
-html+=`<div class="day">${date.toUpperCase()} • ${name.toUpperCase()}</div><div class="box">`;
-grouped[date].forEach(e=>{
-const c=e.competitions[0];
-const home=c.competitors.find(t=>t.homeAway==='home');
-const away=c.competitors.find(t=>t.homeAway==='away');
-const venue=c.venue?c.venue.fullName:name;
-html+=`<div class="row"><span>${home.team.displayName} vs ${away.team.displayName}<small>${venue}</small></span><b>${fmt(e.date,{hour:'2-digit',minute:'2-digit',hour12:true})}</b></div>`;
-});
+DATA[key].forEach(day=>{
+html+=`<div class="day">${day[0]}</div><div class="box">`;
+day[1].forEach(m=>{html+=`<div class="row"><span>${m[0]}</span><b>${m[1]}</b></div>`});
 html+='</div>';
+});
+document.getElementById('fixtures').innerHTML=html;
 }
-box.innerHTML=html;
-}catch(err){
-box.innerHTML='<div class="loading">Network slow. Refresh try again.</div>';
-}
-}
-loadLeague('eng.1','Premier League');
+show('pl');
 </script>
 </body>
 </html>
