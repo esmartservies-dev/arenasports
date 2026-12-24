@@ -14,65 +14,41 @@ nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:7
 nav a.active{color:#00ff88}
 .ticker{background:#ef4444;color:#fff;text-align:center;padding:9px 12px;font-weight:900;font-size:13px}
 .hero{background:#1a2233;padding:35px 20px;text-align:center;color:#fff}
-.hero h1{font-size:32px}
-.hero p{color:#9fb0cc;margin-top:6px}
+.hero h1{font-size:32px}.hero p{color:#9fb0cc;margin-top:6px}
 .container{max-width:1100px;margin:0 auto;padding:25px 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-.card{background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:#111;box-shadow:0 2px 10px rgba(0,0,0,0.08);display:block}
-.featured{grid-column:span 3}
-.featured .card-img{height:300px}
-.featured .card-img img{height:300px}
-.featured h3{font-size:28px!important;min-height:auto!important}
-.card-img{height:180px;overflow:hidden;background:#ddd;position:relative}
-.card-img img{width:100%;height:180px;object-fit:cover;display:block}
+.card{background:#fff;border-radius:12px;overflow:hidden;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.08);cursor:pointer}
+.featured{grid-column:span 3}.featured .card-img,.featured .card-img img{height:300px}.featured h3{font-size:28px!important;min-height:auto!important}
+.card-img{height:180px;background:#ddd;position:relative}.card-img img{width:100%;height:180px;object-fit:cover;display:block}
 .badge{position:absolute;top:12px;left:12px;background:#ef4444;color:#fff;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:900}
-.card-body{padding:16px}
-.cat{color:#1db954;font-size:12px;font-weight:900}
-.date{color:#999;font-size:12px;font-weight:700;float:right}
-.card-body h3{font-size:17px;line-height:1.35;margin:8px 0;min-height:46px}
-.card-body p{font-size:14px;color:#666;margin-bottom:10px}
+.card-body{padding:16px}.cat{color:#1db954;font-size:12px;font-weight:900}.date{color:#999;font-size:12px;font-weight:700;float:right}
+.card-body h3{font-size:17px;line-height:1.35;margin:8px 0;min-height:46px}.card-body p{font-size:14px;color:#666;margin-bottom:10px}
 .read{color:#1db954;font-weight:900;font-size:14px}
-.ads{background:#fff;border:1px dashed #1db954;color:#888;text-align:center;padding:18px 10px;border-radius:12px;margin:20px 0;font-size:13px}
+.article{display:none;max-width:800px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.article img{width:100%;height:320px;object-fit:cover;display:block}
+.article-body{padding:22px}.article-body h2{font-size:28px;line-height:1.3;margin:10px 0}
+.article-body p{font-size:16px;color:#222;margin:14px 0;line-height:1.8}
+.backbtn{background:#1db954;color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px;margin-bottom:15px}
+.ads{background:#fff;border:1px dashed #1db954;color:#888;text-align:center;padding:18px;border-radius:12px;margin:20px 0;font-size:13px}
 footer{background:#0f1115;color:#888;text-align:center;padding:30px;font-size:13px;margin-top:30px}
 @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.featured{grid-column:span 2}}
-@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.featured{grid-column:span 1}.featured .card-img,.featured .card-img img{height:210px}.featured h3{font-size:22px!important}}
+@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.featured{grid-column:span 1}.featured .card-img,.featured .card-img img{height:210px}.featured h3{font-size:22px!important}.article img{height:220px}}
 </style>
 </head>
 <body>
 <header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="news.html" class="active">News</a><a href="pools.html">Pool Codes</a></nav></header>
 <div class="ticker">BREAKING: RONALDO WIN SAUDI SUPER CUP - AL NASSR 3-1 AL AHLI</div>
 <div class="hero"><h1>All Football News</h1><p>Premier League - AFCON - Transfers - Match Reports<br>Updated 24 Dec 2026</p></div>
-<div class="container"><div class="grid">
-
-<a class="card featured" href="#"><div class="card-img"><span class="badge">BREAKING NEWS</span><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80"></div><div class="card-body"><span class="cat">SAUDI SUPER CUP | FINAL</span><span class="date">24 Dec 2026</span><h3>Ronaldo Finally Win Saudi Super Cup As Al Nassr Beat Al Ahli 3-1</h3><p>Ronaldo score penalty for 72nd minute, na im 992nd career goal. Al-Ghamdi open scoring, Toney equalise, Mane seal am for 88th minute. GOAT don lift another trophy, e remain 8 goals to reach 1,000.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="#"><div class="card-img"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">ARSENAL | INJURY NEWS</span><span class="date">24 Dec</span><h3>Saka Don Near Return, Arteta Say Make Dem No Rush Am</h3><p>Bukayo Saka fit return to full training this week after quad injury since October. Arsenal dey 6 points clear for top.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="#"><div class="card-img"><img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">LIVERPOOL | BOXING DAY</span><span class="date">24 Dec</span><h3>Van Dijk Doubt For Hull Trip, Liverpool Defence Don Scatter</h3><p>Van Dijk never train, Araujo dey suspended. Liverpool fit play Boxing Day without their two main centre-backs.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="#"><div class="card-img"><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">MAN UTD | TRANSFER</span><span class="date">24 Dec</span><h3>Man Utd Dey Hunt Striker: Toney, Mateta And Nunez For List</h3><p>United need goals for January. Mateta don injure, Toney open to return to Premier League, Nunez name don enter again.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="#"><div class="card-img"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">CHELSEA | TEAM NEWS</span><span class="date">24 Dec</span><h3>Reece James And Hato Out Till 2027, Palmer Dey Okay</h3><p>Xabi Alonso confirm say James and Hato no go play again this year. Palmer don train after burglary for im house.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="#"><div class="card-img"><img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">SUPER EAGLES | AFCON</span><span class="date">24 Dec</span><h3>CAF Hail Super Eagles: Nigeria Na AFCON Highest Scorers</h3><p>CAF praise Nigeria AFCON run. Osimhen, Lookman and Bassey enter Team of the Tournament, Eagles score 14 goals.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="#"><div class="card-img"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">MAN CITY | BOXING DAY</span><span class="date">24 Dec</span><h3>Haaland Fit Rest? Maresca Dey Think Am Before Newcastle</h3><p>Haaland don play almost every minute this season. Semenyo don return, City dey go Newcastle for Boxing Day night.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="afcon-nigeria-preview.html"><div class="card-img"><img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">AFCON | PREVIEW</span><h3>AFCON: Nigeria Preview - Can Super Eagles Lift It?</h3><p>Osimhen, Lookman and the big question for Nigeria.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="arsenal-vs-man-united.html"><div class="card-img"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">PREMIER LEAGUE</span><h3>Arsenal vs Man Utd: Gunners Edge Thriller At The Emirates</h3><p>Arsenal show title character again in a five-goal classic.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="chelsea-vs-man-city.html"><div class="card-img"><img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">PREMIER LEAGUE</span><h3>Chelsea vs Man City: Palmer Shines As Blues Hold Champions</h3><p>Cole Palmer at his best again as Chelsea grab a big point.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="liverpool-vs-tottenham.html"><div class="card-img"><img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">PREMIER LEAGUE</span><h3>Liverpool vs Tottenham: Anfield Thriller</h3><p>Goals, drama and late winner for the Reds.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="osimhen-to-man-utd.html"><div class="card-img"><img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">TRANSFER | 70%</span><h3>Osimhen to Man Utd: The Real Story</h3><p>Man Utd No.1 Target for January.</p><span class="read">Read Full Story -></span></div></a>
-
-<a class="card" href="rashford-to-barcelona.html"><div class="card-img"><img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80"></div><div class="card-body"><span class="cat">TRANSFER | DONE</span><h3>Rashford to Barcelona: Loan Don Turn Permanent?</h3><p>30m buy option - Barca wan keep am.</p><span class="read">Read Full Story -></span></div></a>
-
-</div>
+<div class="container">
+<div id="grid" class="grid"></div>
+<div id="article" class="article"></div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 </div>
 <footer>2026 Arena Sports - Live Scores - Transfers - News - Warri, Delta State</footer>
-</body>
-</html>
+<script>
+var IMG={
+a:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
+b:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80",
+c:"https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80",
+d:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80",
+e:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop
