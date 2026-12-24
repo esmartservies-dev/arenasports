@@ -6,26 +6,50 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9823491848466335"
      crossorigin="anonymous"></script>
 <style>
-body{font-family:Arial;background:#f4f4f4;margin:0;padding:15px}
-h1{color:#0a7a2f;text-align:center;margin-bottom:5px}
+body{font-family:Arial;background:#0a1128;margin:0;padding:0;color:#fff}
+.top-bar{background:#0a1128;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top-bar a{color:#fff;text-decoration:none;font-weight:900;font-size:18px}
+.top-bar a span{color:#3b82f6}
+.christmas-bar{background:linear-gradient(135deg,#0a1931,#1e3a8a,#2563eb);padding:15px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-radius:0 0 16px 16px;margin:0 8px}
+.christmas-box{background:rgba(0,0,0,0.25);border:2px solid #22c55e;border-radius:12px;padding:10px 12px;text-align:center;flex:1;min-width:130px}
+.christmas-box b{font-size:15px;display:block}
+.christmas-box span{font-size:12px;color:#bbf7d0;font-weight:700}
+.count-box{background:rgba(0,0,0,0.25);border:2px solid #f97316;border-radius:12px;padding:10px 12px;text-align:center;flex:1;min-width:130px}
+.count-box b{font-size:13px;color:#ffedd5;display:block}
+#countdown{font-size:17px;font-weight:900;color:#facc15;margin-top:3px;line-height:1.2}
+.main{padding:15px}
+h1{color:#fff;text-align:center;margin-bottom:5px}
 p{text-align:center}
-table{width:100%;background:#fff;border-collapse:collapse}
+table{width:100%;background:#fff;border-collapse:collapse;color:#111;border-radius:10px;overflow:hidden}
 th,td{padding:10px;border:1px solid #ddd;text-align:left;font-size:14px}
-th{background:#0a7a2f;color:#fff}
+th{background:#0a1128;color:#fff}
 .code{font-weight:bold;color:#d00}
-.pick{font-weight:bold;color:#0a7a2f;text-align:center}
-.note{background:#fff3cd;padding:10px;border-radius:8px;margin:10px 0;text-align:center}
-.ads{background:#fff;border:1px dashed #999;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:15px 0;font-size:13px}
-.ads b{color:#555}
-.top-link{display:block;text-align:center;background:#0a7a2f;color:#fff;padding:13px;text-decoration:none;font-weight:900;border-radius:8px;margin:10px 0}
+.pick{font-weight:bold;color:#1e3a8a;text-align:center}
+.note{background:#fff3cd;color:#111;padding:10px;border-radius:8px;margin:10px 0;text-align:center}
+.ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:15px 0;font-size:13px}
+.ads b{color:#ccc}
+.top-link{display:block;text-align:center;background:#facc15;color:#111;padding:13px;text-decoration:none;font-weight:900;border-radius:8px;margin:10px 0}
+.back-link{color:#3b82f6;font-weight:900}
 </style>
 </head>
 <body>
+
+<div class="top-bar">
+<a href="index.html">ARENA<span style="color:#3b82f6">SPORTS</span></a>
+<a href="index.html" style="font-size:14px;color:#ccc">← Home</a>
+</div>
+
+<!-- MERRY CHRISTMAS + COUNTDOWN - SAME AS INDEX -->
+<div class="christmas-bar">
+<div class="christmas-box">🎄🎅<br><b>Merry Christmas!</b><span>From Arena Sports ❤️</span></div>
+<div class="count-box">⏳🎆<br><b>COUNTDOWN TO 2027</b><div id="countdown">Loading...</div></div>
+</div>
+
+<div class="main">
 <h1>BetKing Pool</h1>
-<p id="pool-week">Loading...</p>
+<p id="pool-week" style="color:#dbeafe">Loading...</p>
 <div class="note">⚠️ 1 = Home Win, X = Draw, 2 = Away Win. 18+ Play responsibly.</div>
 
-<!-- ADSENSE TOP - PASTE YOUR ADSENSE CODE HERE -->
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
 
 <a class="top-link" href="index.html">← Back to Arena Sports</a>
@@ -39,17 +63,30 @@ th{background:#0a7a2f;color:#fff}
 </tbody>
 </table>
 
-<!-- ADSENSE MIDDLE - PASTE YOUR ADSENSE CODE HERE -->
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
 
-<p style="font-size:13px;color:#666">Pool codes are for BetKing. Check your slip before you play. Arena Sports no guarantee win.</p>
+<p style="font-size:13px;color:#9fb0cc">Pool codes are for BetKing. Check your slip before you play. Arena Sports no guarantee win.</p>
 
-<!-- ADSENSE BOTTOM - PASTE YOUR ADSENSE CODE HERE -->
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here<br><!-- PASTE YOUR ADSENSE CODE HERE --></div>
 
-<p><a href="index.html">← Back to Arena Sports</a></p>
+<p><a class="back-link" href="index.html">← Back to Arena Sports</a></p>
+</div>
 
 <script>
+function updateCountdown(){
+  var target = new Date("Jan 1, 2027 00:00:00").getTime();
+  var now = new Date().getTime();
+  var diff = target - now;
+  if(diff < 0){ document.getElementById("countdown").innerHTML = "🎉 HAPPY NEW YEAR 2027!"; return; }
+  var d = Math.floor(diff / (1000*60*60*24));
+  var h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  var m = Math.floor((diff % (1000*60*60)) / (1000*60));
+  var s = Math.floor((diff % (1000*60)) / 1000);
+  document.getElementById("countdown").innerHTML = d + "d : " + h + "h " + m + "m : " + s + "s";
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
 fetch('pools.json')
 .then(r=>r.json())
 .then(d=>{
