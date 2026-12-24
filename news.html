@@ -12,7 +12,7 @@ header{background:#0a1128;padding:14px 20px;display:flex;justify-content:space-b
 .logo{font-size:22px;font-weight:900;color:#facc15}.logo span{color:#fff}
 nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}
 nav a.active{color:#facc15}
-.ticker{background:#ef4444;color:#fff;text-align:center;padding:9px 12px;font-weight:900;font-size:13px}
+.ticker{background:#14532d;color:#fff;text-align:center;padding:9px 12px;font-weight:900;font-size:13px}
 .xmas{background:linear-gradient(135deg,#0a1931,#1e3a8a);padding:12px 15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#fff}
 .xmas div{flex:1;min-width:140px;text-align:center;font-weight:900;font-size:14px}
 #countdown{color:#facc15}
@@ -41,7 +41,8 @@ footer{color:#888;text-align:center;padding:30px;font-size:13px}
 </head>
 <body>
 <header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="news.html" class="active">News</a><a href="pools.html">Pool Codes</a></nav></header>
-<div class="ticker">BREAKING: RONALDO WIN SAUDI SUPER CUP - AL NASSR 3-1 AL AHLI</div>
+<!-- SMALL LINE - MERRY CHRISTMAS (BREAKING NEWS DON COMOT) -->
+<div class="ticker">🎄 MERRY CHRISTMAS FROM ARENA SPORTS ❤️ — HAPPY NEW YEAR IN ADVANCE! 🎆</div>
 <!-- MERRY CHRISTMAS + COUNTDOWN -->
 <div class="xmas"><div>🎄🎅 Merry Christmas!<br><span style="font-size:12px;color:#bbf7d0">From Arena Sports ❤️</span></div><div>⏳🎆 COUNTDOWN TO 2027<br><span id="countdown">Loading...</span></div></div>
 <div class="hero"><h1>All Football News</h1><p>Premier League - AFCON - Transfers - Match Reports<br>Updated 24 Dec 2026</p></div>
@@ -59,7 +60,9 @@ footer{color:#888;text-align:center;padding:30px;font-size:13px}
 <footer>2026 Arena Sports NG - Warri, Delta State</footer>
 <script>
 function updateCountdown(){var t=new Date("Jan 1, 2027 00:00:00").getTime(),n=new Date().getTime(),d=t-n;if(d<0){document.getElementById("countdown").innerHTML="🎉 HAPPY NEW YEAR 2027!";return}var a=Math.floor(d/(1000*60*60*24)),h=Math.floor((d%(1000*60*60*24))/(1000*60*60)),m=Math.floor((d%(1000*60*60))/(1000*60)),s=Math.floor((d%(1000*60))/1000);document.getElementById("countdown").innerHTML=a+"d : "+h+"h "+m+"m : "+s+"s"}updateCountdown();setInterval(updateCountdown,1000);
-var IMG={a:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",b:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80",c:"https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80",d:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80",e:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80",f:"https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80",g:"https://images.unsplash.com/photo-1512389142997-9a45c8f7d5d7?auto=format&fit=crop&w=600&q=80",h:"https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=600&q=80"};
+// FALLBACK IMAGE - IF ANY IMAGE FAIL, E GO CHANGE TO THIS ONE
+var FALLBACK="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80";
+var IMG={a:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",b:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80",c:"https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80",d:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80",e:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80",f:"https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80",g:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80"};
 var NEWS=[
 {cat:"CHRISTMAS 2026 | RONALDO FAMILY",img:IMG.g,featured:1,title:"Georgina Turns Ronaldo's Mansion To 'Tree Of The Year' For Christmas",short:"Huge tree almost reach ceiling, teddy bears, red ornaments. Fans call am Tree of the Year. 727k likes.",body:["Cristiano Ronaldo and Georgina Rodriguez don enter Christmas spirit well well.","Georgina, 32, share photos for Instagram on Dec 23, with caption: 'Christmas decorations' + red heart.","The centrepiece na huge Christmas tree wey almost reach ceiling. E get teddy bears, sparkling lights, red ornaments and red star for centre. Front door sef dem decorate, and plenty wrapped presents dey inside.","Fans don call am 'Tree of the Year' - the post don pass 727,000 likes. Georgina sister Ivana comment: 'The Christmas energy is amazing.'","The house na where Ronaldo dey live with their children: Cristiano Jr (16), twins Eva Maria and Mateo (9), Alana Martina (9) and Bella Esmeralda (4).","This celebration come just after Ronaldo score im 992nd goal as Al-Nassr beat Al-Ahli 3-1 to win Saudi Super Cup.","Family first, trophy second. Na so Christmas suppose be."]},
 {cat:"AFCON 2027 | TODAY",img:IMG.a,title:"Osimhen Is On Fire: Can His Return Save Super Eagles From AFCON 2027 Disaster?",short:"9 goals in 8 games, but injury wahala. Nigeria need win both March games.",body:["Nigeria are in trouble in the AFCON 2027 qualifiers, but one man could change everything - Victor Osimhen.","Nigeria are second in Group L with 7 points from 4 games, 3 points behind leaders Guinea-Bissau who have 10 points. Only one ticket remains because Tanzania have already qualified as co-hosts.","Osimhen has scored 9 goals and 3 assists in just 8 league games for Galatasaray - a goal every 62 minutes.","The problem is knee injury. He has missed Galatasaray's last 7 matches, with return targeted for January.","Nigeria must win both remaining games: March 24 Madagascar away, March 28 Guinea-Bissau at home.","Prediction: Nigeria to win both March games if Osimhen returns."]},
@@ -81,14 +84,14 @@ var NEWS=[
 function renderNews(){
 var html='';
 NEWS.forEach(function(n,i){
-html+='<div class="card'+(n.featured?' featured':'')+'" onclick="openNews('+i+')"><div class="card-img">'+(n.featured?'<span class="badge">BREAKING NEWS</span>':'')+'<img src="'+n.img+'"></div><div class="card-body"><span class="cat">'+n.cat+'</span><span class="date">24 Dec</span><h3>'+n.title+'</h3><p>'+n.short+'</p><span class="read">Read Full Story -></span></div></div>';
+html+='<div class="card'+(n.featured?' featured':'')+'" onclick="openNews('+i+')"><div class="card-img">'+(n.featured?'<span class="badge">BREAKING NEWS</span>':'')+'<img src="'+n.img+'" onerror="this.onerror=null;this.src=\''+FALLBACK+'\'"></div><div class="card-body"><span class="cat">'+n.cat+'</span><span class="date">24 Dec</span><h3>'+n.title+'</h3><p>'+n.short+'</p><span class="read">Read Full Story -></span></div></div>';
 if(i==3){html+='<div class="ads" style="grid-column:span 3"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>'}
 });
 document.getElementById('grid').innerHTML=html;
 }
 function openNews(i){
 var n=NEWS[i];
-var html='<img src="'+n.img+'"><div class="article-body"><button class="backbtn" onclick="closeNews()"><- Back to News</button><br><span class="cat">'+n.cat+'</span><h2>'+n.title+'</h2><p><b>24 Dec 2026 - Arena Sports NG</b></p>';
+var html='<img src="'+n.img+'" onerror="this.onerror=null;this.src=\''+FALLBACK+'\'"><div class="article-body"><button class="backbtn" onclick="closeNews()"><- Back to News</button><br><span class="cat">'+n.cat+'</span><h2>'+n.title+'</h2><p><b>24 Dec 2026 - Arena Sports NG</b></p>';
 n.body.forEach(function(p,index){
 html+='<p>'+p+'</p>';
 if(index==1){html+='<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>'}
