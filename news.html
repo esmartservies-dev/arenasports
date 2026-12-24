@@ -7,30 +7,31 @@
 <title>News | Arena Sports NG</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f1f3f6;color:#111;line-height:1.6}
-header{background:#0f1115;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-size:22px;font-weight:900;color:#00ff88}.logo span{color:#fff}
+body{background:#0a1128;color:#fff;line-height:1.6}
+header{background:#0a1128;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #16224a}
+.logo{font-size:22px;font-weight:900;color:#facc15}.logo span{color:#fff}
 nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}
-nav a.active{color:#00ff88}
+nav a.active{color:#facc15}
 .ticker{background:#ef4444;color:#fff;text-align:center;padding:9px 12px;font-weight:900;font-size:13px}
-.hero{background:#1a2233;padding:35px 20px;text-align:center;color:#fff}
+.hero{background:#0a1128;padding:30px 20px 10px;text-align:center;color:#fff}
 .hero h1{font-size:32px}.hero p{color:#9fb0cc;margin-top:6px}
-.container{max-width:1100px;margin:0 auto;padding:25px 15px}
+.container{max-width:1100px;margin:0 auto;padding:20px 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-.card{background:#fff;border-radius:12px;overflow:hidden;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.08);cursor:pointer}
+.card{background:#fff;border-radius:12px;overflow:hidden;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
 .featured{grid-column:span 3}.featured .card-img,.featured .card-img img{height:300px}.featured h3{font-size:28px!important;min-height:auto!important}
-.card-img{height:180px;background:#ddd;position:relative}.card-img img{width:100%;height:180px;object-fit:cover;display:block}
+.card-img{height:180px;background:#16224a;position:relative}.card-img img{width:100%;height:180px;object-fit:cover;display:block}
 .badge{position:absolute;top:12px;left:12px;background:#ef4444;color:#fff;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:900}
 .card-body{padding:16px}.cat{color:#1db954;font-size:12px;font-weight:900}.date{color:#999;font-size:12px;font-weight:700;float:right}
 .card-body h3{font-size:17px;line-height:1.35;margin:8px 0;min-height:46px}.card-body p{font-size:14px;color:#666;margin-bottom:10px}
 .read{color:#1db954;font-weight:900;font-size:14px}
-.article{display:none;max-width:800px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.article{display:none;max-width:800px;margin:0 auto;background:#fff;color:#111;border-radius:12px;overflow:hidden}
 .article img{width:100%;height:320px;object-fit:cover;display:block}
 .article-body{padding:22px}.article-body h2{font-size:28px;line-height:1.3;margin:10px 0}
 .article-body p{font-size:16px;color:#222;margin:14px 0;line-height:1.8}
-.backbtn{background:#1db954;color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px;margin-bottom:15px}
-.ads{background:#fff;border:1px dashed #1db954;color:#888;text-align:center;padding:18px;border-radius:12px;margin:20px 0;font-size:13px}
-footer{background:#0f1115;color:#888;text-align:center;padding:30px;font-size:13px;margin-top:30px}
+.backbtn{background:#2563eb;color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px;margin-bottom:15px}
+.ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:20px 0;font-size:13px;min-height:100px}
+.article .ads{background:#f1f3f6}
+footer{color:#888;text-align:center;padding:30px;font-size:13px}
 @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.featured{grid-column:span 2}}
 @media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.featured{grid-column:span 1}.featured .card-img,.featured .card-img img{height:210px}.featured h3{font-size:22px!important}.article img{height:220px}}
 </style>
@@ -40,15 +41,61 @@ footer{background:#0f1115;color:#888;text-align:center;padding:30px;font-size:13
 <div class="ticker">BREAKING: RONALDO WIN SAUDI SUPER CUP - AL NASSR 3-1 AL AHLI</div>
 <div class="hero"><h1>All Football News</h1><p>Premier League - AFCON - Transfers - Match Reports<br>Updated 24 Dec 2026</p></div>
 <div class="container">
+
+<div class="ads"><b>ADVERTISEMENT 1</b><br>Google AdSense Ad Here</div>
+
 <div id="grid" class="grid"></div>
 <div id="article" class="article"></div>
-<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
+
+<div class="ads"><b>ADVERTISEMENT 2</b><br>Google AdSense Ad Here</div>
+<div class="ads"><b>ADVERTISEMENT 3</b><br>Google AdSense Ad Here</div>
+
 </div>
-<footer>2026 Arena Sports - Live Scores - Transfers - News - Warri, Delta State</footer>
+<footer>2026 Arena Sports NG - Warri, Delta State</footer>
 <script>
-var IMG={
-a:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",
-b:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80",
-c:"https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80",
-d:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80",
-e:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop
+var IMG={a:"https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80",b:"https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=600&q=80",c:"https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=600&q=80",d:"https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=600&q=80",e:"https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=600&q=80",f:"https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&w=600&q=80"};
+var NEWS=[
+{cat:"SAUDI SUPER CUP | FINAL",img:IMG.a,featured:1,title:"Ronaldo Finally Win Saudi Super Cup As Al Nassr Beat Al Ahli 3-1",short:"Ronaldo score penalty, na im 992nd career goal. E remain 8 goals to reach 1,000.",body:["Cristiano Ronaldo don finally lift the Saudi Super Cup with Al Nassr after dem beat Al Ahli 3-1 for final for Kuwait on Wednesday night.","Rakan Al-Ghamdi open scoring for 9th minute after Joao Felix set am up. Ivan Toney equalise for Al Ahli from penalty for 59th minute.","Ronaldo come win penalty and score am for 72nd minute. That goal na im 992nd career goal, e remain only 8 make e reach 1,000.","Sadio Mane seal the victory for 88th minute. Na Al Nassr third Super Cup title, and revenge after Al Ahli beat dem for last year final.","Na also first trophy for coach Ange Postecoglou for Al Nassr. Ronaldo fans don full everywhere dey shout GOAT."]},
+{cat:"ARSENAL | INJURY NEWS",img:IMG.b,title:"Saka Don Near Return, Arteta Say Make Dem No Rush Am",short:"Saka fit return to training this week after quad injury since October.",body:["Bukayo Saka don near return for Arsenal after quad injury wey keep am out since October.","Arteta talk say Saka fit join full training late this week, but dem no go rush am.","Arsenal dey top of Premier League. Saka return go be big boost for title race."]},
+{cat:"LIVERPOOL | BOXING DAY",img:IMG.c,title:"Van Dijk Doubt For Hull Trip, Liverpool Defence Don Scatter",short:"Van Dijk never train, Araujo dey suspended for Boxing Day.",body:["Liverpool get big defence wahala before Boxing Day trip go Hull City.","Virgil van Dijk never train because of knee problem, and Ronald Araujo dey suspended.","Gravenberch, Ekitike, Bradley and Endo still dey out."]},
+{cat:"MAN UTD | TRANSFER",img:IMG.d,title:"Man Utd Dey Hunt Striker: Toney, Mateta And Nunez For List",short:"United need goals for January transfer window.",body:["Manchester United dey hunt new striker for January as goals no dey come enough.","Ivan Toney, Jean-Philippe Mateta and Darwin Nunez names dey list.","January go tell who go sign."]},
+{cat:"CHELSEA | TEAM NEWS",img:IMG.e,title:"Reece James And Hato Out Till 2027, Palmer Dey Okay",short:"Alonso confirm James and Hato no go play again this year.",body:["Chelsea coach Xabi Alonso don confirm say Reece James and Jorrel Hato go dey out till 2027.","Na bad news for Chelsea defence before Christmas fixtures.","But Cole Palmer dey okay and don train."]},
+{cat:"SUPER EAGLES | AFCON",img:IMG.f,title:"CAF Hail Super Eagles: Nigeria Na AFCON Highest Scorers",short:"Osimhen, Lookman and Bassey enter Team of the Tournament.",body:["CAF don hail Super Eagles for their AFCON performance.","Nigeria finish third, score 14 goals, na dem be highest scorers.","Osimhen, Lookman and Bassey enter CAF Team of the Tournament."]},
+{cat:"MAN CITY | BOXING DAY",img:IMG.a,title:"Haaland Fit Rest? Maresca Dey Think Am Before Newcastle",short:"Haaland don play almost every minute this season.",body:["Man City coach Enzo Maresca dey think whether to rest Erling Haaland.","Haaland don play almost every minute this season.","Semenyo don return, so City get another option."]},
+{cat:"AFCON | PREVIEW",img:IMG.a,title:"AFCON: Nigeria Preview - Can Super Eagles Lift It?",short:"Osimhen, Lookman and the big question for Nigeria.",body:["Super Eagles get quality everywhere, from Osimhen to Lookman.","The big question na whether Nigeria fit turn talent to trophy.","Arena Sports go follow every match."]},
+{cat:"PREMIER LEAGUE",img:IMG.b,title:"Arsenal vs Man Utd: Gunners Edge Thriller At The Emirates",short:"Arsenal show title character again in a five-goal classic.",body:["Arsenal show title character again for Emirates.","Na match wey get goals, drama and late tension.","Gunners fans dey believe say this na their year."]},
+{cat:"PREMIER LEAGUE",img:IMG.c,title:"Chelsea vs Man City: Palmer Shines As Blues Hold Champions",short:"Cole Palmer at his best again as Chelsea grab a big point.",body:["Cole Palmer shine again as Chelsea hold Man City.","Palmer na main man for Chelsea attack.","Blues fans go happy with the point."]},
+{cat:"PREMIER LEAGUE",img:IMG.d,title:"Liverpool vs Tottenham: Anfield Thriller",short:"Goals, drama and late winner for the Reds.",body:["Anfield witness another thriller.","Goals and drama full the match.","Na Premier League be this, no dull moment."]},
+{cat:"TRANSFER | 70%",img:IMG.e,title:"Osimhen to Man Utd: The Real Story",short:"Man Utd No.1 Target for January.",body:["Victor Osimhen name no dey comot for Man Utd transfer tori.","United need striker wey fit score steady.","January go tell whether deal fit happen."]},
+{cat:"TRANSFER | DONE",img:IMG.f,title:"Rashford to Barcelona: Loan Don Turn Permanent?",short:"30m buy option - Barca wan keep am.",body:["Marcus Rashford dey enjoy life for Barcelona.","Buy option na around 30 million.","Man Utd fans dey watch as e dey happen."]}
+];
+function renderNews(){
+var html='';
+NEWS.forEach(function(n,i){
+html+='<div class="card'+(n.featured?' featured':'')+'" onclick="openNews('+i+')"><div class="card-img">'+(n.featured?'<span class="badge">BREAKING NEWS</span>':'')+'<img src="'+n.img+'"></div><div class="card-body"><span class="cat">'+n.cat+'</span><span class="date">24 Dec</span><h3>'+n.title+'</h3><p>'+n.short+'</p><span class="read">Read Full Story -></span></div></div>';
+if(i==3){html+='<div class="ads" style="grid-column:span 3"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>'}
+});
+document.getElementById('grid').innerHTML=html;
+}
+function openNews(i){
+var n=NEWS[i];
+var html='<img src="'+n.img+'"><div class="article-body"><button class="backbtn" onclick="closeNews()"><- Back to News</button><br><span class="cat">'+n.cat+'</span><h2>'+n.title+'</h2><p><b>24 Dec 2026 - Arena Sports NG</b></p>';
+n.body.forEach(function(p,index){
+html+='<p>'+p+'</p>';
+if(index==1){html+='<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>'}
+});
+html+='<div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div><button class="backbtn" onclick="closeNews()"><- Back to News</button></div>';
+document.getElementById('article').innerHTML=html;
+document.getElementById('grid').style.display='none';
+document.getElementById('article').style.display='block';
+window.scrollTo(0,0);
+}
+function closeNews(){
+document.getElementById('article').style.display='none';
+document.getElementById('grid').style.display='grid';
+window.scrollTo(0,0);
+}
+renderNews();
+</script>
+</body>
+</html>
