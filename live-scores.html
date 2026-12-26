@@ -13,6 +13,11 @@ body{background:#0a1128;color:#fff}
 .live{background:#ef4444;color:#fff;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:900}
 .hero{text-align:center;padding:22px 15px 5px}.hero h1{font-size:26px}.hero p{color:#9fb0cc;font-size:13px;margin-top:5px}
 .container{max-width:800px;margin:0 auto;padding:15px}
+/* NEW - NAV BUTTONS INSIDE LIVE SCORES */
+.page-tabs{display:flex;gap:4px;margin:14px 0 4px}
+.page-tabs a{flex:1;text-align:center;background:#16224a;color:#fff;text-decoration:none;padding:11px 2px;border-radius:20px;font-weight:900;font-size:11px;white-space:nowrap;border:1px solid #1e3a8a}
+.page-tabs a.active{background:#facc15;color:#111;border-color:#facc15}
+.page-tabs a.table-btn{background:#14532d;border-color:#22c55e;color:#bbf7d0}
 .league{background:#facc15;color:#111;padding:11px 14px;font-size:14px;font-weight:900;border-radius:12px 12px 0 0;margin-top:20px}
 .box{background:#16224a;color:#fff;border:1px solid #1e3a8a;border-radius:0 0 12px 12px;overflow:hidden}
 .match{display:flex;align-items:center;padding:13px 14px;border-bottom:1px solid #1e3a8a}
@@ -32,6 +37,15 @@ footer a{color:#ccc;text-decoration:none;margin:0 8px;font-weight:700}
 <div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live">LIVE SCORES</span></div>
 <div class="hero"><h1>Live Scores</h1><p>All times na WAT<br><span id="countdown">Page go auto refresh for 60 seconds</span></p></div>
 <div class="container">
+
+<!-- NAV BUTTONS - LEAGUE TABLE DEY HERE -->
+<div class="page-tabs">
+<a href="live-scores.html" class="active">LIVE SCORES</a>
+<a href="league-table.html" class="table-btn">🏆 LEAGUE TABLE</a>
+<a href="match-fixtures.html">FIXTURES</a>
+<a href="transfers.html">TRANSFERS</a>
+</div>
+
 <div class="ads"><b>ADVERTISEMENT 1</b><br>Google AdSense Ad Here</div>
 <a class="refresh" href="live-scores.html">REFRESH SCORES NOW</a>
 
