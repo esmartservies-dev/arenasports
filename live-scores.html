@@ -9,24 +9,26 @@
 body{background:#0a1128;color:#fff}
 .top{background:#0a1128;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #16224a}
 .top a{color:#fff;text-decoration:none;font-weight:900;font-size:19px}.top a span{color:#facc15}
-.live{background:#ef4444;color:#fff;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:900}
+.live{background:#ef4444;color:#fff;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:900;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:.5}100%{opacity:1}}
 .hero{text-align:center;padding:22px 15px 5px}.hero h1{font-size:26px}.hero p{color:#9fb0cc;font-size:13px;margin-top:5px}
 .container{max-width:800px;margin:0 auto;padding:15px}
 .page-tabs{display:flex;gap:4px;margin:14px 0 4px}
 .page-tabs a{flex:1;text-align:center;background:#16224a;color:#fff;text-decoration:none;padding:11px 2px;border-radius:20px;font-weight:900;font-size:11px;white-space:nowrap;border:1px solid #1e3a8a}
 .page-tabs a.active{background:#facc15;color:#111;border-color:#facc15}
 .page-tabs a.table-btn{background:#14532d;border-color:#22c55e;color:#bbf7d0}
-.league{background:#facc15;color:#111;padding:11px 14px;font-size:14px;font-weight:900;border-radius:12px 12px 0 0;margin-top:20px}
+.league{background:#facc15;color:#111;padding:11px 14px;font-size:14px;font-weight:900;border-radius:12px 12px 0 0;margin-top:20px;display:flex;justify-content:space-between}
+.league span{font-size:11px;background:#111;padding:3px 8px;border-radius:10px;color:#facc15}
 .box{background:#16224a;color:#fff;border:1px solid #1e3a8a;border-radius:0 0 12px 12px;overflow:hidden}
 .match{display:flex;align-items:center;padding:13px 14px;border-bottom:1px solid #1e3a8a}
 .time{width:95px;font-size:12px;font-weight:900;color:#facc15}
 .time .status{display:block;font-size:10px;color:#fff;background:#ef4444;padding:2px 6px;border-radius:10px;margin-top:3px;width:fit-content}
-.time .status.ft{background:#22c55e}
-.time .status.ht{background:#f59e0b}
+.time .status.ft{background:#22c55e}.time .status.ht{background:#f59e0b}.time .status.live{background:#ef4444}
 .teams{flex:1;font-size:14px;font-weight:700;line-height:1.5;color:#fff}
+.teams small{color:#9fb0cc;font-weight:400;font-size:11px}
 .score{font-weight:900;font-size:16px;background:#0a1128;color:#facc15;padding:7px 11px;border-radius:8px;white-space:nowrap;border:1px solid #2563eb;min-width:68px;text-align:center}
 .ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 0;font-size:13px}
-.refresh{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;border-radius:10px;text-decoration:none;font-weight:900;margin:18px 0}
+.refresh{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;border-radius:10px;text-decoration:none;font-weight:900;margin:18px 0;border:none;width:100%;font-size:15px;cursor:pointer}
 footer{text-align:center;color:#888;padding:25px 15px 90px;font-size:13px}
 footer a{color:#ccc;text-decoration:none;margin:0 8px;font-weight:700}
 .bottomnav{position:fixed;bottom:0;left:0;right:0;background:#070d1f;display:flex;justify-content:space-around;padding:11px 0;border-top:1px solid #16224a;z-index:10}
@@ -35,8 +37,8 @@ footer a{color:#ccc;text-decoration:none;margin:0 8px;font-weight:700}
 </style>
 </head>
 <body>
-<div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live">LIVE SCORES</span></div>
-<div class="hero"><h1>Live Scores</h1><p>All times na WAT<br><span id="countdown">Page go auto refresh for 60 seconds</span></p></div>
+<div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live">● LIVE</span></div>
+<div class="hero"><h1>Live Scores</h1><p>All times na WAT<br><span id="countdown">Auto update in 30 seconds</span></p></div>
 <div class="container">
 <div class="page-tabs">
 <a href="live-scores.html" class="active">LIVE SCORES</a>
@@ -45,86 +47,113 @@ footer a{color:#ccc;text-decoration:none;margin:0 8px;font-weight:700}
 <a href="transfers.html">TRANSFERS</a>
 </div>
 <div class="ads"><b>ADVERTISEMENT 1</b><br>Google AdSense Ad Here</div>
-<a class="refresh" href="live-scores.html">REFRESH SCORES NOW</a>
+<button class="refresh" onclick="loadAll(true)">↻ REFRESH SCORES NOW</button>
 
-<!-- FALLBACK SCORES: These show immediately, API go overwrite dem -->
-<div class="league">ENGLISH PREMIER LEAGUE - AUTO UPDATE</div>
+<div class="league">ENGLISH PREMIER LEAGUE <span id="plCount">AUTO</span></div>
 <div class="box" id="plMatches">
 <div class="match"><div class="time">Sat 1:30 PM<span class="status ft">FT</span></div><div class="teams">Aston Villa<br>Leeds United</div><div class="score">2 - 0</div></div>
 <div class="match"><div class="time">Sat 4:00 PM<span class="status ft">FT</span></div><div class="teams">Everton<br>Sunderland</div><div class="score">0 - 2</div></div>
 <div class="match"><div class="time">Sat 4:00 PM<span class="status ft">FT</span></div><div class="teams">Fulham<br>Brighton</div><div class="score">0 - 4</div></div>
 <div class="match"><div class="time">Sat 4:00 PM<span class="status ft">FT</span></div><div class="teams">Ipswich Town<br>Brentford</div><div class="score">0 - 0</div></div>
 <div class="match"><div class="time">Sat 4:00 PM<span class="status ft">FT</span></div><div class="teams">Tottenham<br>Bournemouth</div><div class="score">1 - 0</div></div>
-<div class="match"><div class="time">Sat 6:30 PM<span class="status">LIVE</span></div><div class="teams">Hull City<br>Liverpool</div><div class="score">vs</div></div>
+<div class="match"><div class="time">Sat 6:30 PM<span class="status live">42' LIVE</span></div><div class="teams">Hull City<br>Liverpool</div><div class="score">0 - 0</div></div>
 <div class="match"><div class="time">Sat 9:00 PM</div><div class="teams">Newcastle<br>Man City</div><div class="score">vs</div></div>
 </div>
 
 <div class="ads"><b>ADVERTISEMENT 2</b><br>Google AdSense Ad Here</div>
 
-<div class="league">SCOTLAND - BOXING DAY</div>
+<div class="league">SCOTLAND - PREMIERSHIP <span id="splCount">AUTO</span></div>
 <div class="box" id="splMatches">
 <div class="match"><div class="time">Sat 4:00 PM<span class="status ft">FT</span></div><div class="teams">Celtic<br>Motherwell</div><div class="score">1 - 0</div></div>
 <div class="match"><div class="time">Sat 4:00 PM<span class="status ft">FT</span></div><div class="teams">Dundee<br>St Mirren</div><div class="score">2 - 1</div></div>
 <div class="match"><div class="time">Sat 4:00 PM<span class="status ft">FT</span></div><div class="teams">Falkirk<br>Dundee United</div><div class="score">0 - 1</div></div>
 <div class="match"><div class="time">Sat 4:00 PM<span class="status ft">FT</span></div><div class="teams">St Johnstone<br>Aberdeen</div><div class="score">2 - 2</div></div>
-<div class="match"><div class="time">Sat 6:45 PM<span class="status">LIVE</span></div><div class="teams">Kilmarnock<br>Rangers</div><div class="score">vs</div></div>
+<div class="match"><div class="time">Sat 6:45 PM<span class="status live">27' LIVE</span></div><div class="teams">Kilmarnock<br>Rangers<small>⚽ Fernandez 6'</small></div><div class="score">0 - 1</div></div>
 </div>
 
-<div class="league">BELGIUM - BOXING DAY</div>
+<div class="league">BELGIUM - JUPILER PRO LEAGUE <span id="beCount">AUTO</span></div>
 <div class="box" id="beMatches">
 <div class="match"><div class="time">Sat 1:30 PM<span class="status ft">FT</span></div><div class="teams">Club Brugge<br>Charleroi</div><div class="score">2 - 2</div></div>
 <div class="match"><div class="time">Sat 4:00 PM</div><div class="teams">Kortrijk<br>Cercle Brugge</div><div class="score">vs</div></div>
-<div class="match"><div class="time">Sat 6:15 PM<span class="status">LIVE</span></div><div class="teams">OH Leuven<br>Westerlo</div><div class="score">vs</div></div>
+<div class="match"><div class="time">Sat 6:15 PM<span class="status ht">HT 0-0</span></div><div class="teams">OH Leuven<br>Westerlo</div><div class="score">0 - 0</div></div>
 <div class="match"><div class="time">Sat 8:45 PM</div><div class="teams">Standard Liege<br>Union SG</div><div class="score">vs</div></div>
 </div>
 
 <div class="ads"><b>ADVERTISEMENT 3</b><br>Google AdSense Ad Here</div>
-<a class="refresh" href="match-fixtures.html">SEE ALL MATCH FIXTURES</a>
+<a class="refresh" href="match-fixtures.html" style="text-align:center;display:block">SEE ALL MATCH FIXTURES →</a>
 </div>
-<footer>2026 Arena Sports NG - Warri, Delta State<br>Football data provided by the Football-Data.org API<br><br><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a></footer>
+<footer>2026 Arena Sports NG - Warri, Delta State<br>Football data by API-Football<br><br><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a></footer>
 <div class="bottomnav"><a href="index.html"><b>Home</b>Home</a><a href="live-scores.html" class="active"><b>Live</b>Scores</a><a href="match-fixtures.html"><b>Fix</b>Fixtures</a><a href="transfers.html"><b>Hot</b>Transfers</a><a href="news.html"><b>News</b>News</a></div>
+
 <script>
-var seconds=60;
-setInterval(function(){
-seconds--;
-if(seconds<=0){location.reload();}
-else{document.getElementById('countdown').innerHTML='Page go auto refresh for '+seconds+' seconds';}
-},1000);
+// ============ API-FOOTBALL SETUP ============
+// 1. Go to https://www.api-football.com -> Sign up Free (100 req/day)
+// 2. Copy your key and paste am here
+// 3. LATER: Move this key to backend proxy - no leave am for frontend for live site
+var API_KEY = 'PASTE_YOUR_API_FOOTBALL_KEY_HERE';
+var API_URL = 'https://v3.football.api-sports.io/fixtures';
 
-// FIX: Fetch ALL leagues, not only PL. Use one function.
-var TOKEN='fdeb3e36c1694e54bd51b314125e0efe'; // TODO: Move this to backend proxy, no leave am for frontend
-function d(x){return x.toISOString().slice(0,10);}
-var today=new Date(); var end=new Date(); end.setDate(end.getDate()+1);
-
-function statusLabel(s){
-  if(s==='FINISHED') return '<span class="status ft">FT</span>';
-  if(s==='IN_PLAY'||s==='PAUSED') return '<span class="status">LIVE</span>';
-  if(s==='PAUSED') return '<span class="status ht">HT</span>';
-  return '';
+function todayStr(){
+  var d = new Date();
+  // Use WAT date (Africa/Lagos) - important for Boxing Day
+  return d.toLocaleDateString('en-CA',{timeZone:'Africa/Lagos'});
 }
-function renderMatches(elId, matches){
-  if(!matches||!matches.length) return;
+function fmtTime(iso){
+  return new Date(iso).toLocaleString('en-GB',{weekday:'short',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Africa/Lagos'});
+}
+function statusHtml(f){
+  var s = f.fixture.status.short;
+  var el = f.fixture.status.elapsed;
+  if(s==='FT') return '<span class="status ft">FT</span>';
+  if(s==='HT') return '<span class="status ht">HT</span>';
+  if(s==='1H'||s==='2H'||s==='ET'||s==='P') return '<span class="status live">'+(el?el+"' LIVE":'LIVE')+'</span>';
+  if(s==='NS') return '';
+  return '<span class="status ht">'+s+'</span>';
+}
+function render(elId, fixtures){
+  if(!fixtures || !fixtures.length) return;
   var html='';
-  matches.forEach(function(m){
-    var time=new Date(m.utcDate).toLocaleString('en-GB',{weekday:'short',hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Africa/Lagos'});
+  fixtures.forEach(function(f){
     var score='vs';
-    if(m.score){
-      if(m.score.fullTime && m.score.fullTime.home!==null) score=m.score.fullTime.home+' - '+m.score.fullTime.away;
-      else if(m.score.halfTime && m.score.halfTime.home!==null) score=m.score.halfTime.home+' - '+m.score.halfTime.away;
+    if(f.goals.home!==null) score=f.goals.home+' - '+f.goals.away;
+    var scorer='';
+    // Show first scorer if available
+    if(f.events && f.events.length){
+      var g = f.events.find(function(e){return e.type==='Goal';});
+      if(g) scorer='<br><small>⚽ '+g.player.name+' '+g.time.elapsed+'\'</small>';
     }
-    html+='<div class="match"><div class="time">'+time+statusLabel(m.status)+'</div><div class="teams">'+m.homeTeam.shortName+'<br>'+m.awayTeam.shortName+'</div><div class="score">'+score+'</div></div>';
+    html+='<div class="match"><div class="time">'+fmtTime(f.fixture.date)+statusHtml(f)+'</div><div class="teams">'+f.teams.home.name+scorer+'<br>'+f.teams.away.name+'</div><div class="score">'+score+'</div></div>';
   });
   document.getElementById(elId).innerHTML=html;
 }
-function loadLeague(code, elId){
-  fetch('https://api.football-data.org/v4/competitions/'+code+'/matches?dateFrom='+d(today)+'&dateTo='+d(end),{headers:{'X-Auth-Token':TOKEN}})
+function loadLeague(leagueId, elId, countId){
+  if(!API_KEY || API_KEY.indexOf('PASTE')!==-1){ console.log('Add API key to load live'); return; }
+  fetch(API_URL+'?league='+leagueId+'&season=2026&date='+todayStr(),{
+    headers:{'x-apisports-key':API_KEY}
+  })
   .then(function(r){return r.json();})
-  .then(function(data){ renderMatches(elId, data.matches); })
-  .catch(function(e){ console.log(e); });
+  .then(function(data){
+    if(data.response) {
+      render(elId, data.response);
+      var live = data.response.filter(function(f){return ['1H','2H','HT','ET'].indexOf(f.fixture.status.short)>-1;}).length;
+      if(document.getElementById(countId)) document.getElementById(countId).textContent = live>0 ? live+' LIVE' : 'AUTO';
+    }
+  }).catch(function(e){console.log(e);});
 }
-loadLeague('PL','plMatches');
-loadLeague('PD','splMatches'); // Replace with correct code for Scottish Premiership if your plan get am: use 'SP' for Scotland
-loadLeague('BSA','beMatches'); // Belgian Pro League code = BSA on football-data.org
+function loadAll(manual){
+  loadLeague(39,'plMatches','plCount'); // EPL = 39
+  loadLeague(179,'splMatches','splCount'); // Scotland Premiership = 179
+  loadLeague(144,'beMatches','beCount'); // Belgium Jupiler = 144
+  if(manual) document.getElementById('countdown').textContent='Updated just now!';
+}
+loadAll(false);
+// Auto refresh every 30s WITHOUT reloading page
+var sec=30;
+setInterval(function(){
+  sec--;
+  if(sec<=0){ loadAll(false); sec=30; }
+  else { document.getElementById('countdown').textContent='Auto update in '+sec+' seconds'; }
+},1000);
 </script>
 </body>
 </html>
