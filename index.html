@@ -14,7 +14,7 @@
 body{background:#0a1128;color:#fff;line-height:1.6}
 header{background:#0a1128;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;color:#3b82f6;text-decoration:none}.logo span{color:#fff}.logo img{height:42px;width:42px;object-fit:cover;border-radius:50%;border:2px solid #3b82f6}
-nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}nav a.banker{color:#facc15}
+nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}nav a.banker{color:#facc15}nav a.table{color:#22c55e}
 .breaking{background:#ef4444;overflow:hidden;white-space:nowrap;padding:10px 0;position:relative}
 .breaking-label{background:#000;color:#facc15;font-weight:900;padding:10px 14px;position:absolute;left:0;top:0;bottom:0;z-index:2;font-size:13px;display:flex;align-items:center}
 .breaking-track{display:inline-block;white-space:nowrap;animation:scroll 25s linear infinite;padding-left:140px}
@@ -35,15 +35,17 @@ nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:7
 .countdown b{font-size:14px;color:#ffedd5;display:block}
 .countdown-timer{font-size:18px;font-weight:900;color:#facc15;margin-top:4px;line-height:1.2}
 .countdown small{font-size:11px;color:#fff;display:block;margin-top:2px}
-.hero-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%;margin-top:10px}
-.hero-btn{min-width:0;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;padding:9px 3px;border-radius:20px;text-decoration:none;font-weight:900;font-size:10px;white-space:nowrap;border:1px solid #333;text-align:center}
+.hero-btns{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;width:100%;margin-top:10px}
+.hero-btn{min-width:0;display:flex;align-items:center;justify-content:center;background:#000;color:#fff;padding:9px 2px;border-radius:20px;text-decoration:none;font-weight:900;font-size:9px;white-space:nowrap;border:1px solid #333;text-align:center}
+.hero-btn.table-btn{background:#14532d;border-color:#22c55e;color:#bbf7d0}
 .banker-btn{display:block;background:#facc15;color:#111;text-align:center;padding:18px 15px;margin:18px 10px 0;border-radius:14px;text-decoration:none;font-weight:900;font-size:19px;box-shadow:0 4px 15px rgba(250,204,21,0.4);line-height:1.4}
 .banker-btn span{font-size:13px;font-weight:700;display:block;margin-top:4px}
 .ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 10px;font-size:13px}
-.top-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 10px}
-.top-btns a{background:#16224a;color:#fff;text-decoration:none;text-align:center;padding:18px 10px;border-radius:12px;border:1px solid #1e3a8a}
+.top-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 10px}
+.top-btns a{background:#16224a;color:#fff;text-decoration:none;text-align:center;padding:16px 8px;border-radius:12px;border:1px solid #1e3a8a}
 .top-btns a b{display:block;font-size:16px}.top-btns a span{font-size:12px;color:#9fb0cc}
 .top-btns a.pool-btn{background:#14532d;border:1px solid #22c55e}
+.top-btns a.table-btn2{background:#14532d;border:1px solid #22c55e}
 .container{max-width:1100px;margin:0 auto;padding:20px 15px}h2{font-size:22px;margin:25px 0 15px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
 .card{background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:#111;display:block}
@@ -55,12 +57,12 @@ footer{background:#070d1f;color:#888;text-align:center;padding:30px;font-size:13
 footer img{width:60px;height:60px;object-fit:cover;border-radius:50%;border:2px solid #3b82f6;margin-bottom:8px}
 .footer-links{margin:18px 0 10px}.footer-links a{color:#ccc;text-decoration:none;margin:0 10px;font-weight:700;font-size:14px}
 @media(max-width:800px){.grid{grid-template-columns:1fr 1fr}}
-@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.top-btns{grid-template-columns:1fr}.hero-top{flex-direction:column}.hero-side{width:100%}.hero h1{font-size:26px}}
-@media(min-width:700px){.hero-btn{font-size:12px;padding:10px 6px}}
+@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.top-btns{grid-template-columns:1fr 1fr}.hero-top{flex-direction:column}.hero-side{width:100%}.hero h1{font-size:26px}.hero-btns{grid-template-columns:repeat(5,1fr);gap:3px}.hero-btn{font-size:8px;padding:8px 1px}}
+@media(min-width:700px){.hero-btn{font-size:11px;padding:10px 4px}}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html"><img src="logo.png" alt="Arena Sports NG Logo">ARENA<span>SPORTS</span></a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Match Fixtures</a><a href="transfers.html">Transfers</a><a href="banker.html" class="banker">Banker</a><a href="pools.html">Pool Codes</a><a href="news.html">News</a></nav></header>
+<header><a class="logo" href="index.html"><img src="logo.png" alt="Arena Sports NG Logo">ARENA<span>SPORTS</span></a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Match Fixtures</a><a href="transfers.html">Transfers</a><a href="banker.html" class="banker">Banker</a><a href="league-table.html" class="table">League Table</a><a href="pools.html">Pool Codes</a><a href="news.html">News</a></nav></header>
 
 <div class="breaking"><div class="breaking-label">🚨 BREAKING</div><div class="breaking-track"><span>⚽ BOXING DAY IS HERE — 7 PREMIER LEAGUE MATCHES TODAY •</span><span>🔴 VAN DIJK 25% TO PLAY, ARAUJO SUSPENDED •</span><span>🔥 NEWCASTLE VS MAN CITY 9PM WAT TONIGHT •</span><span>🇳🇬 OSIMHEN RETURNS TO TRAINING AFTER 9 GAMES OUT •</span><span>🎄 MERRY CHRISTMAS FROM ARENA SPORTS •</span></div></div>
 
@@ -70,14 +72,14 @@ footer img{width:60px;height:60px;object-fit:cover;border-radius:50%;border:2px 
 <div class="hero-center"><img class="hero-logo" src="logo.png" alt="Arena Sports NG"><h1>ARENA SPORTS</h1></div>
 <div class="hero-side"><div class="countdown"><div class="emoji">⏳🎆</div><b>COUNTDOWN TO 2027</b><div class="countdown-timer" id="countdown">Loading...</div><small>Happy New Year In Advance!</small></div></div>
 </div>
-<p>Live Scores - Match Fixtures - Transfers - Pool Codes - Football News</p>
-<div class="hero-btns"><a class="hero-btn" href="live-scores.html">LIVE SCORES</a><a class="hero-btn" href="match-fixtures.html">MATCH FIXTURES</a><a class="hero-btn" href="transfers.html">TRANSFERS</a><a class="hero-btn" href="pools.html">POOL CODES</a></div>
+<p>Live Scores - Match Fixtures - Transfers - League Table - Pool Codes - Football News</p>
+<div class="hero-btns"><a class="hero-btn" href="live-scores.html">LIVE SCORES</a><a class="hero-btn" href="match-fixtures.html">FIXTURES</a><a class="hero-btn" href="transfers.html">TRANSFERS</a><a class="hero-btn table-btn" href="league-table.html">LEAGUE TABLE</a><a class="hero-btn" href="pools.html">POOL CODES</a></div>
 </div>
 
 <a class="banker-btn" href="banker.html">⭐ BANKER PREDICTIONS OF THE WEEK ⭐<span>Tap here see this week sure banker predictions</span></a>
 
 <div class="ads"><b>ADVERTISEMENT 1</b><br>Google AdSense Ad Here</div>
-<div class="top-btns"><a href="live-scores.html"><b>LIVE SCORES</b><span>Today Matches</span></a><a href="match-fixtures.html"><b>MATCH FIXTURES</b><span>This Week - All WAT</span></a><a href="transfers.html"><b>TRANSFERS</b><span>Done Deals and Rumours</span></a><a href="news.html"><b>NEWS</b><span>Latest Stories</span></a><a href="pools.html" class="pool-btn"><b>POOL CODES</b><span>BetKing Codes + Ada Picks</span></a><a href="pools.html" class="pool-btn"><b>POOL PREDICTIONS</b><span>49 Games - 1X2 Picks</span></a></div>
+<div class="top-btns"><a href="live-scores.html"><b>LIVE SCORES</b><span>Today Matches</span></a><a href="match-fixtures.html"><b>MATCH FIXTURES</b><span>This Week - All WAT</span></a><a href="league-table.html" class="table-btn2"><b>🏆 LEAGUE TABLE</b><span>EPL • La Liga • NPFL</span></a><a href="transfers.html"><b>TRANSFERS</b><span>Done Deals and Rumours</span></a><a href="news.html"><b>NEWS</b><span>Latest Stories</span></a><a href="pools.html" class="pool-btn"><b>POOL CODES</b><span>BetKing Codes + Ada Picks</span></a><a href="pools.html" class="pool-btn"><b>POOL PREDICTIONS</b><span>49 Games - 1X2 Picks</span></a></div>
 <div class="container"><h2>Latest Articles</h2><div class="grid">
 <a class="card" href="news.html"><div class="card-img"><img src="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=800" onerror="this.onerror=null;this.src='https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=800'"></div><div class="card-body"><span class="cat">BOXING DAY | LATEST</span><h3>Boxing Day Is Back: Seven Premier League Matches, Eight Players Suspended — Full Guide</h3><p>Arsenal lead, City chase, Liverpool defence wahala. Full fixtures, times in WAT and predictions.</p><span class="read">Read Full Story -></span></div></a>
 <a class="card" href="news.html"><div class="card-img"><img src="https://images.pexels.com/photos/274506/pexels-photo-274506.jpeg?auto=compress&cs=tinysrgb&w=800"></div><div class="card-body"><span class="cat">HULL VS LIVERPOOL | BOXING DAY</span><h3>Van Dijk Rated 25% To Play, Araujo Suspended — Liverpool Face Defensive Crisis</h3><p>Liverpool fit miss both centre-backs. Hull unbeaten at home, McBurnie out.</p><span class="read">Read Full Story -></span></div></a>
