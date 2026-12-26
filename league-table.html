@@ -1,3 +1,120 @@
-index.html
-live-scores.html
-league-table.html  <-- this one must dey here too
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>League Table - Live Update | Arena Sports NG</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a1128;color:#fff}
+.top{background:#0a1128;padding:14px 15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #16224a}
+.top a{color:#fff;text-decoration:none;font-weight:900;font-size:19px}.top a span{color:#facc15}
+.live{background:#22c55e;color:#fff;font-size:11px;padding:5px 10px;border-radius:20px;font-weight:900}
+.hero{text-align:center;padding:22px 15px 5px}.hero h1{font-size:26px}.hero p{color:#9fb0cc;font-size:13px;margin-top:5px}
+.container{max-width:800px;margin:0 auto;padding:15px}
+.page-tabs{display:flex;gap:4px;margin:14px 0 4px}
+.page-tabs a{flex:1;text-align:center;background:#16224a;color:#fff;text-decoration:none;padding:11px 2px;border-radius:20px;font-weight:900;font-size:11px;white-space:nowrap;border:1px solid #1e3a8a}
+.page-tabs a.active{background:#facc15;color:#111;border-color:#facc15}
+.page-tabs a.table-btn{background:#14532d;border-color:#22c55e;color:#bbf7d0}
+.league-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0}
+.league-tabs button{flex:0 0 auto;background:#16224a;color:#fff;border:1px solid #1e3a8a;padding:10px 14px;border-radius:20px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
+.league-tabs button.active{background:#facc15;color:#111;border-color:#facc15}
+table{width:100%;border-collapse:collapse;background:#16224a;border-radius:12px;overflow:hidden;font-size:13px;margin-top:10px}
+th{background:#1e3a8a;padding:10px 6px;text-align:left}
+td{padding:9px 6px;border-bottom:1px solid #1e3a8a}
+tr:nth-child(-n+4) td:first-child{color:#22c55e;font-weight:900}
+tr:nth-last-child(-n+3) td:first-child{color:#ef4444;font-weight:900}
+.pts{font-weight:900;color:#facc15}
+.note{color:#9fb0cc;font-size:12px;line-height:1.6;margin:10px 0}
+.refresh{display:block;text-align:center;background:#2563eb;color:#fff;padding:13px;border-radius:10px;text-decoration:none;font-weight:900;margin:18px 0}
+footer{text-align:center;color:#888;padding:25px 15px 90px;font-size:13px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#070d1f;display:flex;justify-content:space-around;padding:11px 0;border-top:1px solid #16224a;z-index:10}
+.bottomnav a{color:#9fb0cc;text-decoration:none;font-size:12px;text-align:center;font-weight:700}
+.bottomnav a.active{color:#facc15}.bottomnav b{display:block;font-size:18px}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">ARENA<span>SPORTS</span></a><span class="live">● LIVE TABLE</span></div>
+<div class="hero"><h1>🏆 League Table</h1><p>Live update as games dey play • WAT<br><span id="countdown">Auto refresh in 60s</span></p></div>
+<div class="container">
+
+<div class="page-tabs">
+<a href="live-scores.html">LIVE SCORES</a>
+<a href="league-table.html" class="table-btn active">🏆 LEAGUE TABLE</a>
+<a href="match-fixtures.html">FIXTURES</a>
+<a href="transfers.html">TRANSFERS</a>
+</div>
+
+<div class="league-tabs">
+<button class="active" onclick="loadTable('PL',this)">🏴󐁧󐁢󐁥󐁮󐁧󐁿 Premier League</button>
+<button onclick="loadTable('PD',this)">🇪🇸 La Liga</button>
+<button onclick="loadTable('SA',this)">🇮🇹 Serie A</button>
+<button onclick="loadTable('BL1',this)">🇩🇪 Bundesliga</button>
+<button onclick="loadTable('FL1',this)">🇫🇷 Ligue 1</button>
+<button onclick="loadTable('NPFL',this)">🇳🇬 NPFL</button>
+</div>
+
+<div id="tableBox"><p style="text-align:center;padding:30px;color:#9fb0cc">Loading live table...</p></div>
+<p class="note"><b style="color:#22c55e">Green = Top 4</b> • <span style="color:#ef4444">Red = Relegation</span> • P=Played, W=Won, D=Draw, L=Lost, GD=Goal Diff, Pts=Points<br>Table dey update automatically as goals enter. NPFL na manual — we go update am every matchday.</p>
+
+<a class="refresh" href="league-table.html">REFRESH TABLE NOW</a>
+</div>
+<footer>2026 Arena Sports NG - Warri, Delta State<br>Football data provided by Football-Data.org API<br><br><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy</a></footer>
+<div class="bottomnav"><a href="index.html"><b>Home</b>Home</a><a href="live-scores.html"><b>Live</b>Scores</a><a href="match-fixtures.html"><b>Fix</b>Fixtures</a><a href="transfers.html"><b>Hot</b>Transfers</a><a href="news.html"><b>News</b>News</a></div>
+
+<script>
+var API_KEY = 'fdeb3e36c1694e54bd51b314125e0efe';
+var currentCode = 'PL';
+var currentBtn = null;
+
+// NPFL manual - API no get am
+var npflData = [
+["Rivers United",18,9,8,1,20,35],["Enugu Rangers",18,10,5,3,10,35],["Kano Pillars",18,8,9,1,7,33],["Bendel Insurance",18,9,2,7,4,29],["Barau FC",18,6,10,2,9,28],["Nasarawa United",18,8,4,6,7,28],["Ikorodu City",18,7,6,5,3,27],["Katsina United",18,7,6,5,0,27],["Doma United",18,6,7,5,1,25],["Shooting Stars",18,6,6,6,0,24],["Kun Khalifat",18,6,5,7,-8,23],["Ranchers Bees",18,5,7,6,-3,22],["Niger Tornadoes",18,5,7,6,-6,22],["Plateau United",18,5,6,7,1,21],["Kwara United",18,4,8,6,-1,20],["Sporting Lagos",18,4,7,7,-3,19],["Abia Warriors",18,4,7,7,-7,19],["Warri Wolves",18,5,5,8,-7,17],["Enyimba",18,3,4,11,-9,13],["Inter Lagos",18,2,4,12,-23,7]
+];
+
+function renderTable(rows, title){
+  var html = '<h2 style="color:#facc15;margin:10px 0">'+title+'</h2><table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>';
+  rows.forEach(function(r,i){
+    html += '<tr><td>'+(i+1)+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+r[4]+'</td><td>'+(r[5]>0?'+'+r[5]:r[5])+'</td><td class="pts">'+r[6]+'</td></tr>';
+  });
+  html += '</table>';
+  document.getElementById('tableBox').innerHTML = html;
+}
+
+function loadTable(code, btn){
+  currentCode = code;
+  document.querySelectorAll('.league-tabs button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(code === 'NPFL'){
+    renderTable(npflData, '🇳🇬 NPFL — Nigeria (Manual)');
+    return;
+  }
+  document.getElementById('tableBox').innerHTML = '<p style="text-align:center;padding:30px;color:#9fb0cc">Loading live table...</p>';
+  fetch('https://api.football-data.org/v4/competitions/'+code+'/standings', {headers:{'X-Auth-Token':API_KEY}})
+  .then(r=>r.json())
+  .then(data=>{
+    var standings = data.standings[0].table;
+    var rows = standings.map(function(t){
+      return [t.team.shortName || t.team.name, t.playedGames, t.won, t.draw, t.lost, t.goalDifference, t.points];
+    });
+    var names = {PL:'🏴󐁧󐁢󐁥󐁮󐁧󐁿 Premier League — LIVE', PD:'🇪🇸 La Liga — LIVE', SA:'🇮🇹 Serie A — LIVE', BL1:'🇩🇪 Bundesliga — LIVE', FL1:'🇫🇷 Ligue 1 — LIVE'};
+    renderTable(rows, names[code]);
+  })
+  .catch(e=>{
+    document.getElementById('tableBox').innerHTML = '<p style="text-align:center;padding:30px">Network slow — press Refresh. Check internet.</p>';
+  });
+}
+
+// First load
+loadTable('PL', document.querySelector('.league-tabs button'));
+
+// Auto refresh every 60 seconds like Live Scores
+var seconds = 60;
+setInterval(function(){
+  seconds--;
+  if(seconds<=0){ loadTable(currentCode, null); seconds=60; }
+  else{ document.getElementById('countdown').innerHTML='Auto refresh in '+seconds+'s'; }
+},1000);
+</script>
+</body>
+</html>
