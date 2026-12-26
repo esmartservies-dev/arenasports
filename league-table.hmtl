@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>League Table | Arena Sports NG</title>
+<meta name="description" content="League tables - Premier League, La Liga, Serie A, Bundesliga, Ligue 1 and NPFL Nigeria table.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a1128;color:#fff}
+a{color:#fff;text-decoration:none}
+.container{max-width:800px;margin:0 auto;padding:15px}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.logo{font-weight:900;font-size:20px}.logo span{color:#facc15}
+.back{background:#1a2a55;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:700}
+.hero{background:#facc15;color:#111;text-align:center;padding:20px 15px;border-radius:16px;margin:15px 0}
+.hero h1{font-size:24px}.hero p{font-weight:700;font-size:13px;margin-top:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:5px 0;margin:10px 0}
+.tabs button{flex:0 0 auto;background:#16224a;color:#fff;border:1px solid #1e3a8a;padding:10px 14px;border-radius:20px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap}
+.tabs button.active{background:#facc15;color:#111;border-color:#facc15}
+.league{display:none}.league.active{display:block}
+.league h2{font-size:19px;color:#facc15;margin:15px 0 10px}
+table{width:100%;border-collapse:collapse;background:#16224a;border-radius:12px;overflow:hidden;font-size:13px}
+th{background:#1e3a8a;padding:10px 6px;text-align:left}
+td{padding:9px 6px;border-bottom:1px solid #1e3a8a}
+tr:nth-child(-n+4) td:first-child{color:#22c55e;font-weight:900}
+tr:nth-last-child(-n+3) td:first-child{color:#ef4444;font-weight:900}
+.pts{font-weight:900;color:#facc15}
+.note{color:#9fb0cc;font-size:12px;line-height:1.6;margin:10px 0}
+.legend{font-size:12px;color:#c7d2fe;margin:10px 0;line-height:1.7}
+.telegram-box{background:#229ED9;text-align:center;padding:16px 12px;border-radius:14px;margin:18px 0}
+.telegram-btn{background:#fff;color:#229ED9;padding:12px 22px;border-radius:50px;font-weight:900;display:inline-block;font-size:15px}
+footer{text-align:center;color:#888;padding:25px 15px 90px;font-size:13px}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#070d1f;display:flex;justify-content:space-around;padding:11px 0;border-top:1px solid #16224a;z-index:10}
+.bottomnav a{color:#9fb0cc;font-size:12px;text-align:center;font-weight:700}.bottomnav a.active{color:#facc15}.bottomnav b{display:block;font-size:18px}
+</style>
+</head>
+<body>
+<div class="container">
+<header><div class="logo">ARENA<span>SPORTS</span></div><a class="back" href="index.html">Home</a></header>
+<div class="hero"><h1>🏆 LEAGUE TABLE</h1><p>Updated: 26 Dec 2026 • All Tables • WAT</p></div>
+
+<div class="tabs">
+<button class="active" onclick="showLeague('npfl',this)">🇳🇬 NPFL</button>
+<button onclick="showLeague('epl',this)">🏴󐁧󐁢󐁥󐁮󐁧󐁿 Premier League</button>
+<button onclick="showLeague('laliga',this)">🇪🇸 La Liga</button>
+<button onclick="showLeague('seriea',this)">🇮🇹 Serie A</button>
+<button onclick="showLeague('bundesliga',this)">🇩🇪 Bundesliga</button>
+<button onclick="showLeague('ligue1',this)">🇫🇷 Ligue 1</button>
+</div>
+<p class="legend"><b style="color:#22c55e">Green = Top 4</b> • <span style="color:#ef4444">Red = Relegation</span> • P=Played, W=Won, D=Draw, L=Lost, GD=Goal Diff, Pts=Points</p>
+
+<!-- NPFL -->
+<div id="npfl" class="league active">
+<h2>🇳🇬 NPFL — Nigeria</h2>
+<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+<tr><td>1</td><td>Rivers United</td><td>18</td><td>9</td><td>8</td><td>1</td><td>+20</td><td class="pts">35</td></tr>
+<tr><td>2</td><td>Enugu Rangers</td><td>18</td><td>10</td><td>5</td><td>3</td><td>+10</td><td class="pts">35</td></tr>
+<tr><td>3</td><td>Kano Pillars</td><td>18</td><td>8</td><td>9</td><td>1</td><td>+7</td><td class="pts">33</td></tr>
+<tr><td>4</td><td>Bendel Insurance</td><td>18</td><td>9</td><td>2</td><td>7</td><td>+4</td><td class="pts">29</td></tr>
+<tr><td>5</td><td>Barau FC</td><td>18</td><td>6</td><td>10</td><td>2</td><td>+9</td><td class="pts">28</td></tr>
+<tr><td>6</td><td>Nasarawa United</td><td>18</td><td>8</td><td>4</td><td>6</td><td>+7</td><td class="pts">28</td></tr>
+<tr><td>7</td><td>Ikorodu City</td><td>18</td><td>7</td><td>6</td><td>5</td><td>+3</td><td class="pts">27</td></tr>
+<tr><td>8</td><td>Katsina United</td><td>18</td><td>7</td><td>6</td><td>5</td><td>0</td><td class="pts">27</td></tr>
+<tr><td>9</td><td>Doma United</td><td>18</td><td>6</td><td>7</td><td>5</td><td>+1</td><td class="pts">25</td></tr>
+<tr><td>10</td><td>Shooting Stars</td><td>18</td><td>6</td><td>6</td><td>6</td><td>0</td><td class="pts">24</td></tr>
+<tr><td>11</td><td>Kun Khalifat</td><td>18</td><td>6</td><td>5</td><td>7</td><td>-8</td><td class="pts">23</td></tr>
+<tr><td>12</td><td>Ranchers Bees</td><td>18</td><td>5</td><td>7</td><td>6</td><td>-3</td><td class="pts">22</td></tr>
+<tr><td>13</td><td>Niger Tornadoes</td><td>18</td><td>5</td><td>7</td><td>6</td><td>-6</td><td class="pts">22</td></tr>
+<tr><td>14</td><td>Plateau United</td><td>18</td><td>5</td><td>6</td><td>7</td><td>+1</td><td class="pts">21</td></tr>
+<tr><td>15</td><td>Kwara United</td><td>18</td><td>4</td><td>8</td><td>6</td><td>-1</td><td class="pts">20</td></tr>
+<tr><td>16</td><td>Sporting Lagos</td><td>18</td><td>4</td><td>7</td><td>7</td><td>-3</td><td class="pts">19</td></tr>
+<tr><td>17</td><td>Abia Warriors</td><td>18</td><td>4</td><td>7</td><td>7</td><td>-7</td><td class="pts">19</td></tr>
+<tr><td>18</td><td>Warri Wolves</td><td>18</td><td>5</td><td>5</td><td>8</td><td>-7</td><td class="pts">17</td></tr>
+<tr><td>19</td><td>Enyimba</td><td>18</td><td>3</td><td>4</td><td>11</td><td>-9</td><td class="pts">13</td></tr>
+<tr><td>20</td><td>Inter Lagos</td><td>18</td><td>2</td><td>4</td><td>12</td><td>-23</td><td class="pts">7</td></tr>
+</table>
+<p class="note">Rivers United top on goal difference. Inter Lagos get 3pts deduction.</p>
+</div>
+
+<!-- EPL -->
+<div id="epl" class="league">
+<h2>🏴󐁧󐁢󐁥󐁮󐁧󐁿 Premier League — England</h2>
+<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+<tr><td>1</td><td>Arsenal</td><td>16</td><td>11</td><td>4</td><td>1</td><td>+14</td><td class="pts">37</td></tr>
+<tr><td>2</td><td>Man City</td><td>16</td><td>9</td><td>4</td><td>3</td><td>+11</td><td class="pts">31</td></tr>
+<tr><td>3</td><td>Brighton</td><td>16</td><td>9</td><td>3</td><td>4</td><td>+21</td><td class="pts">30</td></tr>
+<tr><td>4</td><td>Liverpool</td><td>16</td><td>8</td><td>5</td><td>3</td><td>+7</td><td class="pts">29</td></tr>
+<tr><td>5</td><td>Leeds United</td><td>16</td><td>7</td><td>6</td><td>3</td><td>+10</td><td class="pts">27</td></tr>
+<tr><td>6</td><td>Brentford</td><td>16</td><td>6</td><td>7</td><td>3</td><td>+12</td><td class="pts">25</td></tr>
+<tr><td>7</td><td>Aston Villa</td><td>16</td><td>6</td><td>7</td><td>3</td><td>+6</td><td class="pts">25</td></tr>
+<tr><td>8</td><td>Newcastle</td><td>16</td><td>7</td><td>4</td><td>5</td><td>+4</td><td class="pts">25</td></tr>
+<tr><td>9</td><td>Hull City</td><td>16</td><td>6</td><td>6</td><td>4</td><td>+6</td><td class="pts">24</td></tr>
+<tr><td>10</td><td>Chelsea</td><td>16</td><td>7</td><td>2</td><td>7</td><td>+1</td><td class="pts">23</td></tr>
+<tr><td>11</td><td>Bournemouth</td><td>16</td><td>6</td><td>5</td><td>5</td><td>0</td><td class="pts">23</td></tr>
+<tr><td>12</td><td>Tottenham</td><td>16</td><td>5</td><td>5</td><td>6</td><td>0</td><td class="pts">20</td></tr>
+<tr><td>13</td><td>Nottm Forest</td><td>16</td><td>4</td><td>6</td><td>6</td><td>-4</td><td class="pts">18</td></tr>
+<tr><td>14</td><td>Everton</td><td>16</td><td>4</td><td>6</td><td>6</td><td>-5</td><td class="pts">18</td></tr>
+<tr><td>15</td><td>Coventry City</td><td>16</td><td>5</td><td>1</td><td>10</td><td>-17</td><td class="pts">16</td></tr>
+<tr><td>16</td><td>Sunderland</td><td>16</td><td>3</td><td>5</td><td>8</td><td>-11</td><td class="pts">14</td></tr>
+<tr><td>17</td><td>Fulham</td><td>16</td><td>2</td><td>7</td><td>7</td><td>-8</td><td class="pts">13</td></tr>
+<tr><td>18</td><td>Crystal Palace</td><td>16</td><td>3</td><td>3</td><td>10</td><td>-16</td><td class="pts">12</td></tr>
+<tr><td>19</td><td>Ipswich Town</td><td>16</td><td>3</td><td>3</td><td>10</td><td>-17</td><td class="pts">12</td></tr>
+<tr><td>20</td><td>Man United</td><td>16</td><td>2</td><td>5</td><td>9</td><td>-14</td><td class="pts">11</td></tr>
+</table>
+<p class="note">Arsenal 6pts clear at Christmas. Man United bottom.</p>
+</div>
+
+<!-- LA LIGA -->
+<div id="laliga" class="league">
+<h2>🇪🇸 La Liga — Spain</h2>
+<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+<tr><td>1</td><td>Barcelona</td><td>18</td><td>17</td><td>0</td><td>1</td><td>+53</td><td class="pts">51</td></tr>
+<tr><td>2</td><td>Real Madrid</td><td>18</td><td>14</td><td>1</td><td>3</td><td>+33</td><td class="pts">43</td></tr>
+<tr><td>3</td><td>Atletico Madrid</td><td>18</td><td>12</td><td>2</td><td>4</td><td>+17</td><td class="pts">38</td></tr>
+<tr><td>4</td><td>Real Betis</td><td>17</td><td>9</td><td>4</td><td>4</td><td>+4</td><td class="pts">31</td></tr>
+<tr><td>5</td><td>Sevilla</td><td>17</td><td>8</td><td>5</td><td>4</td><td>+9</td><td class="pts">29</td></tr>
+<tr><td>6</td><td>Athletic Bilbao</td><td>17</td><td>7</td><td>6</td><td>4</td><td>+10</td><td class="pts">27</td></tr>
+<tr><td>7</td><td>Villarreal</td><td>17</td><td>8</td><td>3</td><td>6</td><td>+8</td><td class="pts">27</td></tr>
+<tr><td>8</td><td>Real Sociedad</td><td>18</td><td>8</td><td>1</td><td>9</td><td>-9</td><td class="pts">25</td></tr>
+<tr><td>9</td><td>Alaves</td><td>17</td><td>6</td><td>6</td><td>5</td><td>+3</td><td class="pts">24</td></tr>
+<tr><td>10</td><td>Espanyol</td><td>17</td><td>5</td><td>6</td><td>6</td><td>+2</td><td class="pts">21</td></tr>
+<tr><td>11</td><td>Rayo Vallecano</td><td>17</td><td>6</td><td>3</td><td>8</td><td>-11</td><td class="pts">21</td></tr>
+<tr><td>12</td><td>Racing Santander</td><td>17</td><td>6</td><td>3</td><td>8</td><td>-15</td><td class="pts">21</td></tr>
+<tr><td>13</td><td>Deportivo La Coruna</td><td>17</td><td>4</td><td>7</td><td>6</td><td>-7</td><td class="pts">19</td></tr>
+<tr><td>14</td><td>Osasuna</td><td>17</td><td>5</td><td>4</td><td>8</td><td>-15</td><td class="pts">19</td></tr>
+<tr><td>15</td><td>Valencia</td><td>17</td><td>4</td><td>5</td><td>8</td><td>-10</td><td class="pts">17</td></tr>
+<tr><td>16</td><td>Getafe</td><td>17</td><td>4</td><td>4</td><td>9</td><td>-17</td><td class="pts">16</td></tr>
+<tr><td>17</td><td>Celta Vigo</td><td>17</td><td>2</td><td>8</td><td>7</td><td>-7</td><td class="pts">14</td></tr>
+<tr><td>18</td><td>Levante</td><td>17</td><td>2</td><td>7</td><td>8</td><td>-9</td><td class="pts">13</td></tr>
+<tr><td>19</td><td>Elche</td><td>17</td><td>2</td><td>6</td><td>9</td><td>-11</td><td class="pts">12</td></tr>
+<tr><td>20</td><td>Malaga</td><td>17</td><td>0</td><td>5</td><td>12</td><td>-28</td><td class="pts">5</td></tr>
+</table>
+</div>
+
+<!-- SERIE A -->
+<div id="seriea" class="league">
+<h2>🇮🇹 Serie A — Italy</h2>
+<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+<tr><td>1</td><td>Lazio</td><td>16</td><td>13</td><td>3</td><td>0</td><td>+25</td><td class="pts">42</td></tr>
+<tr><td>2</td><td>Inter Milan</td><td>16</td><td>11</td><td>4</td><td>1</td><td>+23</td><td class="pts">37</td></tr>
+<tr><td>3</td><td>AC Milan</td><td>16</td><td>10</td><td>5</td><td>1</td><td>+16</td><td class="pts">35</td></tr>
+<tr><td>4</td><td>AS Roma</td><td>16</td><td>10</td><td>3</td><td>3</td><td>+24</td><td class="pts">33</td></tr>
+<tr><td>5</td><td>Como</td><td>16</td><td>10</td><td>3</td><td>3</td><td>+12</td><td class="pts">33</td></tr>
+<tr><td>6</td><td>Juventus</td><td>16</td><td>8</td><td>3</td><td>5</td><td>+10</td><td class="pts">27</td></tr>
+<tr><td>7</td><td>Frosinone</td><td>16</td><td>8</td><td>3</td><td>5</td><td>+8</td><td class="pts">27</td></tr>
+<tr><td>8</td><td>Bologna</td><td>16</td><td>7</td><td>4</td><td>5</td><td>+6</td><td class="pts">25</td></tr>
+<tr><td>9</td><td>Atalanta</td><td>16</td><td>6</td><td>5</td><td>5</td><td>+2</td><td class="pts">23</td></tr>
+<tr><td>10</td><td>Napoli</td><td>16</td><td>6</td><td>3</td><td>7</td><td>-2</td><td class="pts">21</td></tr>
+<tr><td>18</td><td>Udinese</td><td>16</td><td>3</td><td>3</td><td>10</td><td>-12</td><td class="pts">12</td></tr>
+<tr><td>19</td><td>Venezia</td><td>16</td><td>3</td><td>2</td><td>11</td><td>-15</td><td class="pts">11</td></tr>
+<tr><td>20</td><td>Parma</td><td>16</td><td>3</td><td>2</td><td>11</td><td>-18</td><td class="pts">11</td></tr>
+</table>
+<p class="note">Lazio unbeaten — 13W 3D. Top 10 + bottom 3 shown.</p>
+</div>
+
+<!-- BUNDESLIGA -->
+<div id="bundesliga" class="league">
+<h2>🇩🇪 Bundesliga — Germany</h2>
+<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+<tr><td>1</td><td>Bayer Leverkusen</td><td>14</td><td>10</td><td>1</td><td>3</td><td>+16</td><td class="pts">31</td></tr>
+<tr><td>2</td><td>SC Freiburg</td><td>14</td><td>9</td><td>3</td><td>2</td><td>+15</td><td class="pts">30</td></tr>
+<tr><td>3</td><td>Borussia Dortmund</td><td>14</td><td>9</td><td>3</td><td>2</td><td>+10</td><td class="pts">30</td></tr>
+<tr><td>4</td><td>Bayern Munich</td><td>14</td><td>8</td><td>5</td><td>1</td><td>+21</td><td class="pts">29</td></tr>
+<tr><td>5</td><td>RB Leipzig</td><td>14</td><td>8</td><td>1</td><td>5</td><td>+15</td><td class="pts">25</td></tr>
+<tr><td>6</td><td>Augsburg</td><td>14</td><td>6</td><td>3</td><td>5</td><td>-2</td><td class="pts">21</td></tr>
+<tr><td>16</td><td>Schalke 04</td><td>14</td><td>3</td><td>4</td><td>7</td><td>-11</td><td class="pts">13</td></tr>
+<tr><td>17</td><td>Union Berlin</td><td>14</td><td>2</td><td>1</td><td>11</td><td>-25</td><td class="pts">7</td></tr>
+<tr><td>18</td><td>Borussia M'gladbach</td><td>14</td><td>1</td><td>3</td><td>10</td><td>-17</td><td class="pts">6</td></tr>
+</table>
+<p class="note">Only 2pts separate top 4!</p>
+</div>
+
+<!-- LIGUE 1 -->
+<div id="ligue1" class="league">
+<h2>🇫🇷 Ligue 1 — France</h2>
+<table><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr>
+<tr><td>1</td><td>PSG</td><td>14</td><td>11</td><td>2</td><td>1</td><td>+19</td><td class="pts">35</td></tr>
+<tr><td>2</td><td>Marseille</td><td>14</td><td>9</td><td>0</td><td>5</td><td>+11</td><td class="pts">27</td></tr>
+<tr><td>3</td><td>Paris FC</td><td>14</td><td>7</td><td>3</td><td>4</td><td>+8</td><td class="pts">24</td></tr>
+<tr><td>4</td><td>Lyon</td><td>14</td><td>7</td><td>2</td><td>5</td><td>+5</td><td class="pts">23</td></tr>
+<tr><td>5</td><td>Monaco</td><td>14</td><td>6</td><td>5</td><td>3</td><td>+3</td><td class="pts">23</td></tr>
+<tr><td>6</td><td>Rennes</td><td>14</td><td>6</td><td>5</td><td>3</td><td>+4</td><td class="pts">23</td></tr>
+<tr><td>17</td><td>Angers</td><td>14</td><td>3</td><td>4</td><td>7</td><td>-10</td><td class="pts">13</td></tr>
+<tr><td>18</td><td>Le Havre</td><td>14</td><td>2</td><td>2</td><td>10</td><td>-14</td><td class="pts">8</td></tr>
+</table>
+<p class="note">PSG 8pts clear. Marseille get 1pt deduction.</p>
+</div>
+
+<div class="telegram-box">
+<p style="color:#fff;font-weight:700">📲 Tables dey update every matchday for Telegram first!</p><br>
+<a class="telegram-btn" href="https://t.me/arenasports123" target="_blank">Join Us On Telegram</a>
+</div>
+
+<footer><a href="index.html">Home</a> | <a href="league-table.html">League Table</a> | <a href="banker.html">Banker</a><br><br>© 2026 Arena Sports NG</footer>
+</div>
+<div class="bottomnav">
+<a href="index.html"><b>🏠</b>Home</a>
+<a href="league-table.html" class="active"><b>🏆</b>Table</a>
+<a href="https://t.me/arenasports123"><b>📲</b>Telegram</a>
+</div>
+<script>
+function showLeague(id,btn){
+document.querySelectorAll('.league').forEach(e=>e.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
