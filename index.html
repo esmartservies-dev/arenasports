@@ -22,12 +22,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsMediaOrganization","name":"Arena Sports NG","url":"https://arenasports.com.ng/","logo":{"@type":"ImageObject","url":"https://arenasports.com.ng/logo.png"},"description":"Nigerian football news, live scores, NPFL and Premier League in WAT","address":{"@type":"PostalAddress","addressLocality":"Warri","addressRegion":"Delta State","addressCountry":"NG"}}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0a1128;color:#fff;line-height:1.6}
-header{background:#0a1128;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px}
-.logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;color:#3b82f6;text-decoration:none}.logo span{color:#fff}.logo img{height:42px;width:42px;object-fit:cover;border-radius:50%;border:2px solid #3b82f6}
-nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}nav a.banker{color:#facc15}
+body{background:#87CEEB;color:#111;line-height:1.6}
+header{background:#87CEEB;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;flex-wrap:wrap;gap:10px;border-bottom:2px solid #fff}
+.logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900;color:#1e3a8a;text-decoration:none}.logo span{color:#111}.logo img{height:42px;width:42px;object-fit:cover;border-radius:50%;border:2px solid #fff}
+nav a{color:#111;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}nav a.banker{color:#92400e}
 .searchbox{display:flex;gap:5px;width:100%;max-width:400px}
-.searchbox input{flex:1;padding:10px 12px;border-radius:20px;border:1px solid #333;background:#16224a;color:#fff;outline:none}
+.searchbox input{flex:1;padding:10px 12px;border-radius:20px;border:1px solid #999;background:#fff;color:#111;outline:none}
 .searchbox button{background:#facc15;border:none;padding:10px 16px;border-radius:20px;font-weight:900;cursor:pointer}
 .breaking{background:#000;overflow:hidden;white-space:nowrap;padding:10px 0;position:relative;margin:12px 10px 0;border-radius:12px;border:1px solid #333}
 .breaking-label{background:#ef4444;color:#fff;font-weight:900;padding:10px 14px;position:absolute;left:0;top:0;bottom:0;z-index:2;font-size:13px;display:flex;align-items:center}
@@ -52,11 +52,12 @@ nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:7
 .banker-new{display:inline-block;background:#ef4444;color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:900;margin-top:8px;animation:bankerBlink 0.8s infinite}
 @keyframes bankerFlash{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(250,204,21,0.8),0 4px 15px rgba(250,204,21,0.4);background:#facc15}50%{transform:scale(1.03);box-shadow:0 0 30px 8px rgba(250,204,21,0.95),0 4px 15px rgba(250,204,21,0.4);background:#ffe135}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(250,204,21,0),0 4px 15px rgba(250,204,21,0.4);background:#facc15}}
 @keyframes bankerBlink{0%,100%{opacity:1}50%{opacity:0.4}}
-.ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 10px;font-size:13px}
+.ads{background:#fff;border:1px dashed #2563eb;color:#555;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 10px;font-size:13px}
 .top-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 10px}
-.top-btns a{background:#16224a;color:#fff;text-decoration:none;text-align:center;padding:18px 10px;border-radius:12px;border:1px solid #1e3a8a}
-.top-btns a b{display:block;font-size:16px}.top-btns a span{font-size:12px;color:#9fb0cc}.top-btns a.pool-btn{background:#14532d;border:1px solid #22c55e}
-.container{max-width:1100px;margin:0 auto;padding:20px 15px}h2{font-size:22px;margin:25px 0 15px}
+.top-btns a{background:#fff;color:#111;text-decoration:none;text-align:center;padding:18px 10px;border-radius:12px;border:1px solid #fff}
+.top-btns a b{display:block;font-size:16px}.top-btns a span{font-size:12px;color:#555}.top-btns a.pool-btn{background:#14532d;border:1px solid #22c55e;color:#fff}.top-btns a.pool-btn span{color:#dcfce7}
+.container{max-width:1100px;margin:0 auto;padding:20px 15px}.container h2{color:#111}
+h2{font-size:22px;margin:25px 0 15px;color:#111}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
 .card{background:#fff;border-radius:12px;overflow:hidden;text-decoration:none;color:#111;display:block}
 .card-img{height:180px;background:#16224a;position:relative}.card-img img{width:100%;height:180px;object-fit:cover;display:block}
