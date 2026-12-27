@@ -16,9 +16,10 @@ nav a.active{color:#facc15}
 .xmas{background:linear-gradient(135deg,#0a1931,#1e3a8a);padding:12px 15px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#fff}
 .xmas div{flex:1;min-width:140px;text-align:center;font-weight:900;font-size:14px}
 #countdown{color:#facc15}
-.breaking{background:#ef4444;overflow:hidden;white-space:nowrap;padding:10px 0;position:relative}
-.breaking-label{background:#000;color:#facc15;font-weight:900;padding:10px 14px;position:absolute;left:0;top:0;bottom:0;z-index:2;font-size:13px;display:flex;align-items:center}
-.breaking-track{display:inline-block;white-space:nowrap;animation:scroll 22s linear infinite;padding-left:140px}
+.breaking{background:#000;overflow:hidden;white-space:nowrap;padding:12px 0;position:relative;border-top:2px solid #ef4444;border-bottom:2px solid #ef4444}
+.breaking-label{background:#ef4444;color:#fff;font-weight:900;padding:12px 14px;position:absolute;left:0;top:0;bottom:0;z-index:2;font-size:13px;display:flex;align-items:center}
+.breaking-track{display:inline-block;white-space:nowrap;animation:scroll 60s linear infinite;padding-left:140px}
+.breaking:hover .breaking-track{animation-play-state:paused}
 .breaking-track span{font-weight:900;font-size:14px;color:#fff;margin-right:50px}
 @keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 .hero{background:#0a1128;padding:30px 20px 10px;text-align:center;color:#fff}
@@ -47,7 +48,7 @@ footer{color:#888;text-align:center;padding:30px;font-size:13px}
 <body>
 <header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="news.html" class="active">News</a><a href="pools.html">Pool Codes</a></nav></header>
 <div class="ticker">🎄 MERRY CHRISTMAS FROM ARENA SPORTS ❤️ — HAPPY NEW YEAR IN ADVANCE! 🎆</div>
-<!-- MOVING BREAKING NEWS - UPDATED 27 DEC -->
+<!-- MOVING BREAKING NEWS - UPDATED 27 DEC - BLACK + SLOW -->
 <div class="breaking"><div class="breaking-label">🚨 BREAKING</div><div class="breaking-track"><span>🇳🇬 SONE ALUKO MAKES HISTORY — FIRST AFRICAN COACH TO LEAD A CLUB IN PREMIER LEAGUE •</span><span>⚽ ARSENAL VS PALACE TODAY 8PM — PALACE MISS 7 PLAYERS, MATETA OUT •</span><span>🔥 MAN UTD MUST BEAT FOREST TODAY OR STAY BOTTOM •</span><span>⚽ MAN CITY BEAT NEWCASTLE 2-1, BRIGHTON THRASH FULHAM 4-0 •</span><span>🇳🇬 OSIMHEN RETURNS TO TRAINING AFTER 9 GAMES OUT •</span></div></div>
 <div class="xmas"><div>🎄🎅 Merry Christmas!<br><span style="font-size:12px;color:#bbf7d0">From Arena Sports ❤️</span></div><div>⏳🎆 COUNTDOWN TO 2027<br><span id="countdown">Loading...</span></div></div>
 <div class="hero"><h1>All Football News</h1><p>Premier League - AFCON - Transfers - Match Reports<br>Updated 27 Dec 2026 - 8:40 AM</p></div>
