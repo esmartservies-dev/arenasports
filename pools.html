@@ -36,6 +36,8 @@ th{background:#0a1128;color:#fff}
 .top-link{display:block;text-align:center;background:#facc15;color:#111;padding:13px;text-decoration:none;font-weight:900;border-radius:8px;margin:10px 0}
 .back-link{color:#3b82f6;font-weight:900}
 @media(max-width:550px){th,td{padding:8px 5px;font-size:12px}}
+th,td{font-size:16px!important}
+.result-bar{font-size:17px!important}
 </style>
 </head>
 <body>
@@ -49,17 +51,18 @@ th{background:#0a1128;color:#fff}
 </div>
 <div class="main">
 <h1>BetKing Pool</h1>
-<p id="pool-week" style="color:#dbeafe">Week 26 - Sat 26 Dec / Sun 27 Dec 2026 | Arena Sports</p>
-<div class="result-bar">Week 26 Results: <span>48 of 49 don finish</span> - Palace vs Arsenal still LIVE 0-0 (58')</div>
-<div class="note">⚠️ 1 = Home Win, X = Draw, 2 = Away Win. SD = Score Draw, NSD = 0-0. 18+ Play responsibly.</div>
+<p id="pool-week" style="color:#dbeafe">Week 27 - Sat 2 Jan / Sun 3 Jan 2027 | Arena Sports x Mimi Predictions</p>
+<div class="result-bar">Week 27: <span>49 games - NOT YET PLAYED</span> - Mimi Banker: Arsenal + Liverpool + Man City Win</div>
+<div class="note">⚠️ 1 = Home Win, X = Draw, 2 = Away Win. BetKing Code = TBC — BetKing never release Week 27 codes yet. Check BetKing app Monday 29 Dec. 18+ Play responsibly.</div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <a class="top-link" href="index.html">← Back to Arena Sports</a>
+<a class="top-link" href="pools-week26.html" style="background:#fff;color:#111;border:2px solid #facc15">← Previous Week 26 Results - Palace 1-1 Arsenal</a>
 <table>
 <thead><tr><th>No</th><th>Match</th><th>BetKing Code</th><th>Ada Pick</th><th>Result</th><th>Status</th></tr></thead>
 <tbody id="pool-body"></tbody>
 </table>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
-<p style="font-size:13px;color:#9fb0cc">Pool codes are for BetKing. Results na 90 mins only. Draws: 06, 17, 18, 19, 21, 22, 24, 26, 37, 39, 41, 44, 47. Nil-Nil: 04, 16. Check your slip before you play. Arena Sports no guarantee win.</p>
+<p style="font-size:13px;color:#9fb0cc">Pool codes are for BetKing. Results na 90 mins only. Mimi Draws to watch: 05, 06, 10, 13, 14, 16, 20, 23, 26, 29, 32, 34, 40, 42. Check your slip before you play. Arena Sports no guarantee win.</p>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <p><a class="back-link" href="index.html">← Back to Arena Sports</a></p>
 </div>
@@ -77,62 +80,61 @@ function updateCountdown(){
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
-// EVERYTHING DEY HERE - FULL 49, ONE PLACE, NO pools.json
 var GAMES = [
-  {no:1, match:"Aston Villa vs Leeds United", code:"189686", pick:"1", result:"2-0", status:"WON"},
-  {no:2, match:"Everton vs Sunderland", code:"189688", pick:"1", result:"0-2", status:"LOST"},
-  {no:3, match:"Fulham vs Brighton", code:"189689", pick:"2", result:"0-4", status:"WON"},
-  {no:4, match:"Ipswich Town vs Brentford", code:"255414", pick:"X", result:"0-0", status:"WON"},
-  {no:5, match:"Tottenham vs Bournemouth", code:"189692", pick:"1", result:"1-0", status:"WON"},
-  {no:6, match:"Hull City vs Liverpool", code:"189693", pick:"2", result:"1-1", status:"LOST"},
-  {no:7, match:"Newcastle vs Man City", code:"189694", pick:"2", result:"1-2", status:"WON"},
-  {no:8, match:"Man United vs Nottm Forest", code:"189695", pick:"1", result:"2-0", status:"WON"},
-  {no:9, match:"Coventry vs Chelsea", code:"189696", pick:"2", result:"1-3", status:"WON"},
-  {no:10, match:"Crystal Palace vs Arsenal", code:"189697", pick:"2", result:"0-0 LIVE 58'", status:"LIVE"},
-  {no:11, match:"Bolton vs Burnley", code:"298454", pick:"1", result:"2-1", status:"FT"},
-  {no:12, match:"Sheff Utd vs Middlesbrough", code:"298452", pick:"1", result:"1-0", status:"FT"},
-  {no:13, match:"Blackburn vs Birmingham", code:"298463", pick:"2", result:"0-2", status:"FT"},
-  {no:14, match:"Cardiff vs Millwall", code:"298456", pick:"2", result:"0-1", status:"FT"},
-  {no:15, match:"Charlton vs Southampton", code:"298457", pick:"1", result:"2-1", status:"FT"},
-  {no:16, match:"Lincoln vs West Brom", code:"298458", pick:"X", result:"0-0", status:"FT"},
-  {no:17, match:"Portsmouth vs Watford", code:"298459", pick:"X", result:"4-4", status:"FT"},
-  {no:18, match:"Preston vs Derby", code:"298460", pick:"X", result:"1-1", status:"FT"},
-  {no:19, match:"QPR vs Bristol City", code:"298461", pick:"X", result:"1-1", status:"FT"},
-  {no:20, match:"Stoke vs Wrexham", code:"298462", pick:"2", result:"1-2", status:"FT"},
-  {no:21, match:"West Ham vs Norwich", code:"298464", pick:"X", result:"1-1", status:"FT"},
-  {no:22, match:"Wolves vs Swansea", code:"298465", pick:"X", result:"2-2", status:"FT"},
-  {no:23, match:"Bradford City vs Stockport", code:"298466", pick:"2", result:"0-2", status:"FT"},
-  {no:24, match:"Burton Albion vs Sheff Wednesday", code:"298467", pick:"X", result:"1-1", status:"FT"},
-  {no:25, match:"Doncaster vs Wigan Athletic", code:"298468", pick:"1", result:"2-0", status:"FT"},
-  {no:26, match:"Huddersfield vs Blackpool", code:"298487", pick:"X", result:"1-1", status:"FT"},
-  {no:27, match:"Leicester vs AFC Wimbledon", code:"298491", pick:"1", result:"4-1", status:"FT"},
-  {no:28, match:"Luton vs Bromley", code:"298490", pick:"1", result:"5-0", status:"FT"},
-  {no:29, match:"Mansfield vs Barnsley", code:"298492", pick:"2", result:"1-3", status:"FT"},
-  {no:30, match:"Milton Keynes vs Leyton Orient", code:"298488", pick:"1", result:"3-1", status:"FT"},
-  {no:31, match:"Notts County vs Cambridge Utd", code:"298489", pick:"1", result:"2-1", status:"FT"},
-  {no:32, match:"Oxford Utd vs Plymouth", code:"298483", pick:"1", result:"2-0", status:"FT"},
-  {no:33, match:"Peterborough vs Wycombe", code:"298493", pick:"2", result:"0-1", status:"FT"},
-  {no:34, match:"Stevenage vs Reading", code:"298494", pick:"1", result:"1-0", status:"FT"},
-  {no:35, match:"Barnet vs Colchester", code:"298495", pick:"1", result:"2-0", status:"FT"},
-  {no:36, match:"Bristol Rovers vs Walsall", code:"298496", pick:"2", result:"1-2", status:"FT"},
-  {no:37, match:"Cheltenham vs Port Vale", code:"298497", pick:"X", result:"1-1", status:"FT"},
-  {no:38, match:"Chesterfield vs Northampton", code:"298498", pick:"1", result:"2-1", status:"FT"},
-  {no:39, match:"Crawley vs Gillingham", code:"298499", pick:"X", result:"1-1", status:"FT"},
-  {no:40, match:"Exeter vs Newport County", code:"298500", pick:"2", result:"0-2", status:"FT"},
-  {no:41, match:"Fleetwood vs Crewe", code:"298501", pick:"X", result:"1-1", status:"FT"},
-  {no:42, match:"Oldham vs York City", code:"298502", pick:"1", result:"5-1", status:"FT"},
-  {no:43, match:"Rotherham vs Harrogate", code:"298503", pick:"1", result:"2-0", status:"FT"},
-  {no:44, match:"Salford City vs Grimsby", code:"298504", pick:"X", result:"2-2", status:"FT"},
-  {no:45, match:"Shrewsbury vs Swindon", code:"298505", pick:"2", result:"0-1", status:"FT"},
-  {no:46, match:"Tranmere vs Accrington", code:"298506", pick:"1", result:"3-0", status:"FT"},
-  {no:47, match:"Celtic vs Motherwell", code:"298507", pick:"X", result:"1-1", status:"FT"},
-  {no:48, match:"Kilmarnock vs Rangers", code:"298508", pick:"2", result:"1-4", status:"FT"},
-  {no:49, match:"Hearts vs Hibernian", code:"298509", pick:"1", result:"1-0", status:"FT"}
+  {no:1, match:"Brighton vs Man Utd", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:2, match:"Arsenal vs Ipswich Town", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:3, match:"Brentford vs Crystal Palace", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:4, match:"Liverpool vs Coventry City", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:5, match:"Nottm Forest vs Fulham", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:6, match:"Sunderland vs Hull City", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:7, match:"Bournemouth vs Aston Villa", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:8, match:"Chelsea vs Newcastle", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:9, match:"Man City vs Tottenham", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:10, match:"Cambridge Utd vs Mansfield", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:11, match:"Plymouth vs Luton", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:12, match:"Stockport vs Burton Albion", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:13, match:"Gillingham vs Exeter", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:14, match:"Northampton vs Bristol Rovers", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:15, match:"Dundee FC vs Dundee Utd", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:16, match:"Falkirk vs Hibernian", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:17, match:"Hearts vs Kilmarnock", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:18, match:"Motherwell vs St Johnstone", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:19, match:"Greenock Morton vs Livingston", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:20, match:"Inverness vs Dunfermline", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:21, match:"Queen's Park vs Ayr Utd", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:22, match:"Raith vs Arbroath", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:23, match:"Stenhousemuir vs Partick", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:24, match:"Kelty Hearts vs Cove Rangers", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:25, match:"East Fife vs Hamilton", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:26, match:"Montrose vs Cove Rangers", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:27, match:"Peterhead vs Ross County", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:28, match:"Queen of South vs Alloa", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:29, match:"Annan vs Spartans FC", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:30, match:"Clyde vs Stranraer", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:31, match:"Edinburgh City vs Elgin City", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:32, match:"Forfar vs Kelty Hearts", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:33, match:"Stirling Albion vs Dumbarton", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:34, match:"Forest Green vs Barrow", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:35, match:"Sutton Utd vs Harrogate", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:36, match:"Woking vs Scunthorpe", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:37, match:"Worthing vs Kidderminster", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:38, match:"Rayo Vallecano vs Atletico Madrid", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:39, match:"Real Sociedad vs Osasuna", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:40, match:"Levante vs Valencia", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:41, match:"Espanyol vs Barcelona", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:42, match:"Torino vs Venezia", code:"TBC", pick:"X", result:"-", status:"UPCOMING"},
+  {no:43, match:"Fiorentina vs Lazio", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:44, match:"Roma vs Frosinone", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:45, match:"Monza vs AC Milan", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:46, match:"Brest vs Marseille", code:"TBC", pick:"2", result:"-", status:"UPCOMING"},
+  {no:47, match:"Monaco vs Nice", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:48, match:"Lorient vs Auxerre", code:"TBC", pick:"1", result:"-", status:"UPCOMING"},
+  {no:49, match:"Troyes vs Rennes", code:"TBC", pick:"2", result:"-", status:"UPCOMING"}
 ];
 var html = "";
 GAMES.forEach(function(g){
-  var cls = g.status === "WON" ? "won" : g.status === "LOST" ? "lost" : g.status === "LIVE" ? "live" : "won";
-  var txt = g.status === "WON" ? "✅ WON" : g.status === "LOST" ? "❌ LOST" : g.status === "LIVE" ? "🔴 LIVE" : "✅ FT";
+  var cls = "live";
+  var txt = "⏳ UPCOMING";
   html += "<tr><td>"+g.no+"</td><td>"+g.match+"</td><td class='code'>"+g.code+"</td><td class='pick'>"+g.pick+"</td><td class='result'>"+g.result+"</td><td class='"+cls+"' style='text-align:center;font-weight:900'>"+txt+"</td></tr>";
 });
 document.getElementById('pool-body').innerHTML = html;
