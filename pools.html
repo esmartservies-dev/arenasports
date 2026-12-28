@@ -46,6 +46,7 @@ th{background:#0a1128;color:#fff}
 @media(max-width:550px){th,td{padding:8px 5px;font-size:12px}}
 th,td{font-size:16px!important}
 .result-bar{font-size:17px!important}
+.bet9ja-badge{display:inline-block;background:#22c55e;color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:900}
 </style>
 </head>
 <body>
@@ -63,7 +64,7 @@ th,td{font-size:16px!important}
 <button id="tab-quarterly" onclick="setTab('quarterly')">Quarterly</button>
 </div>
 <div class="main">
-<h1>Bet9ja Pool</h1>
+<h1>Bet9ja Pool <span class="bet9ja-badge">BET9JA</span></h1>
 <p id="pool-week" style="color:#dbeafe">Week 27 - Sat 2 Jan / Sun 3 Jan 2027 | Arena Sports x Mimi</p>
 <div class="week-box">
 <label id="weekLabel">Week 27 - Current</label>
@@ -75,7 +76,7 @@ th,td{font-size:16px!important}
 </select>
 </div>
 <div class="result-bar" id="resultBar">Week 27: <span>49 games - NOT YET PLAYED</span> - Mimi Banker: Arsenal + Liverpool + Man City Win</div>
-<div class="note">⚠️ 1 = Home Win, X = Draw, 2 = Away Win. Bet9ja Code = TBC — Check Bet9ja app > Pools > Week 27. Bet9ja codes different from BetKing codes. 18+ Play responsibly.</div>
+<div class="note">⚠️ 1 = Home Win, X = Draw, 2 = Away Win. Bet9ja Code = TBC — Check Bet9ja app > Pools > Week 27. Bet9ja codes different from BetKing codes, no use BetKing code for Bet9ja. 18+ Play responsibly.</div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <a class="top-link" href="pools.html" style="background:#22c55e;color:#fff">See BetKing Pool Codes Too →</a>
 <a class="top-link" href="index.html">← Back to Arena Sports</a>
@@ -90,22 +91,10 @@ th,td{font-size:16px!important}
 <p><a class="back-link" href="index.html">← Back to Arena Sports</a></p>
 </div>
 <script>
-function updateCountdown(){
-  var target = new Date("Jan 1, 2027 00:00:00").getTime();
-  var now = new Date().getTime();
-  var diff = target - now;
-  if(diff < 0){ document.getElementById("countdown").innerHTML = "🎉 HAPPY NEW YEAR 2027!"; return; }
-  var d = Math.floor(diff / (1000*60*60*24));
-  var h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
-  var m = Math.floor((diff % (1000*60*60)) / (1000*60));
-  var s = Math.floor((diff % (1000*60)) / 1000);
-  document.getElementById("countdown").innerHTML = d + "d : " + h + "h " + m + "m : " + s + "s";
-}
-updateCountdown(); setInterval(updateCountdown, 1000);
-var WEEKS = {
-week27:{
-label:"Week 27 - Current", date:"02 Jan 2027 to 03 Jan 2027", bar:'Week 27: <span>49 games - NOT YET PLAYED</span> - Mimi Banker: Arsenal + Liverpool + Man City Win',
-games:[
+function updateCountdown(){var target=new Date("Jan 1, 2027 00:00:00").getTime();var now=new Date().getTime();var diff=target-now;if(diff<0){document.getElementById("countdown").innerHTML="🎉 HAPPY NEW YEAR 2027!";return;}var d=Math.floor(diff/(1000*60*60*24));var h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));var m=Math.floor((diff%(1000*60*60))/(1000*60));var s=Math.floor((diff%(1000*60))/1000);document.getElementById("countdown").innerHTML=d+"d : "+h+"h "+m+"m : "+s+"s";}
+updateCountdown();setInterval(updateCountdown,1000);
+var WEEKS={
+week27:{label:"Week 27 - Current",date:"02 Jan 2027 to 03 Jan 2027",bar:'Week 27: <span>49 games - NOT YET PLAYED</span> - Mimi Banker: Arsenal + Liverpool + Man City Win',games:[
 {no:1,match:"Brighton vs Man Utd",code:"TBC",pick:"1",result:"-",status:"UPCOMING"},
 {no:2,match:"Arsenal vs Ipswich Town",code:"TBC",pick:"1",result:"-",status:"UPCOMING"},
 {no:3,match:"Brentford vs Crystal Palace",code:"TBC",pick:"1",result:"-",status:"UPCOMING"},
@@ -156,9 +145,7 @@ games:[
 {no:48,match:"Lorient vs Auxerre",code:"TBC",pick:"1",result:"-",status:"UPCOMING"},
 {no:49,match:"Troyes vs Rennes",code:"TBC",pick:"2",result:"-",status:"UPCOMING"}
 ]},
-week26:{
-label:"Week 26 - Previous", date:"26 Dec 2026 to 27 Dec 2026", bar:'Week 26 Results: <span>49 of 49 don finish</span> - Palace vs Arsenal FT 1-1 (Havertz 71\', Disasi 80\')',
-games:[
+week26:{label:"Week 26 - Previous",date:"26 Dec 2026 to 27 Dec 2026",bar:'Week 26 Results: <span>49 of 49 don finish</span> - Palace vs Arsenal FT 1-1 (Havertz 71\', Disasi 80\')',games:[
 {no:1,match:"Aston Villa vs Leeds United",code:"TBC",pick:"1",result:"2-0",status:"WON"},
 {no:2,match:"Everton vs Sunderland",code:"TBC",pick:"1",result:"0-2",status:"LOST"},
 {no:3,match:"Fulham vs Brighton",code:"TBC",pick:"2",result:"0-4",status:"WON"},
@@ -211,34 +198,9 @@ games:[
 ]}
 };
 var currentWeek='week27';
-function setTab(t){
-document.getElementById('tab-weekly').className=t=='weekly'?'active':'';
-document.getElementById('tab-monthly').className=t=='monthly'?'active':'';
-document.getElementById('tab-quarterly').className=t=='quarterly'?'active':'';
-if(t=='weekly'){document.getElementById('poolTable').style.display='table';document.getElementById('monthlyBox').style.display='none';}
-else{
-document.getElementById('poolTable').style.display='none';
-var mb=document.getElementById('monthlyBox');mb.style.display='block';
-var title=t=='monthly'?'December 2026 / January 2027 — All Weeks':'Q4 2026 + Q1 2027 — All Weeks';
-mb.innerHTML='<div style="background:#fff;color:#111;border-radius:12px;padding:18px"><h2 style="font-size:22px">'+title+'</h2><p style="font-size:17px;line-height:1.7;margin:10px 0">Week 27 - Current (02-03 Jan) — 49 games<br>Week 26 - Previous (26-27 Dec) — 49 games, Palace 1-1 Arsenal</p><button onclick="setTab(\'weekly\');changeWeek(\'week27\')" style="background:#2563eb;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-right:8px">View Week 27 -></button><button onclick="setTab(\'weekly\');changeWeek(\'week26\')" style="background:#02063a;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer">View Week 26 -></button></div>';
-}
-}
+function setTab(t){document.getElementById('tab-weekly').className=t=='weekly'?'active':'';document.getElementById('tab-monthly').className=t=='monthly'?'active':'';document.getElementById('tab-quarterly').className=t=='quarterly'?'active':'';if(t=='weekly'){document.getElementById('poolTable').style.display='table';document.getElementById('monthlyBox').style.display='none';}else{document.getElementById('poolTable').style.display='none';var mb=document.getElementById('monthlyBox');mb.style.display='block';mb.innerHTML='<div style="background:#fff;color:#111;border-radius:12px;padding:18px"><h2 style="font-size:22px">Bet9ja — All Weeks</h2><p style="font-size:17px;line-height:1.7;margin:10px 0">Week 27 - Current (02-03 Jan) — 49 games<br>Week 26 - Previous (26-27 Dec) — 49 games</p><button onclick="setTab(\'weekly\');changeWeek(\'week27\')" style="background:#22c55e;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-right:8px">View Week 27 -></button><button onclick="setTab(\'weekly\');changeWeek(\'week26\')" style="background:#02063a;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer">View Week 26 -></button></div>';}}
 function changeWeek(v){currentWeek=v;render();}
-function render(){
-var w=WEEKS[currentWeek];
-document.getElementById('weekLabel').textContent=w.label;
-document.getElementById('weekDate').textContent=w.date;
-document.getElementById('weekSelect').value=currentWeek;
-document.getElementById('pool-week').textContent=w.label+' - '+w.date+' | Arena Sports x Mimi';
-document.getElementById('resultBar').innerHTML=w.bar;
-var html="";
-w.games.forEach(function(g){
-var cls=g.status==="WON"?"won":g.status==="LOST"?"lost":g.status==="UPCOMING"?"live":"won";
-var txt=g.status==="WON"?"✅ WON":g.status==="LOST"?"❌ LOST":g.status==="UPCOMING"?"⏳ UPCOMING":"✅ FT";
-html+="<tr><td>"+g.no+"</td><td>"+g.match+"</td><td class='code'>"+g.code+"</td><td class='pick'>"+g.pick+"</td><td class='result'>"+g.result+"</td><td class='"+cls+"' style='text-align:center;font-weight:900'>"+txt+"</td></tr>";
-});
-document.getElementById('pool-body').innerHTML=html;
-}
+function render(){var w=WEEKS[currentWeek];document.getElementById('weekLabel').textContent=w.label;document.getElementById('weekDate').textContent=w.date;document.getElementById('weekSelect').value=currentWeek;document.getElementById('pool-week').textContent=w.label+' - '+w.date+' | Arena Sports x Mimi';document.getElementById('resultBar').innerHTML=w.bar;var html="";w.games.forEach(function(g){var cls=g.status==="WON"?"won":g.status==="LOST"?"lost":g.status==="UPCOMING"?"live":"won";var txt=g.status==="WON"?"✅ WON":g.status==="LOST"?"❌ LOST":g.status==="UPCOMING"?"⏳ UPCOMING":"✅ FT";html+="<tr><td>"+g.no+"</td><td>"+g.match+"</td><td class='code'>"+g.code+"</td><td class='pick'>"+g.pick+"</td><td class='result'>"+g.result+"</td><td class='"+cls+"' style='text-align:center;font-weight:900'>"+txt+"</td></tr>";});document.getElementById('pool-body').innerHTML=html;}
 render();
 </script>
 </body>
