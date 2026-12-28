@@ -60,6 +60,11 @@ body.bet9ja-mode .result-bar{background:#166534;border-color:#22c55e}
 body.bet9ja-mode th{background:#052e16}
 body.bet9ja-mode .ads{background:#052e16;border-color:#22c55e}
 body.bet9ja-mode .back-link{color:#22c55e}
+/* FLASHING BANKER BOX - NEW */
+@keyframes bankerFlash{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(250,204,21,0.9);background:#facc15}50%{transform:scale(1.02);box-shadow:0 0 22px 6px rgba(250,204,21,0.9);background:#fde047}}
+@keyframes redFlash{0%,100%{background:#ef4444;transform:scale(1)}50%{background:#dc2626;transform:scale(1.04)}}
+.banker-flash{animation:bankerFlash 1s infinite}
+.banker-red{animation:redFlash 0.8s infinite}
 </style>
 </head>
 <body>
@@ -104,12 +109,12 @@ body.bet9ja-mode .back-link{color:#22c55e}
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <p style="font-size:13px;color:#9fb0cc">Pool codes are for the bookmaker you choose above. Results na 90 mins only. Mimi Draws to watch: 05, 06, 10, 13, 14, 16, 20, 23, 26, 29, 32, 34, 40, 42. Check your slip before you play. Arena Sports no guarantee win.</p>
 
-<!-- BANKER BANNER - REPLACES LAST ADS FOR DOWN -->
+<!-- BANKER BANNER - FLASHING -->
 <a href="banker.html" style="text-decoration:none;display:block;margin:15px 0">
-<div style="background:linear-gradient(180deg,#fde047,#facc15);border-radius:14px;padding:12px 12px 10px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,0.35);border:2px solid #fff">
+<div class="banker-flash" style="background:#facc15;border-radius:14px;padding:12px 12px 10px;text-align:center;border:2px solid #fff">
 <div style="font-size:14px;font-weight:900;letter-spacing:1px;color:#111">✨ BANKER PREDICTIONS OF THE WEEK ✨</div>
 <div style="font-size:12px;color:#111;margin:4px 0 10px">Tap here to see this week banker analysis and predictions</div>
-<div style="background:#ef4444;color:#fff;font-weight:900;font-size:13px;padding:9px 8px;border-radius:20px">🔥 NEW BANKER — MONDAY 28 DEC DON DROP!</div>
+<div class="banker-red" style="background:#ef4444;color:#fff;font-weight:900;font-size:13px;padding:9px 8px;border-radius:20px">🔥 NEW BANKER — MONDAY 28 DEC DON DROP!</div>
 </div>
 </a>
 
