@@ -24,6 +24,11 @@ p{text-align:center}
 .tabs{background:#dbeafe;display:flex;gap:40px;padding:18px 20px 0;overflow-x:auto}
 .tabs button{background:none;border:none;font-size:20px;font-weight:700;color:#64748b;padding:0 4px 12px;cursor:pointer;white-space:nowrap}
 .tabs button.active{color:#111;border-bottom:4px solid #111}
+.book-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.book-btns button{border:0;padding:18px 10px;border-radius:12px;font-weight:900;font-size:19px;cursor:pointer}
+.book-btns button.betking{background:#facc15;color:#111}
+.book-btns button.bet9ja{background:#22c55e;color:#fff}
+.book-btns button.off{opacity:0.45}
 .week-box{background:#02063a;color:#fff;border-radius:16px;padding:22px 20px;margin:20px 0;position:relative;cursor:pointer}
 .week-box label{font-size:22px;font-weight:700;display:block}
 .week-box small{font-size:20px;display:block;margin-top:8px}
@@ -46,13 +51,6 @@ th{background:#0a1128;color:#fff}
 @media(max-width:550px){th,td{padding:8px 5px;font-size:12px}}
 th,td{font-size:16px!important}
 .result-bar{font-size:17px!important}
-/* BETKING / BET9JA BUTTONS - NEW */
-.book-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.book-btns button{border:0;padding:18px 10px;border-radius:12px;font-weight:900;font-size:19px;cursor:pointer}
-.book-btns button.betking{background:#facc15;color:#111}
-.book-btns button.bet9ja{background:#22c55e;color:#fff}
-.book-btns button.off{opacity:0.45}
-.bet9ja-badge{display:inline-block;background:#22c55e;color:#fff;padding:5px 12px;border-radius:20px;font-size:13px;font-weight:900}
 </style>
 </head>
 <body>
@@ -70,15 +68,12 @@ th,td{font-size:16px!important}
 <button id="tab-quarterly" onclick="setTab('quarterly')">Quarterly</button>
 </div>
 <div class="main">
-<h1>Pool Codes <span class="bet9ja-badge" id="bookBadge">BET9JA</span></h1>
-<p id="pool-week" style="color:#dbeafe">Bet9ja — Week 27 - Sat 2 Jan / Sun 3 Jan 2027 | Arena Sports x Mimi</p>
-
-<!-- BETKING / BET9JA BUTTONS INSIDE SAME PAGE -->
+<h1>Pool Codes</h1>
+<p id="pool-week" style="color:#dbeafe">BetKing — Week 27 - Sat 2 Jan / Sun 3 Jan 2027 | Arena Sports x Mimi Predictions</p>
 <div class="book-btns">
-<button id="btn-betking" class="betking off" onclick="setBook('betking')">⭐ BETKING</button>
-<button id="btn-bet9ja" class="bet9ja" onclick="setBook('bet9ja')">🟢 BET9JA</button>
+<button id="btn-betking" class="betking" onclick="setBook('betking')">⭐ BETKING</button>
+<button id="btn-bet9ja" class="bet9ja off" onclick="setBook('bet9ja')">🟢 BET9JA</button>
 </div>
-
 <div class="week-box">
 <label id="weekLabel">Week 27 - Current</label>
 <small id="weekDate">02 Jan 2027 to 03 Jan 2027</small>
@@ -89,67 +84,29 @@ th,td{font-size:16px!important}
 </select>
 </div>
 <div class="result-bar" id="resultBar">Week 27: <span>49 games - NOT YET PLAYED</span> - Mimi Banker: Arsenal + Liverpool + Man City Win</div>
-<div class="note" id="noteBox">⚠️ 1 = Home Win, X = Draw, 2 = Away Win. Bet9ja Code = TBC — Check Bet9ja app > Pools > Week 27. 18+ Play responsibly.</div>
+<div class="note" id="noteBox">⚠️ 1 = Home Win, X = Draw, 2 = Away Win. BetKing Code = TBC — BetKing never release Week 27 codes yet. Check BetKing app Monday 29 Dec. 18+ Play responsibly.</div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <a class="top-link" href="index.html">← Back to Arena Sports</a>
 <div id="monthlyBox" style="display:none"></div>
 <table id="poolTable">
-<thead><tr><th>No</th><th>Match</th><th id="codeHead">Bet9ja Code</th><th>Mimi Pick</th><th>Result</th><th>Status</th></tr></thead>
+<thead><tr><th>No</th><th>Match</th><th id="codeHead">BetKing Code</th><th>Ada Pick</th><th>Result</th><th>Status</th></tr></thead>
 <tbody id="pool-body"></tbody>
 </table>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
-<p style="font-size:13px;color:#9fb0cc">Pool codes are for the bookmaker you choose above. Results na 90 mins only. Check your slip before you play. Arena Sports no guarantee win.</p>
+<p style="font-size:13px;color:#9fb0cc">Pool codes are for the bookmaker you choose above. Results na 90 mins only. Mimi Draws to watch: 05, 06, 10, 13, 14, 16, 20, 23, 26, 29, 32, 34, 40, 42. Check your slip before you play. Arena Sports no guarantee win.</p>
 <div class="ads"><b>ADVERTISEMENT</b><br>Google AdSense Ad Here</div>
 <p><a class="back-link" href="index.html">← Back to Arena Sports</a></p>
 </div>
 <script>
 function updateCountdown(){var target=new Date("Jan 1, 2027 00:00:00").getTime();var now=new Date().getTime();var diff=target-now;if(diff<0){document.getElementById("countdown").innerHTML="🎉 HAPPY NEW YEAR 2027!";return;}var d=Math.floor(diff/(1000*60*60*24));var h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));var m=Math.floor((diff%(1000*60*60))/(1000*60));var s=Math.floor((diff%(1000*60))/1000);document.getElementById("countdown").innerHTML=d+"d : "+h+"h "+m+"m : "+s+"s";}
 updateCountdown();setInterval(updateCountdown,1000);
-var FIXTURES27=[
-["Brighton vs Man Utd","1"],["Arsenal vs Ipswich Town","1"],["Brentford vs Crystal Palace","1"],["Liverpool vs Coventry City","1"],["Nottm Forest vs Fulham","X"],["Sunderland vs Hull City","X"],["Bournemouth vs Aston Villa","2"],["Chelsea vs Newcastle","1"],["Man City vs Tottenham","1"],["Cambridge Utd vs Mansfield","X"],["Plymouth vs Luton","2"],["Stockport vs Burton Albion","1"],["Gillingham vs Exeter","X"],["Northampton vs Bristol Rovers","X"],["Dundee FC vs Dundee Utd","2"],["Falkirk vs Hibernian","X"],["Hearts vs Kilmarnock","1"],["Motherwell vs St Johnstone","1"],["Greenock Morton vs Livingston","2"],["Inverness vs Dunfermline","X"],["Queen's Park vs Ayr Utd","2"],["Raith vs Arbroath","1"],["Stenhousemuir vs Partick","X"],["Kelty Hearts vs Cove Rangers","1"],["East Fife vs Hamilton","2"],["Montrose vs Cove Rangers","X"],["Peterhead vs Ross County","2"],["Queen of South vs Alloa","1"],["Annan vs Spartans FC","X"],["Clyde vs Stranraer","1"],["Edinburgh City vs Elgin City","1"],["Forfar vs Kelty Hearts","X"],["Stirling Albion vs Dumbarton","1"],["Forest Green vs Barrow","X"],["Sutton Utd vs Harrogate","1"],["Woking vs Scunthorpe","2"],["Worthing vs Kidderminster","1"],["Rayo Vallecano vs Atletico Madrid","2"],["Real Sociedad vs Osasuna","1"],["Levante vs Valencia","X"],["Espanyol vs Barcelona","2"],["Torino vs Venezia","X"],["Fiorentina vs Lazio","2"],["Roma vs Frosinone","1"],["Monza vs AC Milan","2"],["Brest vs Marseille","2"],["Monaco vs Nice","1"],["Lorient vs Auxerre","1"],["Troyes vs Rennes","2"]
-];
-var FIXTURES26=[
-["Aston Villa vs Leeds United","1","2-0","WON","189686"],["Everton vs Sunderland","1","0-2","LOST","189688"],["Fulham vs Brighton","2","0-4","WON","189689"],["Ipswich Town vs Brentford","X","0-0","WON","255414"],["Tottenham vs Bournemouth","1","1-0","WON","189692"],["Hull City vs Liverpool","2","1-1","LOST","189693"],["Newcastle vs Man City","2","1-2","WON","189694"],["Man United vs Nottm Forest","1","2-0","WON","189695"],["Coventry vs Chelsea","2","1-3","WON","189696"],["Crystal Palace vs Arsenal","2","1-1","LOST","189697"],["Bolton vs Burnley","1","2-1","FT","298454"],["Sheff Utd vs Middlesbrough","1","1-0","FT","298452"],["Blackburn vs Birmingham","2","0-2","FT","298463"],["Cardiff vs Millwall","2","0-1","FT","298456"],["Charlton vs Southampton","1","2-1","FT","298457"],["Lincoln vs West Brom","X","0-0","FT","298458"],["Portsmouth vs Watford","X","4-4","FT","298459"],["Preston vs Derby","X","1-1","FT","298460"],["QPR vs Bristol City","X","1-1","FT","298461"],["Stoke vs Wrexham","2","1-2","FT","298462"],["West Ham vs Norwich","X","1-1","FT","298464"],["Wolves vs Swansea","X","2-2","FT","298465"],["Bradford City vs Stockport","2","0-2","FT","298466"],["Burton Albion vs Sheff Wednesday","X","1-1","FT","298467"],["Doncaster vs Wigan Athletic","1","2-0","FT","298468"],["Huddersfield vs Blackpool","X","1-1","FT","298487"],["Leicester vs AFC Wimbledon","1","4-1","FT","298491"],["Luton vs Bromley","1","5-0","FT","298490"],["Mansfield vs Barnsley","2","1-3","FT","298492"],["Milton Keynes vs Leyton Orient","1","3-1","FT","298488"],["Notts County vs Cambridge Utd","1","2-1","FT","298489"],["Oxford Utd vs Plymouth","1","2-0","FT","298483"],["Peterborough vs Wycombe","2","0-1","FT","298493"],["Stevenage vs Reading","1","1-0","FT","298494"],["Barnet vs Colchester","1","2-0","FT","298495"],["Bristol Rovers vs Walsall","2","1-2","FT","298496"],["Cheltenham vs Port Vale","X","1-1","FT","298497"],["Chesterfield vs Northampton","1","2-1","FT","298498"],["Crawley vs Gillingham","X","1-1","FT","298499"],["Exeter vs Newport County","2","0-2","FT","298500"],["Fleetwood vs Crewe","X","1-1","FT","298501"],["Oldham vs York City","1","5-1","FT","298502"],["Rotherham vs Harrogate","1","2-0","FT","298503"],["Salford City vs Grimsby","X","2-2","FT","298504"],["Shrewsbury vs Swindon","2","0-1","FT","298505"],["Tranmere vs Accrington","1","3-0","FT","298506"],["Celtic vs Motherwell","X","1-1","FT","298507"],["Kilmarnock vs Rangers","2","1-4","FT","298508"],["Hearts vs Hibernian","1","1-0","FT","298509"]
-];
-var currentBook='bet9ja';
-var currentWeek='week27';
-function setBook(b){
-currentBook=b;
-document.getElementById('btn-betking').className='betking'+(b=='betking'?'':' off');
-document.getElementById('btn-bet9ja').className='bet9ja'+(b=='bet9ja'?'':' off');
-document.getElementById('bookBadge').textContent=b=='betking'?'BETKING':'BET9JA';
-document.getElementById('codeHead').textContent=b=='betking'?'BetKing Code':'Bet9ja Code';
-document.getElementById('noteBox').innerHTML=b=='betking'?'⚠️ 1 = Home Win, X = Draw, 2 = Away Win. Week 27 BetKing Code = TBC — Check BetKing app Monday. 18+ Play responsibly.':'⚠️ 1 = Home Win, X = Draw, 2 = Away Win. Bet9ja Code = TBC — Check Bet9ja app > Pools > Week 27. Bet9ja codes different from BetKing. 18+ Play responsibly.';
-render();
-}
-function setTab(t){
-document.getElementById('tab-weekly').className=t=='weekly'?'active':'';
-document.getElementById('tab-monthly').className=t=='monthly'?'active':'';
-document.getElementById('tab-quarterly').className=t=='quarterly'?'active':'';
-if(t=='weekly'){document.getElementById('poolTable').style.display='table';document.getElementById('monthlyBox').style.display='none';}
-else{document.getElementById('poolTable').style.display='none';var mb=document.getElementById('monthlyBox');mb.style.display='block';mb.innerHTML='<div style="background:#fff;color:#111;border-radius:12px;padding:18px"><h2 style="font-size:22px">All Weeks — '+(currentBook=='betking'?'BetKing':'Bet9ja')+'</h2><p style="font-size:17px;line-height:1.7;margin:10px 0">Week 27 - Current (02-03 Jan) — 49 games<br>Week 26 - Previous (26-27 Dec) — 49 games, Palace 1-1 Arsenal</p><button onclick="setTab(\'weekly\');changeWeek(\'week27\')" style="background:#2563eb;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-right:8px">View Week 27 -></button><button onclick="setTab(\'weekly\');changeWeek(\'week26\')" style="background:#02063a;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer">View Week 26 -></button></div>';}
-}
+var FIX27=[["Brighton vs Man Utd","1"],["Arsenal vs Ipswich Town","1"],["Brentford vs Crystal Palace","1"],["Liverpool vs Coventry City","1"],["Nottm Forest vs Fulham","X"],["Sunderland vs Hull City","X"],["Bournemouth vs Aston Villa","2"],["Chelsea vs Newcastle","1"],["Man City vs Tottenham","1"],["Cambridge Utd vs Mansfield","X"],["Plymouth vs Luton","2"],["Stockport vs Burton Albion","1"],["Gillingham vs Exeter","X"],["Northampton vs Bristol Rovers","X"],["Dundee FC vs Dundee Utd","2"],["Falkirk vs Hibernian","X"],["Hearts vs Kilmarnock","1"],["Motherwell vs St Johnstone","1"],["Greenock Morton vs Livingston","2"],["Inverness vs Dunfermline","X"],["Queen's Park vs Ayr Utd","2"],["Raith vs Arbroath","1"],["Stenhousemuir vs Partick","X"],["Kelty Hearts vs Cove Rangers","1"],["East Fife vs Hamilton","2"],["Montrose vs Cove Rangers","X"],["Peterhead vs Ross County","2"],["Queen of South vs Alloa","1"],["Annan vs Spartans FC","X"],["Clyde vs Stranraer","1"],["Edinburgh City vs Elgin City","1"],["Forfar vs Kelty Hearts","X"],["Stirling Albion vs Dumbarton","1"],["Forest Green vs Barrow","X"],["Sutton Utd vs Harrogate","1"],["Woking vs Scunthorpe","2"],["Worthing vs Kidderminster","1"],["Rayo Vallecano vs Atletico Madrid","2"],["Real Sociedad vs Osasuna","1"],["Levante vs Valencia","X"],["Espanyol vs Barcelona","2"],["Torino vs Venezia","X"],["Fiorentina vs Lazio","2"],["Roma vs Frosinone","1"],["Monza vs AC Milan","2"],["Brest vs Marseille","2"],["Monaco vs Nice","1"],["Lorient vs Auxerre","1"],["Troyes vs Rennes","2"]];
+var FIX26=[["Aston Villa vs Leeds United","1","2-0","WON","189686"],["Everton vs Sunderland","1","0-2","LOST","189688"],["Fulham vs Brighton","2","0-4","WON","189689"],["Ipswich Town vs Brentford","X","0-0","WON","255414"],["Tottenham vs Bournemouth","1","1-0","WON","189692"],["Hull City vs Liverpool","2","1-1","LOST","189693"],["Newcastle vs Man City","2","1-2","WON","189694"],["Man United vs Nottm Forest","1","2-0","WON","189695"],["Coventry vs Chelsea","2","1-3","WON","189696"],["Crystal Palace vs Arsenal","2","1-1","LOST","189697"],["Bolton vs Burnley","1","2-1","FT","298454"],["Sheff Utd vs Middlesbrough","1","1-0","FT","298452"],["Blackburn vs Birmingham","2","0-2","FT","298463"],["Cardiff vs Millwall","2","0-1","FT","298456"],["Charlton vs Southampton","1","2-1","FT","298457"],["Lincoln vs West Brom","X","0-0","FT","298458"],["Portsmouth vs Watford","X","4-4","FT","298459"],["Preston vs Derby","X","1-1","FT","298460"],["QPR vs Bristol City","X","1-1","FT","298461"],["Stoke vs Wrexham","2","1-2","FT","298462"],["West Ham vs Norwich","X","1-1","FT","298464"],["Wolves vs Swansea","X","2-2","FT","298465"],["Bradford City vs Stockport","2","0-2","FT","298466"],["Burton Albion vs Sheff Wednesday","X","1-1","FT","298467"],["Doncaster vs Wigan Athletic","1","2-0","FT","298468"],["Huddersfield vs Blackpool","X","1-1","FT","298487"],["Leicester vs AFC Wimbledon","1","4-1","FT","298491"],["Luton vs Bromley","1","5-0","FT","298490"],["Mansfield vs Barnsley","2","1-3","FT","298492"],["Milton Keynes vs Leyton Orient","1","3-1","FT","298488"],["Notts County vs Cambridge Utd","1","2-1","FT","298489"],["Oxford Utd vs Plymouth","1","2-0","FT","298483"],["Peterborough vs Wycombe","2","0-1","FT","298493"],["Stevenage vs Reading","1","1-0","FT","298494"],["Barnet vs Colchester","1","2-0","FT","298495"],["Bristol Rovers vs Walsall","2","1-2","FT","298496"],["Cheltenham vs Port Vale","X","1-1","FT","298497"],["Chesterfield vs Northampton","1","2-1","FT","298498"],["Crawley vs Gillingham","X","1-1","FT","298499"],["Exeter vs Newport County","2","0-2","FT","298500"],["Fleetwood vs Crewe","X","1-1","FT","298501"],["Oldham vs York City","1","5-1","FT","298502"],["Rotherham vs Harrogate","1","2-0","FT","298503"],["Salford City vs Grimsby","X","2-2","FT","298504"],["Shrewsbury vs Swindon","2","0-1","FT","298505"],["Tranmere vs Accrington","1","3-0","FT","298506"],["Celtic vs Motherwell","X","1-1","FT","298507"],["Kilmarnock vs Rangers","2","1-4","FT","298508"],["Hearts vs Hibernian","1","1-0","FT","298509"]];
+var currentBook='betking'; var currentWeek='week27';
+function setBook(b){currentBook=b;document.getElementById('btn-betking').className='betking'+(b=='betking'?'':' off');document.getElementById('btn-bet9ja').className='bet9ja'+(b=='bet9ja'?'':' off');document.getElementById('codeHead').textContent=b=='betking'?'BetKing Code':'Bet9ja Code';document.getElementById('noteBox').innerHTML=b=='betking'?'⚠️ 1 = Home Win, X = Draw, 2 = Away Win. BetKing Code = TBC — BetKing never release Week 27 codes yet. Check BetKing app Monday 29 Dec. 18+ Play responsibly.':'⚠️ 1 = Home Win, X = Draw, 2 = Away Win. Bet9ja Code = TBC — Check Bet9ja app > Pools > Week 27. Bet9ja codes different from BetKing. 18+ Play responsibly.';render();}
+function setTab(t){document.getElementById('tab-weekly').className=t=='weekly'?'active':'';document.getElementById('tab-monthly').className=t=='monthly'?'active':'';document.getElementById('tab-quarterly').className=t=='quarterly'?'active':'';if(t=='weekly'){document.getElementById('poolTable').style.display='table';document.getElementById('monthlyBox').style.display='none';}else{document.getElementById('poolTable').style.display='none';var mb=document.getElementById('monthlyBox');mb.style.display='block';mb.innerHTML='<div style="background:#fff;color:#111;border-radius:12px;padding:18px"><h2 style="font-size:22px">All Weeks — '+(currentBook=='betking'?'BetKing':'Bet9ja')+'</h2><p style="font-size:17px;line-height:1.7;margin:10px 0">Week 27 - Current (02-03 Jan) — 49 games<br>Week 26 - Previous (26-27 Dec) — 49 games, Palace 1-1 Arsenal</p><button onclick="setTab(\'weekly\');changeWeek(\'week27\')" style="background:#2563eb;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-right:8px">View Week 27 -></button><button onclick="setTab(\'weekly\');changeWeek(\'week26\')" style="background:#02063a;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer">View Week 26 -></button></div>';}}
 function changeWeek(v){currentWeek=v;render();}
-function render(){
-var is27=currentWeek=='week27';
-document.getElementById('weekLabel').textContent=is27?'Week 27 - Current':'Week 26 - Previous';
-document.getElementById('weekDate').textContent=is27?'02 Jan 2027 to 03 Jan 2027':'26 Dec 2026 to 27 Dec 2026';
-document.getElementById('weekSelect').value=currentWeek;
-document.getElementById('pool-week').textContent=(currentBook=='betking'?'BetKing':'Bet9ja')+' — '+(is27?'Week 27 - Sat 2 Jan / Sun 3 Jan 2027':'Week 26 - Sat 26 Dec / Sun 27 Dec 2026')+' | Arena Sports x Mimi';
-document.getElementById('resultBar').innerHTML=is27?'Week 27: <span>49 games - NOT YET PLAYED</span> - Mimi Banker: Arsenal + Liverpool + Man City Win':'Week 26 Results: <span>49 of 49 don finish</span> - Palace vs Arsenal FT 1-1 (Havertz 71\', Disasi 80\')';
-var html="";
-if(is27){
-FIXTURES27.forEach(function(f,i){html+="<tr><td>"+(i+1)+"</td><td>"+f[0]+"</td><td class='code'>TBC</td><td class='pick'>"+f[1]+"</td><td class='result'>-</td><td class='live' style='text-align:center;font-weight:900'>⏳ UPCOMING</td></tr>";});
-}else{
-FIXTURES26.forEach(function(f,i){
-var code=currentBook=='betking'?f[4]:'TBC';
-var cls=f[3]=="WON"?"won":f[3]=="LOST"?"lost":"won";
-var txt=f[3]=="WON"?"✅ WON":f[3]=="LOST"?"❌ LOST":"✅ FT";
-html+="<tr><td>"+(i+1)+"</td><td>"+f[0]+"</td><td class='code'>"+code+"</td><td class='pick'>"+f[1]+"</td><td class='result'>"+f[2]+"</td><td class='"+cls+"' style='text-align:center;font-weight:900'>"+txt+"</td></tr>";
-});
-}
-document.getElementById('pool-body').innerHTML=html;
-}
+function render(){var is27=currentWeek=='week27';document.getElementById('weekLabel').textContent=is27?'Week 27 - Current':'Week 26 - Previous';document.getElementById('weekDate').textContent=is27?'02 Jan 2027 to 03 Jan 2027':'26 Dec 2026 to 27 Dec 2026';document.getElementById('weekSelect').value=currentWeek;document.getElementById('pool-week').textContent=(currentBook=='betking'?'BetKing':'Bet9ja')+' — '+(is27?'Week 27 - Sat 2 Jan / Sun 3 Jan 2027':'Week 26 - Sat 26 Dec / Sun 27 Dec 2026')+' | Arena Sports x Mimi Predictions';document.getElementById('resultBar').innerHTML=is27?'Week 27: <span>49 games - NOT YET PLAYED</span> - Mimi Banker: Arsenal + Liverpool + Man City Win':'Week 26 Results: <span>49 of 49 don finish</span> - Palace vs Arsenal FT 1-1 (Havertz 71\', Disasi 80\')';var html="";if(is27){FIX27.forEach(function(f,i){html+="<tr><td>"+(i+1)+"</td><td>"+f[0]+"</td><td class='code'>TBC</td><td class='pick'>"+f[1]+"</td><td class='result'>-</td><td class='live' style='text-align:center;font-weight:900'>⏳ UPCOMING</td></tr>";});}else{FIX26.forEach(function(f,i){var code=currentBook=='betking'?f[4]:'TBC';var cls=f[3]=="WON"?"won":f[3]=="LOST"?"lost":"won";var txt=f[3]=="WON"?"✅ WON":f[3]=="LOST"?"❌ LOST":"✅ FT";html+="<tr><td>"+(i+1)+"</td><td>"+f[0]+"</td><td class='code'>"+code+"</td><td class='pick'>"+f[1]+"</td><td class='result'>"+f[2]+"</td><td class='"+cls+"' style='text-align:center;font-weight:900'>"+txt+"</td></tr>";});}document.getElementById('pool-body').innerHTML=html;}
 render();
 </script>
 </body>
