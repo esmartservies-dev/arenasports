@@ -104,7 +104,7 @@ h2{font-size:22px!important}
 <a class="banker-btn" href="banker.html">⭐ BANKER PREDICTIONS OF THE WEEK ⭐<span>Tap here see this week banker analysis and predictions</span><span class="banker-new">🔥 NEW BANKER — MONDAY 28 DEC DON DROP!</span></a>
 <div class="breaking"><div class="breaking-label">🚨 BREAKING</div><div class="breaking-track"><span>🏆 REAL MADRID TOP UCL WITH 18 POINTS •</span><span>🧤 MARESCCA MAY DROP DONNARUMMA AFTER 6TH ERROR •</span><span>🟠 JUVENTUS TOP EUROPA LEAGUE •</span><span>🟢 MONACO TOP CONFERENCE, BRIGHTON IN LAST 16 •</span><span>⚽ ARSENAL MUST WIN LAST 2 UCL GAMES •</span><span>⚽ FT: ASTON VILLA 2-0 LEEDS •</span><span>🔥 FT: FULHAM 0-4 BRIGHTON •</span><span>😱 FT: EVERTON 0-2 SUNDERLAND •</span></div></div>
 <div class="ads"><b>ADVERTISEMENT</b><br>Advertisement Space</div>
-<div class="container"><div class="npfl"><h3>🇳🇬 NPFL — NIGERIAN LEAGUE</h3><p><b>Rivers United 1-0 Enyimba</b> • <b>Remo Stars 2-1 Shooting Stars</b> • <b>Kano Pillars vs El-Kanemi — Tomorrow 4pm WAT</b><br>Our NPFL coverage focuses on original reports, team news and analysis for Nigerian fans. We follow Rivers United, Enyimba, Remo Stars and all NPFL clubs every week.<br><a href="news.html" style="color:#facc15;font-weight:900">See All NPFL News →</a></p></div></div>
+<div class="container"><div class="npfl" id="npflBox"><h3>🇳🇬 NPFL — NIGERIAN LEAGUE</h3><p>Loading latest NPFL news from news.html...</p></div></div>
 <div class="container"><h2>European Football Today — Champions League, Europa, Conference League</h2><div class="grid" id="euroGrid">
 <a class="card" href="news.html"><div class="card-img"><img src="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Real Madrid Top UCL"><span class="score-badge">UCL • 18 PTS</span></div><div class="card-body"><span class="cat">CHAMPIONS LEAGUE | 28 DEC</span><h3>Real Madrid Top Champions League With Perfect Record — 18 Points, Mbappe Leads</h3><p>Real Madrid have six wins from six games. Mbappe has scored 8 goals and set a new record. Barcelona are second. Next games are 19-20 January.</p><div class="meta"><span>By Arena Sports NG</span><time datetime="2026-12-28">28 Dec 2026</time></div><span class="read">Read Full Story - 500+ Words -></span></div></a>
 <a class="card" href="news.html"><div class="card-img"><img src="https://images.pexels.com/photos/274506/pexels-photo-274506.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Arsenal Must Win"><span class="score-badge">UCL • MUST WIN</span></div><div class="card-body"><span class="cat">CHAMPIONS LEAGUE | 28 DEC</span><h3>Arsenal Must Win Final Two Champions League Games To Reach Top 8</h3><p>Arsenal have 11 points from 6 games. They must beat Real Betis and Sabah. A slip means play-offs in February. Saka return could help.</p><div class="meta"><span>By Arena Sports NG</span><time datetime="2026-12-28">28 Dec 2026</time></div><span class="read">Read Full Story - 500+ Words -></span></div></a>
@@ -140,6 +140,25 @@ h2{font-size:22px!important}
 function doSearch(e){e.preventDefault();var q=document.getElementById('q').value.toLowerCase();var cards=document.querySelectorAll('#newsGrid .card');cards.forEach(function(c){c.style.display=c.textContent.toLowerCase().includes(q)?'block':'none';});window.scrollTo({top:document.getElementById('newsGrid').offsetTop-80,behavior:'smooth'});}
 function updateCountdown(){var target=new Date("Jan 1, 2027 00:00:00").getTime();var now=new Date().getTime();var diff=target-now;if(diff<0){document.getElementById("countdown").innerHTML="🎉 HAPPY NEW YEAR 2027!";return;}var d=Math.floor(diff/(1000*60*60*24));var h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));var m=Math.floor((diff%(1000*60*60))/(1000*60));var s=Math.floor((diff%(1000*60))/1000);document.getElementById("countdown").innerHTML=d+"d : "+h+"h<br>"+m+"m : "+s+"s";}
 updateCountdown();setInterval(updateCountdown,1000);
+</script>
+<script>
+fetch('news.html').then(r=>r.text()).then(html=>{
+  var doc=new DOMParser().parseFromString(html,'text/html');
+  var all=Array.from(doc.querySelectorAll('.card, article'));
+  var keys=['npfl','rivers united','enyimba','remo stars','kano pillars','shooting stars','el-kanemi','plateau united','rangers','akure','warri wolves'];
+  var npfl=all.filter(c=>{var t=c.textContent.toLowerCase();return keys.some(k=>t.includes(k));}).slice(0,4);
+  var box=document.getElementById('npflBox');
+  if(npfl.length==0){box.innerHTML='<h3>🇳🇬 NPFL — NIGERIAN LEAGUE</h3><p><b>Rivers United 1-0 Enyimba</b> • <b>Remo Stars 2-1 Shooting Stars</b><br>Post NPFL news for news.html, e go show here automatically.<br><a href="news.html" style="color:#facc15;font-weight:900">See All NPFL News →</a></p>';return;}
+  var out='<h3>🇳🇬 NPFL — NIGERIAN LEAGUE</h3>';
+  npfl.forEach(function(n){
+    var a=n.tagName=='A'?n:n.querySelector('a'); var link=a?a.getAttribute('href'):'news.html';
+    var title=n.querySelector('h3')?n.querySelector('h3').textContent.trim():'NPFL News';
+    var desc=n.querySelector('p')?n.querySelector('p').textContent.trim():'';
+    out+='<p style="margin:10px 0">⚽ <a href="'+link+'" style="color:#fff;font-weight:900;text-decoration:none">'+title+'</a>'+(desc?'<br><span style="font-size:13px;color:#dcfce7">'+desc+'</span>':'')+'</p>';
+  });
+  out+='<p><a href="news.html" style="color:#facc15;font-weight:900">See All NPFL News →</a></p>';
+  box.innerHTML=out;
+}).catch(function(){document.getElementById('npflBox').innerHTML='<h3>🇳🇬 NPFL — NIGERIAN LEAGUE</h3><p><a href="news.html" style="color:#facc15;font-weight:900">See All NPFL News →</a></p>';});
 </script>
 <script data-goatcounter="https://arenasports.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
