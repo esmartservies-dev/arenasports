@@ -11,35 +11,44 @@ header{background:#0a1128;padding:14px 20px;display:flex;justify-content:space-b
 .logo{font-size:22px;font-weight:900;color:#facc15}.logo span{color:#fff}
 nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}
 nav a.active{color:#facc15}
+.breaking{background:#000;overflow:hidden;white-space:nowrap;padding:12px 0;border-top:2px solid #ef4444;border-bottom:2px solid #ef4444}
+.breaking-label{background:#ef4444;color:#fff;font-weight:900;padding:12px 14px;position:absolute;left:0;top:0;bottom:0;z-index:2;font-size:13px}
+.breaking-track{display:inline-block;white-space:nowrap;animation:scroll 60s linear infinite;padding-left:140px}
+.breaking-track span{font-weight:900;font-size:14px;margin-right:50px}
+@keyframes scroll{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
 .hero{text-align:center;padding:25px 15px}.hero p{color:#9fb0cc}
 .container{max-width:1300px;margin:0 auto;padding:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:16px}
 .card{background:#fff;color:#111;border-radius:12px;overflow:hidden;cursor:pointer}
-.featured{grid-column:span 4}.featured img{height:280px!important}
+.featured{grid-column:span 4}.featured img{height:280px!important}.featured h3{font-size:26px!important}
 .card img{width:100%;height:160px;object-fit:cover;display:block}
 .card-body{padding:14px}.cat{color:#1db954;font-size:12px;font-weight:900}
-.card-body h3{font-size:17px;margin:6px 0}.card-body p{font-size:14px;color:#666}
+.card-body h3{font-size:17px;margin:6px 0;line-height:1.35}.card-body p{font-size:14px;color:#666;line-height:1.6}
 .article{display:none;max-width:800px;margin:0 auto;background:#fff;color:#111;border-radius:12px;overflow:hidden}
-.article img{width:100%;height:300px;object-fit:cover}
-.article-body{padding:20px}.article-body p{margin:12px 0;line-height:1.8}
-.backbtn{background:#2563eb;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer}
+.article img{width:100%;height:300px;object-fit:cover;display:block}
+.article-body{padding:20px}.article-body h2{font-size:26px;line-height:1.3}.article-body p{margin:12px 0;line-height:1.8;font-size:16px}
+.backbtn{background:#2563eb;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-bottom:12px}
 footer{text-align:center;color:#888;padding:30px;font-size:13px}
 @media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.featured{grid-column:span 2}}
-@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.featured{grid-column:span 1}}
+@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.featured{grid-column:span 1}.featured img{height:200px!important}}
 </style>
 </head>
 <body>
-<header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="news.html" class="active">News</a><a href="transfers.html">Transfers</a></nav></header>
+<header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="news.html" class="active">News</a><a href="other-sports.html">Other Sports</a><a href="pools.html">Pool Codes</a></nav></header>
+<div style="position:relative"><div class="breaking"><div class="breaking-label">BREAKING</div><div class="breaking-track"><span>EVERTON 0-0 MAN CITY - CITY DROP POINTS</span><span>KUDUS KNEE INJURY - DOUBT VS MAN CITY</span><span>PSG CLOSE TO 100M YILDIZ DEAL</span><span>AMAD TO AC MILAN FOR 50M</span><span>MAN UTD IN TALKS FOR MATETA</span><span>BELLINGHAM SIGNS NEW REAL MADRID DEAL</span></div></div></div>
 <div class="hero"><h1>All Football News</h1><p>Updated 30 Dec 2026 - By Arena Sports NG, Warri</p></div>
 <div class="container"><div id="grid" class="grid"></div><div id="article" class="article"></div></div>
-<footer>2026 Arena Sports NG - Warri, Delta State</footer>
+<footer>2026 Arena Sports NG - Warri, Delta State<br><a href="about.html" style="color:#facc15">About Us</a> | <a href="contact.html" style="color:#facc15">Contact Us</a></footer>
 <script>
 var FALLBACK="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=600";
-var IMG={a:"https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=800",b:"https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?auto=compress&cs=tinysrgb&w=800",c:"https://images.pexels.com/photos/274506/pexels-photo-274506.jpeg?auto=compress&cs=tinysrgb&w=800",e:"https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=800"};
+var IMG={a:"https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=800",b:"https://images.pexels.com/photos/114296/pexels-photo-114296.jpeg?auto=compress&cs=tinysrgb&w=800",c:"https://images.pexels.com/photos/274506/pexels-photo-274506.jpeg?auto=compress&cs=tinysrgb&w=800",d:"https://images.pexels.com/photos/399187/pexels-photo-399187.jpeg?auto=compress&cs=tinysrgb&w=800",e:"https://images.pexels.com/photos/1884574/pexels-photo-1884574.jpeg?auto=compress&cs=tinysrgb&w=800"};
 var NEWS=[
-{img:IMG.b,cat:"PREMIER LEAGUE",title:"Man City Held By Everton After Donnarumma Dropped",date:"30 Dec 2026",desc:"City draw 0-0 for Everton. Haaland shirt tear, no penalty.",body:"Manchester City were held to a frustrating 0-0 draw by Everton. Guardiola dropped Donnarumma and started Trafford. Haaland was kept quiet, had a penalty shout waved away, and his shirt was torn. Pickford made brilliant saves, including a late double save from Haaland and Doku. City drop two points in the title race."},
-{img:IMG.c,cat:"PREMIER LEAGUE",title:"Kudus Injury Confirmed - Tottenham Worried",date:"30 Dec 2026",desc:"Kudus get knee injury, e miss Brighton draw, doubt vs City.",body:"Tottenham have confirmed Mohammed Kudus suffered a knee injury in training. He missed the 1-1 draw with Brighton. Coach De Zerbi says it is a small problem, but scans will confirm. Kudus is a doubt for Sunday vs Man City. Spurs will not rush him back."},
-{img:IMG.e,cat:"TRANSFER NEWS",title:"PSG Close In On 100m Move For Yildiz",date:"30 Dec 2026",desc:"PSG fit offer more than 100m for Juventus winger Yildiz.",body:"PSG are closing in on Juventus winger Kenan Yildiz after injuries to Kvaratskhelia and Doue. Reports say PSG could offer more than 100 million euros. Juventus say he is not for sale, but a huge bid could change their mind. Decision could come today."}
+{img:IMG.b,cat:"PREMIER LEAGUE",title:"TOP STORY: Man City Held By Everton After Donnarumma Dropped",date:"30 Dec 2026",desc:"City draw 0-0 for Everton. Haaland shirt tear, no penalty, Pickford save everything.",body:"Manchester City were held to a frustrating 0-0 draw by Everton. Guardiola dropped Donnarumma and started Trafford. Haaland was kept quiet, had a penalty shout waved away, and his shirt was torn. Pickford made brilliant saves, including a late double save from Haaland and Doku. City drop two points in the title race and now trail Arsenal. Everton will take huge confidence from this result."},
+{img:IMG.c,cat:"PREMIER LEAGUE",title:"Kudus Injury Confirmed - Tottenham Worried Ahead Of Man City",date:"30 Dec 2026",desc:"Kudus get knee injury, e miss Brighton draw, doubt for Sunday vs City.",body:"Tottenham have confirmed Mohammed Kudus suffered a knee injury in training. He missed the 1-1 draw with Brighton. Coach De Zerbi says it is a small problem, but scans will confirm. Kudus is a doubt for Sunday vs Man City. Spurs will not rush him back. Brennan Johnson and Xavi Simons may need to step up."},
+{img:IMG.e,cat:"TRANSFER NEWS",title:"PSG Close In On 100m Move For Yildiz",date:"30 Dec 2026",desc:"PSG fit offer more than 100m for Juventus winger Yildiz.",body:"PSG are closing in on Juventus winger Kenan Yildiz after injuries to Kvaratskhelia and Doue. Reports say PSG could offer more than 100 million euros. Juventus say he is not for sale, but a huge bid could change their mind. Decision could come today. Yildiz is one of the brightest young wingers in Europe."},
+{img:IMG.a,cat:"TRANSFER NEWS",title:"Amad Diallo To AC Milan For 50m",date:"30 Dec 2026",desc:"Amorim wan reunite with Amad for Milan. PSG and Arsenal also dey eye am.",body:"AC Milan are preparing a 50 million pounds move for Manchester United winger Amad Diallo. Former boss Ruben Amorim wants to reunite with him. PSG are also monitoring Amad after their injury crisis. United need funds for a new striker and may listen to offers. Amad is happy at United but open to a new challenge."},
+{img:IMG.d,cat:"TRANSFER NEWS",title:"Man Utd In Talks For Mateta",date:"30 Dec 2026",desc:"United in continuous talks for Palace striker Mateta. Palace say no sale.",body:"Manchester United are in continuous contact with the representatives of Crystal Palace striker Jean-Philippe Mateta. United want a new number nine. Palace insist he is not for sale in January. Palace could demand more than 60 million pounds. Mateta is flattered by United interest and open to the move if clubs agree a fee."},
+{img:IMG.e,cat:"TRANSFER NEWS",title:"Bellingham Signs New 5-Year Real Madrid Deal",date:"30 Dec 2026",desc:"Here We Go! Bellingham don sign new deal till 2031.",body:"Jude Bellingham has signed a new five-year contract with Real Madrid until 2031. Fabrizio Romano confirmed it with Here We Go. Bellingham joined Madrid in 2023 and has become one of the best midfielders in the world. Madrid view him as the face of their future alongside Mbappe and Vinicius. England fans will be delighted too."}
 ];
 function showGrid(){var g=document.getElementById("grid");g.innerHTML="";NEWS.forEach(function(n,i){var d=document.createElement("div");d.className="card"+(i===0?" featured":"");d.innerHTML="<img src="+n.img+"><div class=card-body><span class=cat>"+n.cat+" - "+n.date+"</span><h3>"+n.title+"</h3><p>"+n.desc+"</p></div>";d.onclick=function(){showArticle(i)};g.appendChild(d)})}
 function showArticle(i){var n=NEWS[i];document.getElementById("grid").style.display="none";var a=document.getElementById("article");a.style.display="block";a.innerHTML="<img src="+n.img+"><div class=article-body><button class=backbtn onclick=backToGrid()>Back</button><h2>"+n.title+"</h2><p>"+n.body+"</p></div>";window.scrollTo(0,0)}
