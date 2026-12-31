@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9823491848466335" crossorigin="anonymous"></script>
 <title>News | Arena Sports NG</title>
 <meta name="description" content="Latest football news - 1 Jan 2027 - Transfer window opens, JJ Gabriel to Real Madrid, Bellingham new deal, Endrick surgery, Richarlison to Trabzonspor.">
 <style>
@@ -24,15 +25,25 @@ nav a.active{color:#facc15}
 .article img{width:100%;height:300px;object-fit:cover;display:block}
 .article-body{padding:20px}.article-body h2{font-size:26px;line-height:1.3}.article-body p{margin:12px 0;line-height:1.8;font-size:16px}
 .backbtn{background:#2563eb;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-weight:900;cursor:pointer;margin-bottom:12px}
+.ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 0;font-size:13px;grid-column:span 4}
+.ads-article{background:#f1f5f9;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 0;font-size:13px}
 footer{text-align:center;color:#888;padding:30px;font-size:13px}
-@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.featured{grid-column:span 2}}
-@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.featured{grid-column:span 1}.featured img{height:200px!important}}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.featured{grid-column:span 2}.ads{grid-column:span 2}}
+@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.featured{grid-column:span 1}.ads{grid-column:span 1}.featured img{height:200px!important}}
 </style>
 </head>
 <body>
 <header><div class="logo">ARENA<span>SPORTS</span></div><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="news.html" class="active">News</a><a href="pools.html">Pool Codes</a></nav></header>
 <div class="hero"><h1>Latest Football News</h1><p>Updated 1 Jan 2027 - By Arena Sports NG</p></div>
+
+<!-- ADSENSE 1 - TOP -->
+<div class="container"><div class="ads"><b>ADVERTISEMENT</b><br><!-- PASTE YOUR ADSENSE CODE HERE - TOP --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9823491848466335" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></div>
+
 <div class="container"><div id="grid" class="grid"></div><div id="article" class="article"></div></div>
+
+<!-- ADSENSE 2 - BOTTOM -->
+<div class="container"><div class="ads"><b>ADVERTISEMENT</b><br><!-- PASTE YOUR ADSENSE CODE HERE - BOTTOM --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9823491848466335" data-ad-slot="1234567891" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div></div>
+
 <footer>2027 Arena Sports NG - Warri, Delta State<br><a href="about.html" style="color:#facc15">About Us</a> | <a href="contact.html" style="color:#facc15">Contact Us</a></footer>
 <script>
 var FALLBACK="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=600";
@@ -51,8 +62,29 @@ var NEWS=[
 ];
 var grid=document.getElementById('grid');
 var articleBox=document.getElementById('article');
-function showGrid(){articleBox.style.display='none';grid.style.display='grid';grid.innerHTML=NEWS.map(function(n,i){return '<div class="card '+(n.featured?'featured':'')+'" onclick="openArticle('+i+')"><img src="'+(n.img||FALLBACK)+'" onerror="this.src=FALLBACK"><div class="card-body"><div class="cat">'+n.cat+'</div><h3>'+n.title+'</h3><p>'+n.short+'</p></div></div>';}).join('');}
-function openArticle(i){var n=NEWS[i];grid.style.display='none';articleBox.style.display='block';articleBox.innerHTML='<button class="backbtn" onclick="showGrid()">← Back to News</button><img src="'+(n.img||FALLBACK)+'" onerror="this.src=FALLBACK"><div class="article-body"><div class="cat">'+n.cat+'</div><h2>'+n.title+'</h2>'+n.body.map(function(p){return '<p>'+p+'</p>';}).join('')+'</div>';window.scrollTo(0,0);}
+function showGrid(){
+  articleBox.style.display='none';
+  grid.style.display='grid';
+  var html='';
+  NEWS.forEach(function(n,i){
+    html+='<div class="card '+(n.featured?'featured':'')+'" onclick="openArticle('+i+')"><img src="'+(n.img||FALLBACK)+'" onerror="this.src=FALLBACK"><div class="card-body"><div class="cat">'+n.cat+'</div><h3>'+n.title+'</h3><p>'+n.short+'</p></div></div>';
+    // ADSENSE INSIDE GRID - AFTER 4TH CARD
+    if(i==3){ html+='<div class="ads"><b>ADVERTISEMENT - IN FEED</b><br><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9823491848466335" data-ad-slot="1234567892" data-ad-format="auto" data-full-width-responsive="true"></ins></div>'; }
+  });
+  grid.innerHTML=html;
+  try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+}
+function openArticle(i){
+  var n=NEWS[i];
+  grid.style.display='none';
+  articleBox.style.display='block';
+  var paras=n.body.map(function(p){return '<p>'+p+'</p>';});
+  // ADSENSE INSIDE ARTICLE - AFTER 3RD PARAGRAPH
+  paras.splice(3,0,'<div class="ads-article"><b>ADVERTISEMENT</b><br><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9823491848466335" data-ad-slot="1234567893" data-ad-format="auto" data-full-width-responsive="true"></ins></div>');
+  articleBox.innerHTML='<button class="backbtn" onclick="showGrid()">← Back to News</button><img src="'+(n.img||FALLBACK)+'" onerror="this.src=FALLBACK"><div class="article-body"><div class="cat">'+n.cat+'</div><h2>'+n.title+'</h2>'+paras.join('')+'</div>';
+  window.scrollTo(0,0);
+  try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+}
 showGrid();
 </script>
 </body>
