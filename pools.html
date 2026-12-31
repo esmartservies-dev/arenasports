@@ -13,9 +13,10 @@ body{font-family:Arial;background:#0a1128;margin:0;padding:0;color:#fff}
 .christmas-box{background:rgba(0,0,0,0.25);border:2px solid #22c55e;border-radius:12px;padding:10px 12px;text-align:center;flex:1;min-width:130px}
 .christmas-box b{font-size:15px;display:block}
 .christmas-box span{font-size:12px;color:#bbf7d0;font-weight:700}
-.count-box{background:rgba(0,0,0,0.25);border:2px solid #f97316;border-radius:12px;padding:10px 12px;text-align:center;flex:1;min-width:130px}
-.count-box b{font-size:13px;color:#ffedd5;display:block}
-#countdown{font-size:17px;font-weight:900;color:#facc15;margin-top:3px;line-height:1.2}
+.happy-new-year{background:linear-gradient(45deg,#ef4444,#f97316,#facc15,#22c55e,#3b82f6,#a855f7,#ef4444);background-size:300% 300%;animation:rainbow 3s ease infinite;border:2px solid #fff;border-radius:12px;padding:10px 12px;text-align:center;flex:1;min-width:130px;box-shadow:0 0 12px rgba(250,204,21,.8)}
+@keyframes rainbow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.happy-new-year b{font-size:15px;color:#fff;display:block;text-shadow:2px 2px 4px rgba(0,0,0,.7);line-height:1.3}
+.happy-new-year span{font-size:12px;color:#fff;font-weight:700;display:block;margin-top:4px;text-shadow:1px 1px 2px rgba(0,0,0,.7)}
 .main{padding:15px}
 h1{color:#fff;text-align:center;margin-bottom:5px}
 p{text-align:center}
@@ -73,7 +74,7 @@ body.bet9ja-mode .back-link{color:#22c55e}
 </div>
 <div class="christmas-bar">
 <div class="christmas-box">✨🎉<br><b>Happy New Year 2027!</b><span>From Arena Sports ❤️</span></div>
-<div class="count-box">⏳🎆<br><b>COUNTDOWN TO 2028</b><div id="countdown">Loading...</div></div>
+<div class="happy-new-year">🎉🎆🎊<br><b>🎉 HAPPY NEW YEAR 2027! 🎊</b><span>From Arena Sports ❤️ Happy New Year!</span></div>
 </div>
 <div class="tabs">
 <button id="tab-weekly" class="active" onclick="setTab('weekly')">Weekly</button>
@@ -118,8 +119,6 @@ body.bet9ja-mode .back-link{color:#22c55e}
 <p><a class="back-link" href="index.html">← Back to Arena Sports</a></p>
 </div>
 <script>
-function updateCountdown(){var target=new Date("Jan 1, 2028 00:00:00").getTime();var now=new Date().getTime();var diff=target-now;if(diff<0){document.getElementById("countdown").innerHTML="🎉 HAPPY NEW YEAR 2028!";return;}var d=Math.floor(diff/(1000*60*60*24));var h=Math.floor((diff%(1000*60*60*24))/(1000*60*60));var m=Math.floor((diff%(1000*60*60))/(1000*60));var s=Math.floor((diff%(1000*60))/1000);document.getElementById("countdown").innerHTML=d+"d : "+h+"h "+m+"m : "+s+"s";}
-updateCountdown();setInterval(updateCountdown,1000);
 var CODES27=["291596","291599","291600","291602","291603","291624","291575","291625","291627","378427","378426","378425","378446","378445","379456","379454","379455","379457","461365","461162","461361","461452","461359","462654","462616","462625","462628","462631","462045","462044","462056","462050","462052","258061","322346","458262","458261","193837","193822","193835","193841","163131","163128","163132","163136","246117","246121","246120","246119"];
 var CODES27_BET9JA=["6514","2750","2605","1579","2614","6516","6546","2693","2698","1708","1794","1883","2261","2349","1538","2183","1678","1959","1684","1997","1749","1702","2035","2803","2775","2664","2809","2799","2665","2830","2823","2667","2831","2940","3374","3393","3400","1502","1681","1490","1632","2319","2124","2424","2293","3602","3223","3584","3550"];
 var FIX27=[["Brighton vs Man Utd","1"],["Arsenal vs Ipswich Town","1"],["Brentford vs Crystal Palace","1"],["Liverpool vs Coventry City","1"],["Nottm Forest vs Fulham","X"],["Sunderland vs Hull City","X"],["Bournemouth vs Aston Villa","2"],["Chelsea vs Newcastle","1"],["Man City vs Tottenham","1"],["Cambridge Utd vs Mansfield","X"],["Plymouth vs Luton","2"],["Stockport vs Burton Albion","1"],["Gillingham vs Exeter","X"],["Northampton vs Bristol Rovers","X"],["Dundee FC vs Dundee Utd","2"],["Falkirk vs Hibernian","X"],["Hearts vs Kilmarnock","1"],["Motherwell vs St Johnstone","1"],["Greenock Morton vs Livingston","2"],["Inverness vs Dunfermline","X"],["Queen's Park vs Ayr Utd","2"],["Raith vs Arbroath","1"],["Stenhousemuir vs Partick","X"],["Airdrie vs E. Kilbride","1"],["East Fife vs Hamilton","2"],["Montrose vs C. Rangers","X"],["Peterhead vs Ross County","2"],["Queen of South vs Alloa","1"],["Annan vs Spartans FC","X"],["Clyde vs Stranraer","1"],["Edinburgh City vs Elgin City","1"],["Forfar vs K. Hearts","X"],["Stirling Albion vs Dumbarton","1"],["Forest Green vs Barrow","X"],["Sutton Utd vs Harrogate","1"],["Woking vs Scunthorpe","2"],["Worthing vs Kidderminster","1"],["Rayo Vallecano vs Atletico Madrid","2"],["Real Sociedad vs Osasuna","1"],["Levante vs Valencia","X"],["Espanyol vs Barcelona","2"],["Torino vs Venezia","X"],["Fiorentina vs Lazio","2"],["Roma vs Frosinone","1"],["Monza vs AC Milan","2"],["Brest vs Marseille","2"],["Monaco vs Nice","1"],["Lorient vs Auxerre","1"],["Troyes vs Rennes","2"]];
