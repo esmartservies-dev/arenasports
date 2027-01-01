@@ -14,71 +14,136 @@
 </script>
 <!-- Event snippet for Page view conversion page -->
 <script>
-  gtag('event', 'conversion', {'send_to': 'AW-18668570503/0qD2CIaN5s8bEI3FhN4D'});
+  gtag('event', 'conversion', {'send_to': 'AW-18668570503/lvEDCPekONkdEIeP78VF'});
 </script>
-<title>Other Sports | Arena Sports NG - NBA, NFL, Tennis</title>
-<meta name="description" content="Arena Sports NG - NBA, NFL and Tennis news and analysis for Nigerian fans in WAT. Updated 1 Jan 2027 - Musetti wins Six Kings Slam, Lions beat Giants, LeBron triple-double.">
+<title>Match Fixtures This Week | Arena Sports NG</title>
+<meta name="description" content="Match Fixtures This Week - Premier League, La Liga, Serie A, Championship, NPFL. All kick-off times in Nigerian Time (WAT).">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#0a1128;color:#fff;line-height:1.6}
-header{background:#0a1128;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #16224a}
-.logo{font-size:22px;font-weight:900;color:#facc15;text-decoration:none}.logo span{color:#fff}
-nav a{color:#ccc;text-decoration:none;margin:0 10px;font-size:14px;font-weight:700}
-nav a.active{color:#facc15}
-.ticker{background:#14532d;color:#fff;text-align:center;padding:9px 12px;font-weight:900;font-size:13px}
-.hero{background:#0a1128;padding:30px 20px 10px;text-align:center}
-.hero h1{font-size:32px}.hero p{color:#9fb0cc;margin-top:6px}
-.container{max-width:1100px;margin:0 auto;padding:20px 15px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-.card{background:#fff;border-radius:12px;overflow:hidden;color:#111;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer}
-.featured{grid-column:span 3}.featured .card-img,.featured .card-img img{height:300px}.featured h3{font-size:28px!important}
-.card-img{height:180px;background:#16224a;position:relative}.card-img img{width:100%;height:180px;object-fit:cover;display:block}
-.badge{position:absolute;top:12px;left:12px;background:#ef4444;color:#fff;padding:6px 11px;border-radius:20px;font-size:12px;font-weight:900}
-.card-body{padding:16px}.cat{color:#1db954;font-size:13px;font-weight:900}
-.card-body h3{font-size:19px;line-height:1.4;margin:8px 0;min-height:46px}.card-body p{font-size:16px;color:#666;margin-bottom:10px;line-height:1.65}
-.read{color:#1db954;font-weight:900;font-size:16px}
-.article{display:none;max-width:800px;margin:0 auto;background:#fff;color:#111;border-radius:12px;overflow:hidden}
-.article img{width:100%;height:320px;object-fit:cover;display:block}
-.article-body{padding:22px}.article-body h2{font-size:30px;line-height:1.35;margin:10px 0}
-.article-body p{font-size:19px;color:#222;margin:14px 0;line-height:1.9}
-.backbtn{background:#2563eb;color:#fff;border:0;padding:13px 20px;border-radius:10px;font-weight:900;cursor:pointer;font-size:15px;margin-bottom:15px}
-.ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:20px 0;font-size:13px;min-height:100px}
-.article .ads{background:#f1f3f6}
-footer{color:#888;text-align:center;padding:30px;font-size:13px;line-height:2}
-footer a{color:#facc15;text-decoration:none;margin:0 8px;font-weight:700}
-@media(max-width:800px){.grid{grid-template-columns:1fr 1fr}.featured{grid-column:span 2}}
-@media(max-width:550px){nav{display:none}.grid{grid-template-columns:1fr}.featured{grid-column:span 1}.featured .card-img,.featured .card-img img{height:210px}.featured h3{font-size:22px!important}.article img{height:220px}}
+header{background:#0a1128;padding:12px 15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.logo{font-weight:900;font-size:20px}.logo span{color:#facc15}
+.back{background:#1a2a55;padding:8px 14px;border-radius:20px;font-size:14px;font-weight:700;color:#fff}
+.hero{background:linear-gradient(135deg,#0a1931,#1e3a8a,#2563eb);padding:22px 15px;text-align:center;border-radius:0 0 20px 20px;margin:0 8px}
+.hero h1{font-size:26px}.hero p{color:#dbeafe;font-size:13px;margin-top:6px;font-weight:700}
+.container{max-width:800px;margin:0 auto;padding:15px}
+.filter-row{display:flex;gap:8px;margin:15px 0;flex-wrap:wrap}
+.filter-btn{background:#16224a;border:1px solid #1e3a8a;color:#fff;padding:9px 16px;border-radius:20px;font-weight:900;font-size:13px;cursor:pointer}
+.filter-btn.active{background:#facc15;color:#111;border-color:#facc15}
+.league{background:#facc15;color:#111;padding:10px 12px;font-size:14px;font-weight:900;margin-top:18px;border-radius:12px 12px 0 0}
+.match{display:flex;align-items:center;background:#16224a;padding:13px;border-bottom:1px solid #1e3a8a;gap:10px}
+.date{width:68px;font-size:12px;font-weight:900;color:#facc15;text-align:center;flex-shrink:0}.date small{color:#9fb0cc;display:block}
+.teams{flex:1;font-size:14px;font-weight:700}.teams small{color:#9fb0cc;font-weight:400}
+.time{font-weight:900;font-size:13px;color:#fff;background:#ef4444;padding:5px 9px;border-radius:20px;white-space:nowrap}
+.ads{background:#111c3a;border:1px dashed #3b82f6;color:#888;text-align:center;padding:22px 10px;border-radius:12px;margin:18px 0;font-size:13px}
+.btn{display:block;text-align:center;background:#facc15;color:#111;padding:13px;border-radius:10px;text-decoration:none;font-weight:900;margin:15px 0}
+.btn2{display:block;text-align:center;background:#1a2a55;color:#fff;padding:13px;border-radius:10px;text-decoration:none;font-weight:900;margin:10px 0}
+footer{text-align:center;color:#888;padding:25px 15px 90px;font-size:13px}footer a{color:#ccc;margin:0 8px;font-weight:700}
+.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#070d1f;display:flex;justify-content:space-around;padding:11px 0;border-top:1px solid #16224a;z-index:10}
+.bottomnav a{color:#9fb0cc;font-size:12px;text-align:center;font-weight:700}.bottomnav a.active{color:#facc15}.bottomnav b{display:block;font-size:18px}
 </style>
 </head>
 <body>
-<header><a class="logo" href="index.html">ARENA<span>SPORTS</span></a><nav><a href="index.html">Home</a><a href="live-scores.html">Live Scores</a><a href="match-fixtures.html">Fixtures</a><a href="transfers.html">Transfers</a><a href="news.html">News</a><a href="other-sports.html" class="active">Other Sports</a><a href="pools.html">Pool Codes</a></nav></header>
-<div class="ticker">🏀🏈🎾 OTHER SPORTS — NBA • NFL • TENNIS — Updated 1 Jan 2027</div>
-<div class="hero"><h1>Other Sports</h1><p>NBA - NFL - Six Kings Slam Tennis<br>All times in Nigerian Time (WAT)</p></div>
-<div class="container"><div class="ads"><b>ADVERTISEMENT</b></div><div id="grid" class="grid"></div><div id="article" class="article"></div></div>
-<footer>2027 Arena Sports NG - Warri, Delta State<br><a href="about.html">About Us</a> | <a href="contact.html">Contact Us</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms of Use</a></footer>
+<header><div class="logo">ARENA<span>SPORTS</span></div><a class="back" href="index.html">Home</a></header>
+<div class="hero"><h1>📅 MATCH FIXTURES THIS WEEK</h1><p>Fri 2 Jan - Sun 4 Jan 2027 • All Times In Nigeria (WAT)</p></div>
+<div class="container">
+<div class="filter-row">
+<button class="filter-btn active" onclick="filterFix('all',this)">All</button>
+<button class="filter-btn" onclick="filterFix('epl',this)">🏴󐁧󐁢󐁥󐁮󐁧󐁿 EPL</button>
+<button class="filter-btn" onclick="filterFix('champ',this)">Championship</button>
+<button class="filter-btn" onclick="filterFix('spain',this)">🇪🇸 Spain</button>
+<button class="filter-btn" onclick="filterFix('italy',this)">🇮🇹 Italy</button>
+<button class="filter-btn" onclick="filterFix('france',this)">🇫🇷 France</button>
+<button class="filter-btn" onclick="filterFix('scot',this)">🏴󐁧󐁢󐁳󐁣󐁴󐁿 Scotland</button>
+</div>
+<p style="color:#9fb0cc;font-size:13px">Showing fixtures for Weekend — Sat 2 Jan / Sun 3 Jan. Tap league to filter.</p>
+
+<div class="ads"><b>ADVERTISEMENT</b></div>
+
+<div data-cat="epl"><div class="league">🏴󐁧󐁢󐁥󐁮󐁧󐁿 ENGLISH PREMIER LEAGUE</div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Brighton vs Man Utd<br><small>Amex Stadium</small></div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Arsenal vs Ipswich Town<br><small>Emirates Stadium</small></div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Brentford vs Crystal Palace<br><small>Gtech Stadium</small></div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Liverpool vs Coventry City<br><small>Anfield</small></div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Nottm Forest vs Fulham<br><small>City Ground</small></div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Sunderland vs Hull City<br><small>Stadium of Light</small></div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Bournemouth vs Aston Villa<br><small>Vitality Stadium</small></div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Chelsea vs Newcastle<br><small>Stamford Bridge</small></div><div class="time">18:30</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Man City vs Tottenham<br><small>Etihad Stadium</small></div><div class="time">21:00</div></div>
+</div>
+
+<div data-cat="champ"><div class="league">🏴󐁧󐁢󐁥󐁮󐁧󐁿 CHAMPIONSHIP + LEAGUE 1 & 2</div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Cambridge Utd vs Mansfield</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Plymouth vs Luton</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Stockport vs Burton Albion</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Gillingham vs Exeter</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Northampton vs Bristol Rovers</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Forest Green vs Barrow</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Sutton Utd vs Harrogate</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Woking vs Scunthorpe</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Worthing vs Kidderminster</div><div class="time">16:00</div></div>
+</div>
+
+<div data-cat="scot"><div class="league">🏴󐁧󐁢󐁳󐁣󐁴󐁿 SCOTLAND</div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Dundee FC vs Dundee Utd</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Falkirk vs Hibernian</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Hearts vs Kilmarnock</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Motherwell vs St Johnstone</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Greenock Morton vs Livingston</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Inverness vs Dunfermline</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Queen's Park vs Ayr Utd</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SAT 2<small>Jan</small></div><div class="teams">Raith vs Arbroath</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Stenhousemuir vs Partick</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Airdrie vs E. Kilbride</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">East Fife vs Hamilton</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Montrose vs C. Rangers</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Peterhead vs Ross County</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Queen of South vs Alloa</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Annan vs Spartans FC</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Clyde vs Stranraer</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Edinburgh City vs Elgin City</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Forfar vs K. Hearts</div><div class="time">16:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Stirling Albion vs Dumbarton</div><div class="time">16:00</div></div>
+</div>
+
+<div class="ads"><b>ADVERTISEMENT</b></div>
+
+<div data-cat="spain"><div class="league">🇪🇸 LA LIGA - SPAIN</div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Rayo Vallecano vs Atletico Madrid<br><small>Vallecas</small></div><div class="time">21:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Real Sociedad vs Osasuna</div><div class="time">18:30</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Levante vs Valencia<br><small>Valencia Derby</small></div><div class="time">16:15</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Espanyol vs Barcelona<br><small>Catalan Derby</small></div><div class="time">21:00</div></div>
+</div>
+
+<div data-cat="italy"><div class="league">🇮🇹 SERIE A - ITALY</div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Torino vs Venezia</div><div class="time">18:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Fiorentina vs Lazio</div><div class="time">20:45</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Roma vs Frosinone</div><div class="time">18:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Monza vs AC Milan</div><div class="time">20:45</div></div>
+</div>
+
+<div data-cat="france"><div class="league">🇫🇷 LIGUE 1 - FRANCE</div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Brest vs Marseille</div><div class="time">21:05</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Monaco vs Nice<br><small>Côte d'Azur Derby</small></div><div class="time">20:45</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Lorient vs Auxerre</div><div class="time">18:00</div></div>
+<div class="match"><div class="date">SUN 3<small>Jan</small></div><div class="teams">Troyes vs Rennes</div><div class="time">18:00</div></div>
+</div>
+
+<a class="btn" href="live-scores.html">📺 SEE LIVE SCORES →</a>
+<a class="btn2" href="banker.html">⭐ SEE BANKER PREDICTIONS →</a>
+<a class="btn2" href="index.html">← BACK TO HOME</a>
+</div>
+<footer>2027 Arena Sports NG - Warri, Delta State<br><br><a href="about.html">About Us</a><a href="contact.html">Contact Us</a><a href="privacy-policy.html">Privacy Policy</a></footer>
+<div class="bottomnav"><a href="index.html"><b>🏠</b>Home</a><a href="live-scores.html"><b>📺</b>Scores</a><a href="match-fixtures.html" class="active"><b>📅</b>Fixtures</a><a href="transfers.html"><b>🔥</b>Transfers</a><a href="news.html"><b>📰</b>News</a></div>
 <script>
-var FALLBACK="https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&w=600";
-var IMG={a:"https://images.pexels.com/photos/154651/pexels-photo-154651.jpeg?auto=compress&cs=tinysrgb&w=800",b:"https://images.pexels.com/photos/1509799/pexels-photo-1509799.jpeg?auto=compress&cs=tinysrgb&w=800",c:"https://images.pexels.com/photos/1552617/pexels-photo-1552617.jpeg?auto=compress&cs=tinysrgb&w=800"};
-var NEWS=[
-{cat:"TENNIS | 1 JAN",img:IMG.c,featured:1,title:"MUSETTI WINS IT! Beats Djokovic 6-2, 5-7, 7-6 To Win Six Kings Slam + $6 Million",short:"Musetti, late replacement ranked 27th, beat Medvedev, Alcaraz AND Djokovic in 4 days to lift trophy. Alcaraz beat Zverev 6-3, 6-1 for 3rd place.",body:["Lorenzo Musetti has won the Six Kings Slam in Riyadh, beating Novak Djokovic 6-2, 5-7, 7-6(4) in a thrilling final on Wednesday 30 Dec to pocket a reported $6 million.","The 24-year-old Italian, a late replacement for Alex de Minaur ranked 27th in the world, beat THREE former world No.1s in four days: Daniil Medvedev 7-5, 6-3, Carlos Alcaraz 6-4, 7-5, and now Djokovic in 2hrs 52mins.","Musetti took first set 6-2, led 5-3 in second and served for the match, but Djokovic, 39, won 5 games in a row to take second set 7-5. In the decider, Musetti won 5 of last 6 points to win tiebreak 7-4.","Djokovic said after: 'It felt like a Grand Slam final, to be honest.' Musetti keeps trophy in Italian hands after Jannik Sinner won 2024 and 2025 editions.","In third-place match earlier, Alcaraz cruised past world No.1 Alexander Zverev 6-3, 6-1 in just 49 minutes. Alcaraz now turns to defending Australian Open title from 17 Jan.","It is an exhibition, so no ranking points, no official head-to-head change - Djokovic still leads 10-1 officially. But Musetti's run - Lyon title in Oct, beat Zverev in Paris, 5/5 at Davis Cup, now this - shows he is now a top player, not just a talented shot-maker."]},
-{cat:"NFL | 1 JAN",img:IMG.b,title:"Lions Beat Giants 17-10 - Gibbs Scores Twice, NFC North Decider Vs Bears On Sunday!",short:"Gibbs 94 rushing yards + 2 TDs. Goff 24/32 for 275 yards. Lions now 12-3, level with Bears. Winner-take-all Sunday in Chicago!",body:["Detroit Lions beat New York Giants 17-10 on Monday Night Football at Ford Field, to set up a winner-take-all NFC North decider vs Chicago Bears on Sunday 3 Jan.","Jahmyr Gibbs scored both Lions touchdowns - a 4-yard catch from Jared Goff, then a 20-yard run - for 14-0 half-time lead. Gibbs finished with 94 rushing yards on 25 carries + 10 receiving yards.","Goff finished 24/32 for 275 yards, 1 TD. Amon-Ra St. Brown played through a broken rib and had 5 catches for 104 yards.","Giants fought back in 4th quarter: J.J. McCarthy found Isaiah Likely for 40-yard TD (14-7), then Ben Sauls 44-yard field goal made it 14-10. Jake Bates answered with 37-yard field goal with 3:10 left for 17-10.","McCarthy finished 16/29 for 182 yards, 1 TD, but left late with throwing-hand injury - Jameis Winston came in, converted 4th-and-18, but Hail Mary fell incomplete.","Lions defence held Giants to 256 total yards and 1-of-12 on third down. Lions now 12-3, 4 straight wins, level with Bears. Giants drop to 8-6-1, still lead NFC East by 1 game over Washington.","Sunday: Lions at Bears, winner takes NFC North + potentially No.1 seed. Giants at Cowboys."]},
-{cat:"NBA | 30 DEC",img:IMG.a,title:"LeBron Still Dey Do Am At 42! Triple-Double As 76ers Blow Out Kings 128-85",short:"LeBron drop 16pts, 10 rebounds, 11 assists in only 23 mins. E break him own record as oldest player with triple-double. Na him 127th career triple-double!",body:["LeBron James drop triple-double - 16 points, 10 rebounds, 11 assists in only 23 minutes - as Philadelphia 76ers blow out Sacramento Kings 128-85 on Tuesday night.","E break him own record as oldest player with triple-double, for him last game as 41-year-old. He turn 42 on Wed 30 Dec. Na him 127th triple-double for career, 5th most for NBA history. The 43-point win na 76ers biggest win since Dec 2023.","Dominick Barlow led 76ers with 22pts, Maxey 18pts 9 assists, Embiid 18pts 11 rebounds. 76ers led by as many as 51 points.","LeBron don already make history on Christmas Day: 24pts, 12 rebounds, 6 assists to beat former team Lakers 126-104, and guard him own son Bronny - first father-son opponents in NBA history."]},
-{cat:"NBA | 30 DEC",img:IMG.a,title:"Luka Is BACK! Doncic Drops 40pts + 10 Assists As Lakers Beat Rockets 131-113",short:"Luka return from injury with 40pts. SGA too drop 40pts as Thunder beat Bucks 116-104.",body:["Luka Doncic return from injury with 40 points and 10 assists as Los Angeles Lakers beat Houston Rockets 131-113.","Luka missed Christmas game with bruised quad + illness, but drop 18pts in first quarter alone. Na him 11th 40-point game in just 26 games this season - league-best. Quentin Grimes added 21pts, 7/7 from three. Lakers now 25-8, 2nd in West.","Shai Gilgeous-Alexander too return with 40 points as Oklahoma City Thunder beat Milwaukee Bucks 116-104. SGA shot 17/25, 9 assists."]},
-{cat:"NBA | 30 DEC",img:IMG.a,title:"Cooper Flagg Na Wahala! 39pts, 11 Rebounds, 10 Assists As Dallas Beat Miami 115-99",short:"Flagg drop him 2nd career triple-double. E comot late with arm injury, but X-ray negative sha.",body:["Cooper Flagg drop 39 points, 11 rebounds and 10 assists - him 2nd career triple-double - as Dallas Mavericks beat Miami Heat 115-99.","E comot late with arm injury, but X-ray negative. Mavericks fans fit breathe. Flagg na rookie wey dey play like veteran - 39pts at 19 years old na special."]},
-{cat:"NBA | 30 DEC",img:IMG.a,title:"Pacers Comeback Of The Year! Down 23 Points, Still Beat Clippers 120-118",short:"Pacers score 40pts for 4th quarter. Kelly Oubre Jr. hit game-winner with 7.7 secs left.",body:["Indiana Pacers dey down 23 points, still beat Los Angeles Clippers 120-118.","Kelly Oubre Jr. hit game-winner with 7.7 seconds left. Pacers score 40 points for 4th quarter alone. Clippers blow big lead - na one of biggest comebacks this season."]},
-{cat:"NBA | 31 DEC",img:IMG.a,title:"NBA Tonight 1 Jan: Lakers At Pelicans 2am, Plus 5 More Games - Full Schedule",short:"Lakers at Pelicans 2am WAT. Hawks vs Bucks, Cavs vs Clippers, Pacers vs Magic, Wolves vs Nuggets also for New Year Eve night.",body:["New Year Eve night: Hawks vs Bucks, Cavaliers vs Clippers, Pacers vs Magic, Timberwolves vs Nuggets all play 31 Dec night WAT.","New Year Day: Lakers at Pelicans Fri 1 Jan 2am WAT - Luka vs Zion go be fire. Lakers 25-8, Pelicans dey struggle but for house dem fit surprise anybody.","Other results 30 Dec: Raptors beat Wizards 113-100 (RJ Barrett 35pts), Pistons beat Pelicans 115-97, Hawks beat Bulls 112-111, Hornets beat Magic 102-79, Spurs beat Grizzlies 123-104 (Wembanyama 25pts), Blazers beat Nets 132-118 (Avdija 34pts)."]},
-{cat:"BOXING | 30 DEC",img:IMG.b,title:"Usyk Call Out Benavidez! Plus Jake Paul Dey Consider Retirement After Doumbe KO",short:"Usyk want fight unified cruiserweight champion Benavidez before e retire. Jake Paul consider retirement after Round 6 KO.",body:["Oleksandr Usyk don talk say e want fight unified cruiserweight champion David Benavidez before e retire.","Plus Jake Paul dey consider retirement after Cedric Doumbe knock am out for Round 6 for Dubai."]},
-{cat:"CRICKET • DARTS • CHESS | 30 DEC",img:IMG.c,title:"Bonus: South Africa Beat England By 191 Runs, Littler vs Cross Set Up, Pragg Stuns Carlsen",short:"South Africa level Test series 1-1. Littler and Cross set up darts quarter-final. Praggnanandhaa stun Carlsen for World Blitz.",body:["Cricket: South Africa beat England by 191 runs to level Test series 1-1. Australia vs New Zealand 3rd Test end for draw because rain.","Darts: Littler and Cross set up quarter-final for World Darts Championship. Chess: Praggnanandhaa stun Carlsen for World Blitz Championship."]}
-];
-var grid=document.getElementById('grid');
-var art=document.getElementById('article');
-NEWS.forEach(function(n,i){
-  var d=document.createElement('div');
-  d.className='card'+(n.featured?' featured':'');
-  d.innerHTML='<div class="card-img"><img src="'+n.img+'" onerror="this.src=\''+FALLBACK+'\'"><span class="badge">'+(n.featured?'TOP STORY':'SPORTS')+'</span></div><div class="card-body"><span class="cat">'+n.cat+'</span><h3>'+n.title+'</h3><p>'+n.short+'</p><span class="read">Read Full Story -></span></div>';
-  d.onclick=function(){art.style.display='block';grid.style.display='none';art.innerHTML='<img src="'+n.img+'" onerror="this.src=\''+FALLBACK+'\'"><div class="article-body"><button class="backbtn" onclick="document.getElementById(\'article\').style.display=\'none\';document.getElementById(\'grid\').style.display=\'grid\';window.scrollTo(0,0)">← Back to All Other Sports</button><div class="cat">'+n.cat+'</div><h2>'+n.title+'</h2><p style="color:#666">'+n.short+'</p>'+n.body.map(function(p){return '<p>'+p+'</p>'}).join('')+'<div class="ads"><b>ADVERTISEMENT</b></div></div>';window.scrollTo(0,0)};
-  grid.appendChild(d);
-});
+function filterFix(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('[data-cat]').forEach(function(sec){
+    sec.style.display = (cat==='all' || sec.getAttribute('data-cat')===cat) ? 'block' : 'none';
+  });
+}
 </script>
+<script data-goatcounter="https://arenasports.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
